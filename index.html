@@ -1,96 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arul Oly | IT Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --card-bg: #131a26;
+            --card-hover: #1c2636;
+            --border-color: #223147;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent-linkedin: #0a66c2;
+            --accent-github: #4078c0;
+            --accent-thm: #ff4545;
+            --accent-htb: #9acd32;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .portfolio-wrapper { max-width: 800px; width: 100%; }
+        header { text-align: center; margin-bottom: 48px; }
+        header .avatar-placeholder { width: 96px; height: 96px; background: linear-gradient(135deg, var(--accent-github), var(--accent-linkedin)); border-radius: 50%; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+        header p { font-size: 1.1rem; color: var(--text-muted); }
+        .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .bento-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease; position: relative; overflow: hidden; }
+        .bento-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background-color: transparent; transition: background-color 0.25s ease; }
+        .bento-card:hover { transform: translateY(-4px); background-color: var(--card-hover); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+        .span-2 { grid-column: span 2; }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .card-icon { font-size: 1.5rem; }
+        .card-title { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+        .card-description { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
+        .card-linkedin:hover { border-color: var(--accent-linkedin); }
+        .card-linkedin::before { background-color: var(--accent-linkedin); }
+        .card-github:hover { border-color: var(--accent-github); }
+        .card-github::before { background-color: var(--accent-github); }
+        .card-thm:hover { border-color: var(--accent-thm); }
+        .card-thm::before { background-color: var(--accent-thm); }
+        .card-htb:hover { border-color: var(--accent-htb); }
+        .card-htb::before { background-color: var(--accent-htb); }
+        @media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } .span-2 { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+    <div class="portfolio-wrapper">
+        <header>
+            <div class="avatar-placeholder">👨‍💻</div>
+            <h1>Arul Oly</h1>
+            <p>Information Technology Student | Tech Enthusiast</p>
+        </header>
+        <main class="bento-grid">
+            
+            <!-- LINKEDIN -->
+            <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank" class="bento-card card-linkedin">
+                <div>
+                    <div class="card-header"><span class="card-icon">💼</span><h2 class="card-title">LinkedIn</h2></div>
+                    <p class="card-description">Connect with me professionally, view my education timeline, and network.</p>
+                </div>
+            </a>
+
+            <!-- GITHUB -->
+            <a href="https://github.com/ArulOly" target="_blank" class="bento-card card-github">
+                <div>
+                    <div class="card-header"><span class="card-icon">📂</span><h2 class="card-title">GitHub</h2></div>
+                    <p class="card-description">Academic coding assignments, scripts, personal IT projects, and lab repositories.</p>
+                </div>
+            </a>
+
+            <!-- TRYHACKME -->
+            <a href="https://tryhackme.com/p/iamaruloly" target="_blank" class="bento-card card-thm">
+                <div>
+                    <div class="card-header"><span class="card-icon">🔴</span><h2 class="card-title">TryHackMe</h2></div>
+                    <p class="card-description">Hands-on interactive training labs covering core networking and foundational security.</p>
+                </div>
+            </a>
+
+            <!-- HACK THE BOX -->
+            <a href="https://profile.hackthebox.com/profile/019d5120-55b6-7368-9bd0-abf071ed2b31" target="_blank" class="bento-card card-htb">
+                <div>
+                    <div class="card-header"><span class="card-icon">🟩</span><h2 class="card-title">Hack The Box</h2></div>
+                    <p class="card-description">Practical, skills-based learning modules focusing on system configurations and security fundamentals.</p>
+                </div>
+            </a>
+
+        </main>
+    </div>
+</body>
 </html>
+

@@ -1,92 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arul Oly | IT Portfolio</title>
-    <style>
-        :root {
-            --bg-color: #0b0f17;
-            --card-bg: #131a26;
-            --card-hover: #1c2636;
-            --border-color: #223147;
-            --text-main: #f0f6fc;
-            --text-muted: #8b949e;
-            --accent-linkedin: #0a66c2;
-            --accent-github: #4078c0;
-            --accent-thm: #ff4545;
-            --accent-htb: #9acd32;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
-        .portfolio-wrapper { max-width: 800px; width: 100%; }
-        header { text-align: center; margin-bottom: 48px; }
-        header .avatar-placeholder { width: 96px; height: 96px; background: linear-gradient(135deg, var(--accent-github), var(--accent-linkedin)); border-radius: 50%; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
-        header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
-        header p { font-size: 1.1rem; color: var(--text-muted); }
-        .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        .bento-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease; position: relative; overflow: hidden; }
-        .bento-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background-color: transparent; transition: background-color 0.25s ease; }
-        .bento-card:hover { transform: translateY(-4px); background-color: var(--card-hover); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
-        .span-2 { grid-column: span 2; }
-        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-        .card-icon { font-size: 1.5rem; }
-        .card-title { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
-        .card-description { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
-        .card-linkedin:hover { border-color: var(--accent-linkedin); }
-        .card-linkedin::before { background-color: var(--accent-linkedin); }
-        .card-github:hover { border-color: var(--accent-github); }
-        .card-github::before { background-color: var(--accent-github); }
-        .card-thm:hover { border-color: var(--accent-thm); }
-        .card-thm::before { background-color: var(--accent-thm); }
-        .card-htb:hover { border-color: var(--accent-htb); }
-        .card-htb::before { background-color: var(--accent-htb); }
-        @media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } .span-2 { grid-column: span 1; } }
-    </style>
+  <meta charset="UTF-8">
+  <title>Arul Oly Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: #1e1e1e;
+    }
+    header i {
+      font-size: 3em;
+      color: #00bcd4;
+    }
+    header h1 {
+      margin: 15px 0 5px;
+    }
+    header p {
+      color: #aaa;
+    }
+    section {
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .about {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    .about h2 {
+      margin-bottom: 15px;
+      color: #00bcd4;
+    }
+    .about p {
+      line-height: 1.6;
+      color: #ccc;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      background: #2a2a2a;
+    }
+    .card .icon {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #00bcd4;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.9em;
+      color: #ccc;
+      margin-bottom: 15px;
+    }
+    .card a {
+      color: #00bcd4;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e1e1e;
+      color: #aaa;
+      font-size: 0.8em;
+    }
+  </style>
 </head>
 <body>
-    <div class="portfolio-wrapper">
-        <header>
-            <div class="avatar-placeholder">👨‍💻</div>
-            <h1>Arul Oly</h1>
-            <p>Information Technology Student | Tech Enthusiast</p>
-        </header>
-        <main class="bento-grid">
-            
-            <!-- LINKEDIN -->
-            <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank" class="bento-card card-linkedin">
-                <div>
-                    <div class="card-header"><span class="card-icon">💼</span><h2 class="card-title">LinkedIn</h2></div>
-                    <p class="card-description">Connect with me professionally, view my education timeline, and network.</p>
-                </div>
-            </a>
+  <header>
+    <i class="fas fa-laptop-code"></i>
+    <h1>Arul Oly</h1>
+    <p>Information Technology Student | Tech Enthusiast</p>
+  </header>
 
-            <!-- GITHUB -->
-            <a href="https://github.com/ArulOly" target="_blank" class="bento-card card-github">
-                <div>
-                    <div class="card-header"><span class="card-icon">📂</span><h2 class="card-title">GitHub</h2></div>
-                    <p class="card-description">Academic coding assignments, scripts, personal IT projects, and lab repositories.</p>
-                </div>
-            </a>
+  <!-- About Section -->
+  <section class="about">
+    <h2>About Me</h2>
+    <p>
+      I am a motivated student passionate about Information Technology, networking, and artificial intelligence. 
+      With hands-on experience in Python programming, operating systems, and workflow automation, I enjoy applying 
+      problem-solving skills to design efficient digital solutions and strengthen team performance. My journey reflects 
+      a commitment to continuous learning and innovation, supported by certifications from Cisco Networking Academy, 
+      Coursera, and other organizations.
+    </p>
+    <p>
+      I have applied my skills in Packet Tracer labs, app development, and automation projects, building a strong technical 
+      foundation while being recognized for academic performance, resilience, and contributions to my school and community. 
+      I am eager to connect with professionals, mentors, and peers in the IT and digital transformation space to collaborate 
+      on innovative solutions and explore new opportunities.
+    </p>
+  </section>
 
-            <!-- TRYHACKME -->
-            <a href="https://tryhackme.com/p/iamaruloly" target="_blank" class="bento-card card-thm">
-                <div>
-                    <div class="card-header"><span class="card-icon">🔴</span><h2 class="card-title">TryHackMe</h2></div>
-                    <p class="card-description">Hands-on interactive training labs covering core networking and foundational security.</p>
-                </div>
-            </a>
-
-            <!-- HACK THE BOX -->
-            <a href="https://profile.hackthebox.com/profile/019d5120-55b6-7368-9bd0-abf071ed2b31" target="_blank" class="bento-card card-htb">
-                <div>
-                    <div class="card-header"><span class="card-icon">🟩</span><h2 class="card-title">Hack The Box</h2></div>
-                    <p class="card-description">Practical, skills-based learning modules focusing on system configurations and security fundamentals.</p>
-                </div>
-            </a>
-
-        </main>
+  <!-- Cards Section -->
+  <section class="cards">
+    <div class="card">
+      <div class="icon"><i class="fab fa-linkedin"></i></div>
+      <h3>LinkedIn</h3>
+      <p>Connect professionally, view education timeline, and network.</p>
+      <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank">Visit Profile</a>
     </div>
+
+    <div class="card">
+      <div class="icon"><i class="fab fa-github"></i></div>
+      <h3>GitHub</h3>
+      <p>Academic coding assignments, scripts, and IT projects.</p>
+      <a href="https://github.com/ArulOly" target="_blank">View Repositories</a>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-network-wired"></i></div>
+      <h3>TryHackMe</h3>
+      <p>Interactive labs covering networking and security fundamentals.</p>
+      <a href="https://tryhackme.com/p/iamaruloly" target="_blank">Explore Labs</a>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>Hack The Box</h3>
+      <p>Skills-based modules focusing on system configurations and security.</p>
+      <a href="https://profile.hackthebox.com/profile/019d5120-55b6-7368-9bd0-abf071ed2b31" target="_blank">View Profile</a>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-award"></i></div>
+      <h3>Certifications</h3>
+      <p>Verified digital badges and certificates showcasing IT, networking, and cybersecurity skills.</p>
+      <ul style="list-style:none; padding:0; margin-top:10px; color:#ccc; font-size:0.9em;">
+        <li>
+          <a href="https://www.credly.com/users/arul-oly" target="_blank">
+            Credly – Digital Badges & Verified Certifications
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/drive/folders/1nfbIYM8dAlEj3Kvex8w_Itxb-JWLlIzx?usp=drive_link" target="_blank">
+            Google Drive – 50+ Coursera & Other Certificates
+          </a>
+        </li>
+        <li>Cisco Networking Academy – Networking & Security Credentials</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Arul Oly | Built with HTML & CSS
+  </footer>
 </body>
 </html>
-

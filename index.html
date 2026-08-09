@@ -13,16 +13,32 @@
       display: flex;
       min-height: 100vh;
     }
-    .terminal {
+    .left {
       flex: 1;
       background: #111;
-      color: #0ff; /* cyan text for a modern look */
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .terminal {
+      background: #000;
+      color: #0ff;
       font-family: 'Courier New', monospace;
-      padding: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .terminal h3 {
+      margin: 0 0 10px;
+      color: #fff;
+      font-size: 1em;
+      font-weight: 600;
     }
     .terminal pre {
       margin: 0;
       line-height: 1.6;
+      font-size: 0.95em;
     }
     .profile {
       flex: 1;
@@ -84,22 +100,40 @@
   </style>
 </head>
 <body>
-  <!-- Terminal Simulation -->
-  <div class="terminal">
-    <pre>
-guest@aruloly:~$ whoami
-Arul Oly
+  <!-- Left Side Terminals -->
+  <div class="left">
+    <div class="terminal">
+      <h3>Windows PowerShell</h3>
+      <pre>
+PS C:\Users\Arul> whoami
+aruloly\student
 
-guest@aruloly:~$ cat main.txt
+PS C:\Users\Arul> type role.txt
 Information Technology Student | Networking & AI Enthusiast
 
-guest@aruloly:~$ cat details.txt
+PS C:\Users\Arul> type mission.txt
 Passionate about IT, Networking, Cybersecurity & Cloud.
 Committed to continuous learning and innovation.
-    </pre>
+      </pre>
+    </div>
+
+    <div class="terminal">
+      <h3>Linux Bash</h3>
+      <pre>
+guest@aruloly:~$ whoami
+aruloly
+
+guest@aruloly:~$ cat role.txt
+Information Technology Student | Networking & AI Enthusiast
+
+guest@aruloly:~$ cat mission.txt
+Passionate about IT, Networking, Cybersecurity & Cloud.
+Committed to continuous learning and innovation.
+      </pre>
+    </div>
   </div>
 
-  <!-- Professional Profile -->
+  <!-- Right Side Profile -->
   <div class="profile">
     <h1>Arul Oly</h1>
     <p>Information Technology Student | Networking & AI Enthusiast</p>
@@ -112,7 +146,6 @@ Committed to continuous learning and innovation.
       <a href="mailto:aruloly.sg@gmail.com"><i class="fas fa-envelope"></i> Contact Me</a>
     </div>
 
-    <!-- About Section -->
     <section id="about">
       <h2>About Me</h2>
       <p>
@@ -123,7 +156,6 @@ Committed to continuous learning and innovation.
       </p>
     </section>
 
-    <!-- Profiles Section -->
     <section id="profiles">
       <h2>Professional Profiles</h2>
       <ul class="links">
@@ -134,7 +166,6 @@ Committed to continuous learning and innovation.
       </ul>
     </section>
 
-    <!-- Certifications Section -->
     <section id="certifications">
       <h2>Certifications</h2>
       <ul class="links">
@@ -143,7 +174,6 @@ Committed to continuous learning and innovation.
       </ul>
     </section>
 
-    <!-- Tools Section -->
     <section id="tools">
       <h2>Tools & Technologies</h2>
       <ul class="links">
@@ -163,20 +193,3 @@ Committed to continuous learning and innovation.
         <li><i class="fab fa-android"></i> Android – Mobile Platforms</li>
         <li><i class="fab fa-apple"></i> Apple iOS – Mobile Platforms</li>
       </ul>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <h2>Let’s Connect</h2>
-      <p>
-        I’m always open to connecting with professionals, mentors, and peers. Whether you’d like to collaborate, discuss opportunities, or share ideas, feel free to reach out.
-      </p>
-      <div class="buttons">
-        <a href="mailto:aruloly.sg@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
-        <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      </div>
-    </section>
-  </div>
-</body>
-</html>
-

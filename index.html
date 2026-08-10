@@ -38,6 +38,21 @@ footer{border-top:1px solid var(--line);padding:35px 0;background:#040c14}.foote
 .editor-launcher{position:fixed;right:18px;bottom:18px;z-index:10001;background:#1677ff;color:#fff;border:1px solid #55a7ff;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer;box-shadow:0 12px 35px rgba(0,0,0,.4)}
 .editor-drawer{position:fixed;top:0;right:0;width:min(440px,94vw);height:100vh;z-index:10000;background:#071522;color:#edf6ff;border-left:1px solid #244866;box-shadow:-20px 0 70px rgba(0,0,0,.5);transform:translateX(105%);transition:.25s;overflow:auto;padding:22px}.editor-drawer.open{transform:none}.editor-drawer h2{margin:0 0 6px;font:700 22px 'Space Grotesk',sans-serif}.editor-drawer .sub{color:#91a6ba;font-size:12px;margin-bottom:18px}.editor-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.editor-tabs button,.editor-actions button{background:#0b1b2b;color:#fff;border:1px solid #244866;border-radius:6px;padding:8px 10px;cursor:pointer}.editor-tabs button.active,.editor-actions .primary{background:#1677ff;border-color:#1677ff}.editor-panel{display:none}.editor-panel.active{display:block}.editor-field{margin:12px 0}.editor-field label{display:block;color:#55a7ff;font-size:12px;font-weight:700;margin-bottom:5px}.editor-field input,.editor-field textarea,.editor-field select{width:100%;box-sizing:border-box;background:#030a11;color:#fff;border:1px solid #173149;border-radius:6px;padding:9px;font:12px Inter,system-ui,sans-serif}.editor-field textarea{min-height:100px;resize:vertical}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.editor-help{font-size:11px;color:#7f94a8;line-height:1.5;margin-top:12px}.editor-item{border:1px solid #173149;border-radius:7px;padding:12px;margin:9px 0}.editor-item strong{font-size:13px}.editor-item small{display:block;color:#91a6ba;margin:4px 0}.editor-item button{margin-right:5px;margin-top:6px;background:#0b1b2b;color:#fff;border:1px solid #244866;border-radius:5px;padding:6px 8px;cursor:pointer}.editor-item .delete{color:#ffb5b5;border-color:#6d3030}.edit-mode [data-editable]{outline:1px dashed #1677ff;outline-offset:4px;cursor:text}.edit-mode [data-editable]:hover{background:rgba(22,119,255,.08)}.editable-icon{display:inline-grid;place-items:center;min-width:22px;font:700 11px 'JetBrains Mono',monospace;color:#55a7ff}.editable-link .editable-icon{pointer-events:none}.editor-note{background:#0b1b2b;border:1px solid #173149;padding:10px;border-radius:6px;color:#91a6ba;font-size:11px}
 </style>
+
+<style id="arul-generated-design-overrides">
+:root{--bg:#020912;--bg2:#06111e;--panel:#071522;--panel2:#0b1d2e;--line:#17334d;--accent:#1677ff;--accent2:#63a9ff;--text:#f2f7ff;--muted:#9eb0c3}
+body{background:radial-gradient(circle at 78% 24%,rgba(22,119,255,.07),transparent 28%),var(--bg);color:var(--text)}
+.nav{background:rgba(2,9,18,.86);border-bottom:1px solid rgba(49,92,128,.35);backdrop-filter:blur(18px)}
+.nav__inner{min-height:76px}.nav__logo{font-family:'Space Grotesk',sans-serif;font-size:25px;letter-spacing:-.03em}.nav__logo-bracket{font-family:'JetBrains Mono',monospace;font-size:20px}.nav__links{gap:28px}.nav__link{font-family:Inter,system-ui,sans-serif;font-size:14px;color:#e0e9f3}.nav__link:hover{color:#55a7ff}
+.hero{min-height:calc(100vh - 76px);background:linear-gradient(180deg,rgba(2,9,18,.35),rgba(2,9,18,.7))}.hero__grid{grid-template-columns:1.05fr .95fr;gap:72px;padding:58px 0 76px}.hero__net{opacity:.22}.hero__content{padding-top:6px}.hero__title{font-size:clamp(70px,8vw,112px);letter-spacing:-.065em;margin:10px 0 22px}.hero__subtitle{font-size:18px;line-height:1.7;color:#d2dce7}.hero__mission{font-size:19px;line-height:1.55;color:#b7c6d5;max-width:620px}.hero__cta{margin:28px 0 20px}.btn{padding:13px 20px;border-radius:7px;font-size:15px}.btn--ghost{border-color:#2b4965;background:rgba(6,18,31,.55)}.hero__socials{gap:14px;margin-top:18px}.social-icon{width:62px;height:62px;border:1px solid #294863;background:rgba(7,21,34,.82);border-radius:9px;color:#f4f8ff;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700}.social-icon:hover{transform:translateY(-2px);color:#fff;border-color:#1677ff;box-shadow:0 8px 28px rgba(22,119,255,.15)}
+.social-icon span{max-width:48px;text-align:center}
+.terminal{border-color:#29435a;background:rgba(1,8,15,.88);box-shadow:0 25px 80px rgba(0,0,0,.35)}.terminal__bar{height:44px;background:#07131f}.terminal__dot{width:10px;height:10px}.terminal__body{padding:27px;font-size:15px}.terminal__title{font-size:13px;color:#9aabbc}
+.section{padding:95px 0}.section__title{letter-spacing:-.04em}.section__lede{font-size:15px}.about__grid{grid-template-columns:.7fr 1.3fr;gap:52px;align-items:stretch;padding:34px 0;background:rgba(7,21,34,.52);border:1px solid rgba(39,69,95,.65);border-radius:12px}.about__photo{padding-left:26px}.about__copy{padding-right:26px}.photo-frame{height:100%;border:none;background:linear-gradient(145deg,#071827,#040d16);display:grid;place-items:center}.photo-frame>div{border:1px solid #244762;width:100%;height:100%;min-height:390px;border-radius:10px}.about__copy p{font-size:15.5px;line-height:1.85;color:#c2cfdb}.about__roles{margin:24px 0}.chip{background:rgba(7,21,34,.7);border-color:#244762}.about__stats{margin-top:28px}.stat{border-top-color:#244762}.stat__num{color:#f2f7ff}.stat__label{font-size:12px}
+.skills__grid,.cert__grid,.projects__grid,.teaching__grid,.achieve__grid,.gallery__grid,.blog__grid,.badges__grid{gap:18px}.cert-card,.project-card,.teaching-card,.achieve-card,.gallery-item,.blog-card,.badge-card,.social-category{background:rgba(7,21,34,.82);border-color:#203c55}
+footer{background:#020810}
+#portfolioEditor,#portfolioCMS{font-family:Inter,system-ui,sans-serif}
+@media(max-width:900px){.hero__grid{grid-template-columns:1fr;gap:45px}.hero__content{order:-1}.about__grid{grid-template-columns:1fr}.about__photo{padding:0 26px}.about__copy{padding:0 26px 26px}}
+</style>
 </head>
 <body>
 
@@ -69,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;background:#040c14}.foote
       <div class="nav__actions"><button class="edit-mode-btn" id="editModeBtn" type="button">Edit Mode</button>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
           <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 1HTB.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8AHTB HTB 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          
         </button>
         <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -120,19 +135,12 @@ footer{border-top:1px solid var(--line);padding:35px 0;background:#040c14}.foote
             </a>
           </div>
 
-          <div class="hero__socials">
-            <a href="https://github.com/ArulOly" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.2HTB HTB.3HTB 7.86 10.HTB.57.1.78-.25.78-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.2HTB-1.7-1.2HTB-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.HTB6.1-.74.4-1.26.73-1.55-2.55-.2HTB-5.23-1.28-5.23-5.7 0-1.26.45-2.2HTB 1.1HTB-3.1-.12-.2HTB-.51-1.46.11-3.04 0 0 .HTB7-.31 3.18 1.18a11 11 0 0 1 5.7HTB 0c2.2-1.4HTB 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.1HTB 1.84 1.1HTB 3.1 0 4.43-2.6HTB 5.41-5.25 5.6HTB.41.36.77 1.07.77 2.16v3.2c0 .31.21.65.7HTB.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.HTB4v5.67HHTB.34VHTBh3.42v1.56h.05c.48-.HTB 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56VHTBh3.56v11.45ZM22.22 0H1.77C.7HTB 0 0 .77 0 1.73v20.54C0 23.23.7HTB 24 1.77 24h20.45c.HTB8 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-            </a>
-            <a href="mailto:ArulOlysl@gmail.com" aria-label="Email" class="social-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5Z" stroke="currentColor" stroke-width="1.6"/><path d="M3 6lHTB 7 HTB-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="https://github.com/ArulOly" target="_blank" rel="noopener" aria-label="X (Twitter)" class="social-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.HTB 2H22l-7.4 8.46L23 22h-6.HTBl-5.4-7.06L4.6 22H1.5l7.HTB-HTB.03L1 2h7l4.HTB 6.43L18.HTB 2Zm-2.4 18h1.HTBL7.6 4H5.6l10.HTB 16Z"/></svg>
-            </a>
+          <div class="hero__socials" id="heroSocials">
+            <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon"><span>in</span></a>
+            <a href="https://github.com/ArulOly" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon"><span>GH</span></a>
+            <a href="https://www.credly.com/users/arul-oly" target="_blank" rel="noopener" aria-label="Credly" class="social-icon"><span>cert</span></a>
+            <a href="https://drive.google.com/drive/folders/1nfbIYM8dAlEj3Kvex8w_Itxb-JWLlIzx" target="_blank" rel="noopener" aria-label="Google Drive" class="social-icon"><span>DR</span></a>
+            <a href="https://tryhackme.com/p/iamaruloly" target="_blank" rel="noopener" aria-label="TryHackMe" class="social-icon"><span>THM</span></a>
           </div>
         </div>
       </div>
@@ -754,10 +762,10 @@ footer{border-top:1px solid var(--line);padding:35px 0;background:#040c14}.foote
       <p class="footer__tagline">IT • Networking • Cybersecurity • Python • AI &amp; Automation</p>
       <div class="footer__socials">
         <a href="https://github.com/ArulOly" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.2HTB HTB.3HTB 7.86 10.HTB.57.1.78-.25.78-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.2HTB-1.7-1.2HTB-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.HTB6.1-.74.4-1.26.73-1.55-2.55-.2HTB-5.23-1.28-5.23-5.7 0-1.26.45-2.2HTB 1.1HTB-3.1-.12-.2HTB-.51-1.46.11-3.04 0 0 .HTB7-.31 3.18 1.18a11 11 0 0 1 5.7HTB 0c2.2-1.4HTB 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.1HTB 1.84 1.1HTB 3.1 0 4.43-2.6HTB 5.41-5.25 5.6HTB.41.36.77 1.07.77 2.16v3.2c0 .31.21.65.7HTB.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          
         </a>
         <a href="https://www.linkedin.com/in/arul-oly-460a77394/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.HTB4v5.67HHTB.34VHTBh3.42v1.56h.05c.48-.HTB 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56VHTBh3.56v11.45ZM22.22 0H1.77C.7HTB 0 0 .77 0 1.73v20.54C0 23.23.7HTB 24 1.77 24h20.45c.HTB8 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          
         </a>
         <a href="mailto:ArulOlysl@gmail.com" aria-label="Email" class="social-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5Z" stroke="currentColor" stroke-width="1.6"/><path d="M3 6lHTB 7 HTB-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -911,4 +919,5 @@ collectEditable();load();renderLinks();renderCollection('projects');renderCollec
 })();
 </script>
 </body>
+</html>
 </html>

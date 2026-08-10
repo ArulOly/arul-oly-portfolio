@@ -751,7 +751,137 @@ footer{background:#020810}
         </div>
       </div>
     </section>
-  </main>
+  
+<style id="arul-cli-style">
+/* CLI addition: intentionally follows the existing portfolio's dark/blue terminal styling. */
+.cli-lab{padding:70px 0 20px}
+.cli-lab__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cli-lab__terminal{border:1px solid #1c3a55;border-radius:10px;background:#06121d;overflow:hidden;box-shadow:0 14px 35px rgba(0,0,0,.18)}
+.cli-lab__bar{height:42px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #173149;background:#081722}
+.cli-lab__dot{width:10px;height:10px;border-radius:50%;display:block;background:#263b4d}
+.cli-lab__title{margin-left:8px;font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9bb3c8}
+.cli-lab__body{padding:17px;font:13px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:180px}
+.cli-lab__prompt{color:#45ff8a}
+.cli-lab__output{color:#c8d8e8;white-space:pre-wrap;margin:4px 0 12px}
+.cli-lab__cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cli-lab__cmd{border:1px solid #21445f;background:#071827;color:#b9d8f1;border-radius:5px;padding:6px 9px;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer}
+.cli-lab__cmd:hover{border-color:#1976ff;color:#fff}
+.cli-lab__inputrow{display:flex;gap:7px;margin-top:10px}
+.cli-lab__input{flex:1;min-width:0;background:#030a11;border:1px solid #173149;color:#fff;border-radius:5px;padding:8px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}
+.cli-lab__run{border:1px solid #1976ff;background:#0b1c2d;color:#fff;border-radius:5px;padding:8px 11px;font:600 11px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer}
+.cli-lab__note{margin-top:11px;color:#7890a5;font:11px/1.5 Inter,system-ui,sans-serif}
+@media(max-width:800px){.cli-lab__grid{grid-template-columns:1fr}.cli-lab{padding-top:45px}}
+</style>
+
+<section class="cli-lab" id="cli-lab" aria-label="Windows and Linux CLI">
+  <div class="section__heading">
+    <span class="section__eyebrow">$ terminal --help</span>
+    <h2>Windows <span>CLI</span> &amp; Linux <span>CLI</span></h2>
+  </div>
+
+  <div class="cli-lab__grid">
+    <div class="cli-lab__terminal">
+      <div class="cli-lab__bar">
+        <span class="cli-lab__dot"></span><span class="cli-lab__dot"></span><span class="cli-lab__dot"></span>
+        <span class="cli-lab__title">Windows Command Prompt</span>
+      </div>
+      <div class="cli-lab__body">
+        <div><span class="cli-lab__prompt">C:\Arul&gt;</span> <span id="winCommand">whoami</span></div>
+        <div class="cli-lab__output" id="winOutput">ArulOly\student</div>
+        <div class="cli-lab__cmds">
+          <button class="cli-lab__cmd" data-cli="win" data-command="whoami">whoami</button>
+          <button class="cli-lab__cmd" data-cli="win" data-command="ipconfig">ipconfig</button>
+          <button class="cli-lab__cmd" data-cli="win" data-command="hostname">hostname</button>
+          <button class="cli-lab__cmd" data-cli="win" data-command="ver">ver</button>
+          <button class="cli-lab__cmd" data-cli="win" data-command="dir">dir</button>
+        </div>
+        <div class="cli-lab__inputrow">
+          <input class="cli-lab__input" id="winInput" placeholder="Try a safe command..." autocomplete="off">
+          <button class="cli-lab__run" data-run="win">Run</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cli-lab__terminal">
+      <div class="cli-lab__bar">
+        <span class="cli-lab__dot"></span><span class="cli-lab__dot"></span><span class="cli-lab__dot"></span>
+        <span class="cli-lab__title">Linux Terminal</span>
+      </div>
+      <div class="cli-lab__body">
+        <div><span class="cli-lab__prompt">arul@portfolio:~$</span> <span id="linuxCommand">whoami</span></div>
+        <div class="cli-lab__output" id="linuxOutput">arul</div>
+        <div class="cli-lab__cmds">
+          <button class="cli-lab__cmd" data-cli="linux" data-command="whoami">whoami</button>
+          <button class="cli-lab__cmd" data-cli="linux" data-command="ip addr">ip addr</button>
+          <button class="cli-lab__cmd" data-cli="linux" data-command="hostname">hostname</button>
+          <button class="cli-lab__cmd" data-cli="linux" data-command="pwd">pwd</button>
+          <button class="cli-lab__cmd" data-cli="linux" data-command="ls">ls</button>
+        </div>
+        <div class="cli-lab__inputrow">
+          <input class="cli-lab__input" id="linuxInput" placeholder="Try a safe command..." autocomplete="off">
+          <button class="cli-lab__run" data-run="linux">Run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cli-lab__note">
+    Browser-based CLI showcase — completely free, requires no installation, and does not execute commands on your computer.
+  </div>
+</section>
+
+<script id="arul-cli-script">
+(function(){
+  const win = {
+    whoami:"ArulOly\\student",
+    ipconfig:"Windows IP Configuration\n\nEthernet adapter: Portfolio:\n   IPv4 Address . . . . . : 192.168.1.20\n   Subnet Mask . . . . . : 255.255.255.0",
+    hostname:"ARUL-PORTFOLIO",
+    ver:"Microsoft Windows [Version 11]",
+    dir:" Volume in drive C is Portfolio\n\n Directory of C:\\Arul\n\n<DIR>          Projects\n<DIR>          Learning\n<DIR>          Certifications"
+  };
+  const linux = {
+    whoami:"arul",
+    "ip addr":"2: eth0: <UP,BROADCAST,RUNNING>\n    inet 192.168.1.21/24",
+    hostname:"arul-portfolio",
+    pwd:"/home/arul",
+    ls:"projects  learning-notes  certifications  networking  scripts"
+  };
+
+  function run(type, command){
+    const map = type==="win" ? win : linux;
+    const output = map[command];
+    const commandEl = document.getElementById(type==="win"?"winCommand":"linuxCommand");
+    const outputEl = document.getElementById(type==="win"?"winOutput":"linuxOutput");
+    commandEl.textContent = command;
+    outputEl.textContent = output || "Command not available in this portfolio demo.";
+  }
+
+  document.querySelectorAll(".cli-lab__cmd").forEach(btn=>{
+    btn.addEventListener("click",()=>run(btn.dataset.cli,btn.dataset.command));
+  });
+
+  document.querySelectorAll("[data-run]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const type=btn.dataset.run;
+      const input=document.getElementById(type==="win"?"winInput":"linuxInput");
+      const command=input.value.trim().toLowerCase();
+      if(command) run(type,command);
+    });
+  });
+
+  ["win","linux"].forEach(type=>{
+    const input=document.getElementById(type==="win"?"winInput":"linuxInput");
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){
+        const command=input.value.trim().toLowerCase();
+        if(command) run(type,command);
+      }
+    });
+  });
+})();
+</script>
+
+</main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">

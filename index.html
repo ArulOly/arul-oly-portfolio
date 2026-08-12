@@ -65,6 +65,85 @@ footer{background:#020810}
 .hero__socials .social-icon{overflow:hidden}
 </style>
 
+
+
+
+
+<style id="complete-custom-editor-hide-old">
+#portfolioCMS,
+#completeEditor,
+.editor-launcher,
+.editor-drawer,
+.edit-mode-btn,
+#editorLauncher,
+#editModeBtn {
+  display:none !important;
+}
+</style>
+
+<style id="complete-custom-editor-style">
+#portfolioCustomizer{
+  position:fixed;inset:0;z-index:100000;display:none;
+  background:#020810;color:#edf6ff;font-family:Inter,system-ui,sans-serif
+}
+#portfolioCustomizer.open{display:flex}
+#portfolioCustomizer *{box-sizing:border-box}
+.pce-side{width:250px;flex:none;background:#06121d;border-right:1px solid #173149;padding:18px 12px;display:flex;flex-direction:column}
+.pce-brand{font:700 18px "Space Grotesk",sans-serif;padding:8px 10px 20px;color:#fff}
+.pce-brand b{color:#1677ff}
+.pce-nav{display:flex;flex-direction:column;gap:4px}
+.pce-tab{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#91a6ba;border-radius:6px;padding:10px 11px;cursor:pointer;font-size:12px}
+.pce-tab:hover,.pce-tab.active{background:#0a1b2b;border-color:#244866;color:#fff}
+.pce-side-note{margin-top:auto;padding:10px;color:#627b91;font-size:10px;line-height:1.55}
+.pce-main{min-width:0;flex:1;display:flex;flex-direction:column}
+.pce-top{height:64px;flex:none;border-bottom:1px solid #173149;background:#06121d;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.pce-top h2{margin:0;font-size:17px}
+.pce-status{font:10px "JetBrains Mono",monospace;color:#59ff92;margin-top:3px}
+.pce-actions{display:flex;gap:7px;flex-wrap:wrap}
+.pce-btn{border:1px solid #244866;background:#0b1b2b;color:#fff;border-radius:5px;padding:8px 11px;cursor:pointer;font-size:11px}
+.pce-btn.primary{background:#1677ff;border-color:#1677ff}
+.pce-btn.danger{border-color:#693434;color:#ffbcbc}
+.pce-content{overflow:auto;padding:24px;max-width:1180px;width:100%}
+.pce-pane{display:none}.pce-pane.active{display:block}
+.pce-card{background:#061522;border:1px solid #173149;border-radius:8px;padding:17px;margin-bottom:15px}
+.pce-card h3{font-size:14px;margin:0 0 12px}
+.pce-card h4{font-size:12px;margin:16px 0 8px;color:#d9e7f4}
+.pce-note{font-size:11px;line-height:1.6;color:#8196a9}
+.pce-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.pce-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pce-field{margin:10px 0}.pce-field label{display:block;color:#68b6ff;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.pce-field input,.pce-field textarea,.pce-field select{width:100%;background:#030a11;color:#fff;border:1px solid #173149;border-radius:5px;padding:9px;font:12px Inter,system-ui,sans-serif}
+.pce-field textarea{min-height:100px;resize:vertical}
+.pce-list{display:flex;flex-direction:column;gap:9px}
+.pce-item{border:1px solid #173149;background:#071827;border-radius:7px;padding:12px}
+.pce-item-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pce-item-title{font-weight:700;font-size:12px}
+.pce-item-actions{display:flex;gap:5px;flex-wrap:wrap}
+.pce-mini{border:1px solid #244866;background:#0b1b2b;color:#fff;border-radius:4px;padding:5px 7px;cursor:pointer;font-size:10px}
+.pce-mini.primary{background:#1677ff;border-color:#1677ff}
+.pce-mini.danger{color:#ffbcbc;border-color:#693434}
+.pce-check{display:flex;align-items:center;gap:8px;color:#b9cad8;font-size:11px;margin:8px 0}
+.pce-check input{width:auto}
+.pce-range{width:100%}
+.pce-media{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}
+.pce-media img{width:58px;height:58px;object-fit:contain;background:#071522;border:1px solid #244866;border-radius:7px;padding:7px}
+.pce-kbd{display:inline-block;border:1px solid #244866;border-bottom-width:2px;background:#071522;border-radius:4px;padding:2px 5px;font:10px "JetBrains Mono",monospace;color:#cfe2f2}
+.pce-color-row{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center}
+.pce-color{height:38px;padding:3px !important}
+.pce-empty{padding:18px;border:1px dashed #244866;border-radius:7px;color:#71879b;font-size:11px;text-align:center}
+.pce-editing [data-pce-editable]{outline:1px dashed #1677ff;outline-offset:3px;cursor:text}
+.pce-editing [data-pce-editable]:hover{background:rgba(22,119,255,.07)}
+.pce-selection{position:fixed;pointer-events:none;border:2px solid #1677ff;z-index:100001;display:none}
+@media(max-width:800px){
+  .pce-side{width:65px;padding:14px 7px}.pce-brand{font-size:0;text-align:center}.pce-brand b{font-size:18px}
+  .pce-tab{font-size:0;text-align:center}.pce-tab:first-letter{font-size:16px}.pce-side-note{display:none}
+  .pce-grid,.pce-grid-3{grid-template-columns:1fr}.pce-top{height:auto;min-height:64px;padding:10px}
+}
+</style>
+
+<style id="arul-logo-studio-css">
+#arulLogoStudio{display:block}.als-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.als-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.als-card{background:#071827;border:1px solid #173149;border-radius:7px;padding:13px}.als-card h4{margin:0 0 8px;font-size:12px}.als-preview{height:92px;border:1px dashed #244866;border-radius:6px;background:#030a11;display:flex;align-items:center;justify-content:center;margin:8px 0;overflow:hidden}.als-preview img{max-width:90%;max-height:80px;object-fit:contain}.als-placeholder{font-size:10px;color:#627b91;text-align:center;padding:10px}.als-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.als-input{width:100%;background:#030a11;color:#fff;border:1px solid #173149;border-radius:5px;padding:8px;font-size:11px}.als-small{font-size:10px;color:#8196a9;line-height:1.5}.als-drop{border:1px dashed #244866;border-radius:6px;padding:14px;text-align:center;color:#8196a9;font-size:10px;cursor:pointer}.als-drop.drag{border-color:#1677ff;background:#071b2b;color:#fff}.als-library{display:flex;flex-direction:column;gap:8px}.als-library-item{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:#071827;border:1px solid #173149;border-radius:6px;padding:8px}.als-library-item img{width:52px;height:42px;object-fit:contain;background:#030a11;border:1px solid #173149;border-radius:4px}@media(max-width:800px){.als-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -980,7 +1059,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 <style id="editable-portfolio-style">
 #portfolioCMS{position:fixed;right:18px;bottom:18px;z-index:99999;font-family:Inter,system-ui,sans-serif}.cms-open{background:#071522;color:#fff;border:1px solid #1677ff;border-radius:7px;padding:11px 15px;font-weight:700;cursor:pointer;box-shadow:0 12px 35px #0008}.cms-panel{display:none;width:min(520px,calc(100vw - 28px));max-height:86vh;overflow:auto;background:#071522;color:#edf6ff;border:1px solid #244866;border-radius:12px;padding:18px;box-shadow:0 25px 80px #000b}.cms-panel.show{display:block}.cms-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.cms-head h3{margin:0}.cms-x{background:none!important;border:0!important;color:#91a6ba;font-size:20px;cursor:pointer}.cms-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.cms-tab{background:#0b1b2b;color:#b9c9d8;border:1px solid #173149;border-radius:6px;padding:7px 9px;cursor:pointer}.cms-tab.active{background:#1677ff;color:#fff;border-color:#1677ff}.cms-page{display:none}.cms-page.active{display:block}.cms-field{margin:11px 0}.cms-field label{display:block;color:#55a7ff;font-size:11px;font-weight:700;margin-bottom:5px}.cms-field input,.cms-field textarea,.cms-field select{width:100%;box-sizing:border-box;background:#030a11;color:#fff;border:1px solid #173149;border-radius:6px;padding:9px;font:12px Inter,system-ui,sans-serif}.cms-field textarea{min-height:88px;resize:vertical}.cms-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cms-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.cms-btn{background:#0b1b2b;color:#fff;border:1px solid #244866;border-radius:6px;padding:9px 11px;cursor:pointer}.cms-primary{background:#1677ff;border-color:#1677ff}.cms-danger{border-color:#a33;color:#ffb5b5}.cms-list{display:grid;gap:8px;margin-top:10px}.cms-item{border:1px solid #173149;background:#030a11;border-radius:7px;padding:10px}.cms-item strong{display:block;margin-bottom:3px}.cms-item small{color:#91a6ba}.cms-edit{float:right}.cms-help{font-size:11px;color:#91a6ba;line-height:1.5}.cms-on [data-cms-edit]{outline:1px dashed #1677ff;outline-offset:3px;cursor:text}.cms-on [data-cms-edit]:hover{background:#1677ff12}@media(max-width:600px){.cms-row{grid-template-columns:1fr}}
-</style><div id="portfolioCMS"><button class="cms-open" type="button">✎ My Portfolio Editor</button><div class="cms-panel"><div class="cms-head"><h3>Arul Oly — Private Portfolio Editor</h3><button class="cms-x" type="button">×</button></div><p class="cms-help">This editor is built into your HTML file. Edit the page directly, manage sections, save changes in this browser, or export a new standalone HTML file.</p><div class="cms-tabs"><button class="cms-tab active" data-page="profile">Profile</button><button class="cms-tab" data-page="education">Education</button><button class="cms-tab" data-page="projects">Projects</button><button class="cms-tab" data-page="notes">Learning Notes</button><button class="cms-tab" data-page="recommendations">Recommendations</button><button class="cms-tab" data-page="links">Links</button><button class="cms-tab" data-page="page">Direct Edit</button></div>
+</style><div id="portfolioCMS"><button class="cms-open" type="button">✎ Edit Mode</button><div class="cms-panel"><div class="cms-head"><h3>Arul Oly — Private Portfolio Editor</h3><button class="cms-x" type="button">×</button></div><p class="cms-help">This editor is built into your HTML file. Edit the page directly, manage sections, save changes in this browser, or export a new standalone HTML file.</p><div class="cms-tabs"><button class="cms-tab active" data-page="profile">Profile</button><button class="cms-tab" data-page="education">Education</button><button class="cms-tab" data-page="projects">Projects</button><button class="cms-tab" data-page="notes">Learning Notes</button><button class="cms-tab" data-page="recommendations">Recommendations</button><button class="cms-tab" data-page="links">Links</button><button class="cms-tab" data-page="page">Direct Edit</button></div>
 <div class="cms-page active" id="cms-profile"><div class="cms-field"><label>Name</label><input id="cmsName" value="Arul Oly"></div><div class="cms-field"><label>Professional headline</label><input id="cmsHeadline" placeholder="IT Student | Networking | Cybersecurity | AI"></div><div class="cms-field"><label>About Me</label><textarea id="cmsAbout"></textarea></div><div class="cms-field"><label>Skills / Focus (comma separated)</label><input id="cmsSkills" placeholder="Networking, Cybersecurity, Python, AI"></div><div class="cms-actions"><button class="cms-btn cms-primary" id="cmsApplyProfile">Apply</button></div></div>
 <div class="cms-page" id="cms-education"><div class="cms-row"><div class="cms-field"><label>Institution</label><input id="eduTitle" value="Anderson Secondary School"></div><div class="cms-field"><label>Period</label><input id="eduPeriod" value="2022 — 2025"></div></div><div class="cms-field"><label>Description</label><textarea id="eduDesc" placeholder="Add your education details..."></textarea></div><div class="cms-actions"><button class="cms-btn cms-primary" id="eduAdd">Add / Update Education</button></div><div class="cms-list" id="eduList"></div></div>
 <div class="cms-page" id="cms-projects"><div class="cms-field"><label>Project title</label><input id="prTitle" placeholder="Project name"></div><div class="cms-field"><label>Description</label><textarea id="prDesc" placeholder="What did you build or accomplish?"></textarea></div><div class="cms-field"><label>Technologies</label><input id="prTech" placeholder="Python, HTML, JavaScript"></div><div class="cms-field"><label>Project link</label><input id="prLink" placeholder="https://..."></div><div class="cms-actions"><button class="cms-btn cms-primary" id="prAdd">Add Project</button></div><div class="cms-list" id="prList"></div></div>
@@ -989,7 +1068,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 <div class="cms-page" id="cms-links"><div class="cms-field"><label>LinkedIn</label><input id="lnLinkedIn" value="https://www.linkedin.com/in/arul-oly-460a77394/"></div><div class="cms-field"><label>Credly</label><input id="lnCredly" value="https://www.credly.com/users/arul-oly"></div><div class="cms-field"><label>GitHub</label><input id="lnGitHub" value="https://github.com/ArulOly"></div><div class="cms-field"><label>Google Drive</label><input id="lnDrive" value="https://drive.google.com/drive/folders/1nfbIYM8dAlEj3Kvex8w_Itxb-JWLlIzx"></div><div class="cms-field"><label>Hack The Box</label><input id="lnHTB" value="https://profile.hackthebox.com/profile/019d5120-55b6-7368-9bd0-abf071ed2b31"></div><div class="cms-field"><label>TryHackMe</label><input id="lnTHM" value="https://tryhackme.com/p/iamaruloly"></div><div class="cms-actions"><button class="cms-btn cms-primary" id="lnApply">Save Links</button></div></div>
 <div class="cms-page" id="cms-page"><p class="cms-help">Enable Direct Edit, then click highlighted text anywhere on the portfolio and type. This lets you edit project cards, learning notes, education, badges, headings, descriptions and other existing content without opening code.</p><div class="cms-actions"><button class="cms-btn cms-primary" id="directToggle">Enable Direct Edit</button><button class="cms-btn" id="saveAll">Save Everything</button><button class="cms-btn" id="exportAll">Export Edited HTML</button><button class="cms-btn cms-danger" id="resetAll">Reset Saved Data</button></div></div>
 </div></div><script id="editable-portfolio-script">(()=>{const K='arulOlyPrivateCMS5',R=document.getElementById('portfolioCMS');if(!R)return;const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];const state=JSON.parse(localStorage.getItem(K)||'{"edu":[],"projects":[],"notes":[],"recs":{},"fields":{}}');const sels=['.hero__title','.hero__subtitle','.hero__mission','.about__copy p','.about__roles .chip','.timeline__date','.timeline__card h3','.timeline__org','.timeline__card p','.cert-card h3','.cert-card p','.project-card h3','.project-card p','.project-card__tags span','.teaching-card h3','.teaching-card p','.achieve-card__num','.achieve-card p','.gallery-item figcaption','.blog-card__tag','.blog-card h3','.blog-card p','.social-category__title','.social-pill','.partner-pill'];function mark(){let i=0;qa(sels.join(',')).forEach(n=>{if(!n.dataset.cmsEdit){n.dataset.cmsEdit='1';n.dataset.cmsKey='n'+i++}})}mark();function persist(){localStorage.setItem(K,JSON.stringify(state))}function renderList(id,arr){const e=q('#'+id);e.innerHTML=arr.map((x,i)=>`<div class="cms-item"><button class="cms-btn cms-edit" data-del="${id}:${i}">Delete</button><strong>${x.title||x.name||''}</strong><small>${x.period||x.tech||x.text||x.desc||''}</small></div>`).join('');e.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const [type,i]=b.dataset.del.split(':');if(type==='prList')state.projects.splice(+i,1);if(type==='noList')state.notes.splice(+i,1);if(type==='reList')state.recs.splice(+i,1);if(type==='eduList')state.edu.splice(+i,1);persist();render()})}function render(){renderList('eduList',state.edu);renderList('prList',state.projects);renderList('noList',state.notes);renderList('reList',state.recs);const about=state.fields.about;if(about){const a=q('.about__copy p');if(a)a.textContent=about}if(state.fields.headline){const x=q('.hero__subtitle');if(x)x.textContent=state.fields.headline}if(state.fields.name){const x=q('.hero__title');if(x)x.textContent=state.fields.name}if(state.fields.skills){const x=q('.about__roles');if(x)x.innerHTML=state.fields.skills.split(',').map(s=>`<span class="chip">${s.trim()}</span>`).join('')}}R.querySelector('.cms-open').onclick=()=>q('.cms-panel').classList.add('show');R.querySelector('.cms-x').onclick=()=>q('.cms-panel').classList.remove('show');qa('.cms-tab').forEach(b=>b.onclick=()=>{qa('.cms-tab').forEach(x=>x.classList.remove('active'));qa('.cms-page').forEach(x=>x.classList.remove('active'));b.classList.add('active');q('#cms-'+b.dataset.page).classList.add('active')});q('#cmsApplyProfile').onclick=()=>{state.fields={...state.fields,name:q('#cmsName').value,headline:q('#cmsHeadline').value,about:q('#cmsAbout').value,skills:q('#cmsSkills').value};persist();render();alert('Profile updated.')};q('#eduAdd').onclick=()=>{state.edu.push({title:q('#eduTitle').value,period:q('#eduPeriod').value,desc:q('#eduDesc').value});persist();render()};q('#prAdd').onclick=()=>{state.projects.push({title:q('#prTitle').value,desc:q('#prDesc').value,tech:q('#prTech').value,link:q('#prLink').value});persist();render()};q('#noAdd').onclick=()=>{state.notes.push({title:q('#noTitle').value,desc:q('#noDesc').value,link:q('#noLink').value});persist();render()};q('#reAdd').onclick=()=>{state.recs.push({name:q('#reName').value,text:q('#reText').value});persist();render()};q('#lnApply').onclick=()=>{const vals=['LinkedIn','Credly','GitHub','Drive','HTB','THM'].map(x=>q('#ln'+x)?.value);const as=qa('a');const names=['linkedin.com','credly.com','github.com','drive.google.com','hackthebox.com','tryhackme.com'];names.forEach((n,i)=>as.filter(a=>a.href.includes(n)).forEach(a=>a.href=vals[i]));persist();alert('Links updated.')};q('#directToggle').onclick=()=>{const on=document.body.classList.toggle('cms-on');qa('[data-cms-edit]').forEach(n=>n.contentEditable=on?'true':'false');q('#directToggle').textContent=on?'Disable Direct Edit':'Enable Direct Edit'};q('#saveAll').onclick=()=>{qa('[data-cms-edit]').forEach(n=>{if(n.dataset.cmsEdit)n.dataset.cmsSaved=n.innerHTML});persist();alert('Saved in this browser.')};q('#resetAll').onclick=()=>{if(confirm('Reset all saved portfolio data?')){localStorage.removeItem(K);location.reload()}};q('#exportAll').onclick=()=>{const c=document.documentElement.cloneNode(true);c.querySelector('#portfolioCMS')?.remove();c.querySelector('#editable-portfolio-style')?.remove();c.querySelector('#editable-portfolio-script')?.remove();const b=new Blob(['<!doctype html>\n'+c.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Arul_Oly_Portfolio_edited.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};q('#cmsAbout').value=state.fields.about||'';q('#cmsHeadline').value=state.fields.headline||'';q('#cmsSkills').value=state.fields.skills||'';render()})();</script>
-<button class="editor-launcher" id="editorLauncher">✎ Edit My Portfolio</button>
+
 <aside class="editor-drawer" id="editorDrawer" aria-label="Portfolio editor">
   <h2>Arul Oly — Full Portfolio Editor</h2>
   <div class="sub">Edit the portfolio itself — text, links, social profiles, projects, learning notes, recommendations, education, logos and more.</div>
@@ -1071,167 +1150,919 @@ collectEditable();load();renderLinks();renderCollection('projects');renderCollec
 })();
 </script>
 
-<script id="arul-full-editable-logo-script">
+
+
+
+
+
+
+<style id="complete-portfolio-editor-style">
+#completeEditor{position:fixed;inset:0;z-index:99999;display:none;background:#030a11;color:#edf6ff;font-family:Inter,system-ui,sans-serif}
+#completeEditor.open{display:flex}
+#completeEditor .ce-sidebar{width:235px;flex:none;border-right:1px solid #173149;background:#06121d;padding:20px 14px;display:flex;flex-direction:column}
+#completeEditor .ce-brand{font:700 18px ui-monospace,SFMono-Regular,Consolas,monospace;color:#fff;padding:8px 10px 22px}
+#completeEditor .ce-brand span{color:#1976ff}
+#completeEditor .ce-nav{display:flex;flex-direction:column;gap:5px}
+#completeEditor .ce-tab{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#91a6ba;padding:10px 11px;border-radius:6px;cursor:pointer;font-size:12px}
+#completeEditor .ce-tab:hover,#completeEditor .ce-tab.active{background:#0a1b2b;border-color:#173b59;color:#fff}
+#completeEditor .ce-bottom{margin-top:auto;color:#668097;font-size:10px;line-height:1.5;padding:10px}
+#completeEditor .ce-main{min-width:0;flex:1;display:flex;flex-direction:column}
+#completeEditor .ce-top{height:62px;flex:none;border-bottom:1px solid #173149;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#06121d}
+#completeEditor .ce-top h2{margin:0;font-size:17px}
+#completeEditor .ce-actions{display:flex;gap:8px}
+#completeEditor button{font:600 11px Inter,system-ui,sans-serif}
+#completeEditor .ce-btn{border:1px solid #244866;background:#0b1b2b;color:#fff;border-radius:5px;padding:9px 12px;cursor:pointer}
+#completeEditor .ce-btn.primary{background:#1677ff;border-color:#1677ff}
+#completeEditor .ce-btn.danger{border-color:#713b3b;color:#ffb9b9}
+#completeEditor .ce-close{background:transparent;border-color:#29455d}
+#completeEditor .ce-content{overflow:auto;padding:25px;max-width:1100px;width:100%;box-sizing:border-box}
+#completeEditor .ce-pane{display:none}
+#completeEditor .ce-pane.active{display:block}
+#completeEditor .ce-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#completeEditor .ce-card{border:1px solid #173149;background:#061522;border-radius:8px;padding:17px}
+#completeEditor .ce-card h3{margin:0 0 13px;font-size:14px}
+#completeEditor label{display:block;color:#70b8ff;font-size:10px;font-weight:700;margin:10px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+#completeEditor input,#completeEditor textarea,#completeEditor select{width:100%;box-sizing:border-box;background:#030a11;color:#fff;border:1px solid #173149;border-radius:5px;padding:9px;font:12px Inter,system-ui,sans-serif}
+#completeEditor textarea{min-height:100px;resize:vertical}
+#completeEditor .ce-list{display:flex;flex-direction:column;gap:10px}
+#completeEditor .ce-item{border:1px solid #173149;background:#071827;border-radius:7px;padding:13px}
+#completeEditor .ce-item-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#completeEditor .ce-item-title{font-weight:700;font-size:12px}
+#completeEditor .ce-item-actions{display:flex;gap:5px}
+#completeEditor .ce-item-actions button{border:1px solid #244866;background:#0b1b2b;color:#fff;border-radius:4px;padding:5px 7px;cursor:pointer}
+#completeEditor .ce-add{margin-top:12px}
+#completeEditor .ce-logo{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}
+#completeEditor .ce-logo img{width:58px;height:58px;object-fit:contain;border:1px solid #244866;border-radius:7px;background:#071522;padding:7px}
+#completeEditor .ce-note{color:#8196a9;font-size:11px;line-height:1.6;margin-bottom:16px}
+#completeEditor .ce-status{color:#52ff8a;font:11px ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:760px){#completeEditor .ce-sidebar{width:65px;padding:15px 7px}#completeEditor .ce-brand{font-size:0;text-align:center}#completeEditor .ce-brand span{font-size:18px}#completeEditor .ce-tab{font-size:0;text-align:center}#completeEditor .ce-tab::first-letter{font-size:16px}#completeEditor .ce-bottom{display:none}#completeEditor .ce-grid{grid-template-columns:1fr}#completeEditor .ce-top{padding:0 12px}}
+</style>
+
+<div id="completeEditor" aria-hidden="true">
+  <aside class="ce-sidebar">
+    <div class="ce-brand">&lt;<span>A</span>/&gt; Editor</div>
+    <nav class="ce-nav">
+      <button class="ce-tab active" data-pane="dashboard">⌂ Dashboard</button>
+      <button class="ce-tab" data-pane="profile">◉ Profile</button>
+      <button class="ce-tab" data-pane="education">▣ Education</button>
+      <button class="ce-tab" data-pane="projects">▤ Projects</button>
+      <button class="ce-tab" data-pane="learning">✎ Learning Notes</button>
+      <button class="ce-tab" data-pane="recommendations">★ Recommendations</button>
+      <button class="ce-tab" data-pane="links">↗ Links & Socials</button>
+      <button class="ce-tab" data-pane="logos">▧ Logos & Images</button>
+      <button class="ce-tab" data-pane="appearance">⚙ Content Settings</button>
+    </nav>
+    <div class="ce-bottom">Your editor is local to this browser. Export your finished portfolio when ready.</div>
+  </aside>
+
+  <main class="ce-main">
+    <header class="ce-top">
+      <div><h2 id="ceTitle">Portfolio Dashboard</h2><div class="ce-status" id="ceStatus">● Ready</div></div>
+      <div class="ce-actions">
+        <button class="ce-btn" id="cePreview">Preview Portfolio</button>
+        <button class="ce-btn primary" id="ceSave">Save Changes</button>
+        <button class="ce-btn" id="ceExport">Export HTML</button>
+        <button class="ce-btn danger" id="ceReset">Reset</button>
+        <button class="ce-btn ce-close" id="ceClose">Close</button>
+      </div>
+    </header>
+
+    <div class="ce-content">
+      <section class="ce-pane active" data-pane-view="dashboard">
+        <div class="ce-card">
+          <h3>Complete Portfolio Editor</h3>
+          <p class="ce-note">Manage your portfolio from one place. You can edit your profile, education, projects, learning notes, recommendations, social links, logos, and other content. Nothing changes on the public page until you save/export your work.</p>
+          <div class="ce-grid">
+            <div class="ce-card"><h3>Profile</h3><p class="ce-note">Name, headline, About Me and skills.</p><button class="ce-btn primary" data-jump="profile">Edit Profile</button></div>
+            <div class="ce-card"><h3>Projects</h3><p class="ce-note">Create, update and remove project entries.</p><button class="ce-btn primary" data-jump="projects">Manage Projects</button></div>
+            <div class="ce-card"><h3>Learning</h3><p class="ce-note">Keep your learning notes and technical write-ups editable.</p><button class="ce-btn primary" data-jump="learning">Manage Notes</button></div>
+            <div class="ce-card"><h3>Branding</h3><p class="ce-note">Replace logos and portfolio images with your own files.</p><button class="ce-btn primary" data-jump="logos">Manage Logos</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="profile">
+        <div class="ce-grid">
+          <div class="ce-card"><h3>Identity</h3>
+            <label>Full Name</label><input id="fName" value="Arul Oly">
+            <label>Headline</label><input id="fHeadline" placeholder="IT Student • Networking • Cybersecurity • AI">
+            <label>Location / Short Label</label><input id="fLocation" placeholder="Singapore">
+          </div>
+          <div class="ce-card"><h3>About Me</h3>
+            <label>Professional Introduction</label><textarea id="fAbout"></textarea>
+            <label>Skills / Focus Areas</label><input id="fSkills" placeholder="Networking, Cybersecurity, Python, AI, IT">
+          </div>
+        </div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="education">
+        <div class="ce-card"><h3>Education</h3><div id="educationList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addEducation">+ Add Education</button></div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="projects">
+        <div class="ce-card"><h3>Projects</h3><div id="projectsList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addProject">+ Add Project</button></div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="learning">
+        <div class="ce-card"><h3>Learning Notes</h3><div id="learningList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addLearning">+ Add Learning Note</button></div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="recommendations">
+        <div class="ce-card"><h3>Testimonials & Recommendations</h3><div id="recommendationsList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addRecommendation">+ Add Recommendation</button></div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="links">
+        <div class="ce-card"><h3>Links & Social Profiles</h3><p class="ce-note">Update the URL and label for every profile. You can also add your own links.</p><div id="linksList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addLink">+ Add Link</button></div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="logos">
+        <div class="ce-card"><h3>Logos & Images</h3><p class="ce-note">Replace portfolio logos/images with uploaded files or image URLs. Your public layout stays the same.</p><div id="logosList" class="ce-list"></div></div>
+      </section>
+
+      <section class="ce-pane" data-pane-view="appearance">
+        <div class="ce-grid">
+          <div class="ce-card"><h3>Portfolio Content</h3>
+            <label>Hero Terminal Text</label><input id="fTerminal" placeholder="arul@portfolio:~#">
+            <label>Footer Text</label><input id="fFooter">
+            <label>Contact Email</label><input id="fEmail" value="aruloly.sg@gmail.com">
+          </div>
+          <div class="ce-card"><h3>Advanced</h3>
+            <p class="ce-note">The editor stores your changes in local browser storage. Export HTML creates a standalone copy containing your current content and uploaded images.</p>
+            <button class="ce-btn" id="ceReload">Reload Portfolio</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script id="complete-portfolio-editor-script">
 (function(){
-  const KEY='arulOlyPortfolioImagesV1';
-  const drawer=document.getElementById('editorDrawer');
-  const list=document.getElementById('logoEditorList');
-  if(!drawer || !list) return;
+const KEY='arulOlyCompletePortfolioEditorV1';
+const root=document.getElementById('completeEditor');
+if(!root)return;
 
-  function images(){
-    return [...document.querySelectorAll('img.brand-logo, .about__photo img, img[alt*="logo" i]')];
+const defaults={
+ profile:{name:'Arul Oly',headline:'',location:'Singapore',about:'',skills:'',terminal:'arul@portfolio:~#',footer:'',email:'aruloly.sg@gmail.com'},
+ education:[{school:'Anderson Secondary School',period:'2022 — 2025',type:'Past Education',details:'Secondary school education.'}],
+ projects:[],learning:[],recommendations:[],
+ links:[
+  {label:'LinkedIn',url:'https://www.linkedin.com/in/arul-oly-460a77394/'},
+  {label:'Credly',url:'https://www.credly.com/users/arul-oly'},
+  {label:'GitHub',url:'https://github.com/ArulOly'},
+  {label:'Google Drive',url:'https://drive.google.com/drive/folders/1nfbIYM8dAlEj3Kvex8w_Itxb-JWLlIzx'},
+  {label:'Hack The Box',url:'https://profile.hackthebox.com/profile/019d5120-55b6-7368-9bd0-abf071ed2b31'},
+  {label:'TryHackMe',url:'https://tryhackme.com/p/iamaruloly'}
+ ],
+ logos:{}
+};
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  return saved?Object.assign(clone(defaults),saved):clone(defaults);
+ }catch(e){return clone(defaults)}
+}
+let data=load();
+
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));status('● Saved locally')}
+function status(t){document.getElementById('ceStatus').textContent=t}
+
+function openEditor(){root.classList.add('open');root.setAttribute('aria-hidden','false');renderAll()}
+function closeEditor(){root.classList.remove('open');root.setAttribute('aria-hidden','true')}
+function pane(name){
+ document.querySelectorAll('.ce-tab').forEach(b=>b.classList.toggle('active',b.dataset.pane===name));
+ document.querySelectorAll('.ce-pane').forEach(p=>p.classList.toggle('active',p.dataset.paneView===name));
+ document.getElementById('ceTitle').textContent={
+  dashboard:'Portfolio Dashboard',profile:'Profile',education:'Education',projects:'Projects',
+  learning:'Learning Notes',recommendations:'Testimonials & Recommendations',links:'Links & Socials',
+  logos:'Logos & Images',appearance:'Content Settings'
+ }[name]||'Portfolio Editor';
+}
+
+document.querySelectorAll('.ce-tab').forEach(b=>b.onclick=()=>pane(b.dataset.pane));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>pane(b.dataset.jump));
+
+function fields(){
+ document.getElementById('fName').value=data.profile.name||'';
+ document.getElementById('fHeadline').value=data.profile.headline||'';
+ document.getElementById('fLocation').value=data.profile.location||'';
+ document.getElementById('fAbout').value=data.profile.about||'';
+ document.getElementById('fSkills').value=data.profile.skills||'';
+ document.getElementById('fTerminal').value=data.profile.terminal||'';
+ document.getElementById('fFooter').value=data.profile.footer||'';
+ document.getElementById('fEmail').value=data.profile.email||'';
+}
+['fName','fHeadline','fLocation','fAbout','fSkills','fTerminal','fFooter','fEmail'].forEach(id=>{
+ document.getElementById(id).addEventListener('input',()=>{
+  const map={fName:'name',fHeadline:'headline',fLocation:'location',fAbout:'about',fSkills:'skills',fTerminal:'terminal',fFooter:'footer',fEmail:'email'};
+  data.profile[map[id]]=document.getElementById(id).value;
+ });
+});
+
+function itemEditor(container,arr,type){
+ container.innerHTML='';
+ arr.forEach((item,i)=>{
+  const el=document.createElement('div');el.className='ce-item';
+  if(type==='education'){
+   el.innerHTML=`<div class="ce-item-head"><div class="ce-item-title">Education ${i+1}</div><div class="ce-item-actions"><button data-del>Delete</button></div></div>
+   <label>Institution</label><input data-k="school" value="${esc(item.school)}">
+   <label>Period</label><input data-k="period" value="${esc(item.period)}">
+   <label>Type</label><input data-k="type" value="${esc(item.type)}">
+   <label>Details</label><textarea data-k="details">${esc(item.details)}</textarea>`;
+  } else if(type==='project'){
+   el.innerHTML=`<div class="ce-item-head"><div class="ce-item-title">Project ${i+1}</div><div class="ce-item-actions"><button data-del>Delete</button></div></div>
+   <label>Title</label><input data-k="title" value="${esc(item.title)}">
+   <label>Description</label><textarea data-k="description">${esc(item.description)}</textarea>
+   <label>Technologies</label><input data-k="technologies" value="${esc(item.technologies||'')}">
+   <label>Project Link</label><input data-k="url" value="${esc(item.url||'')}">`;
+  } else if(type==='learning'){
+   el.innerHTML=`<div class="ce-item-head"><div class="ce-item-title">Learning Note ${i+1}</div><div class="ce-item-actions"><button data-del>Delete</button></div></div>
+   <label>Title</label><input data-k="title" value="${esc(item.title)}">
+   <label>Note</label><textarea data-k="description">${esc(item.description)}</textarea>
+   <label>Link</label><input data-k="url" value="${esc(item.url||'')}">`;
+  } else {
+   el.innerHTML=`<div class="ce-item-head"><div class="ce-item-title">Recommendation ${i+1}</div><div class="ce-item-actions"><button data-del>Delete</button></div></div>
+   <label>Person</label><input data-k="person" value="${esc(item.person)}">
+   <label>Role / Relationship</label><input data-k="role" value="${esc(item.role||'')}">
+   <label>Recommendation</label><textarea data-k="text">${esc(item.text)}</textarea>`;
   }
+  el.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{item[inp.dataset.k]=inp.value});
+  el.querySelector('[data-del]').onclick=()=>{arr.splice(i,1);renderAll()};
+  container.appendChild(el);
+ });
+}
 
-  function loadState(){
-    try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}
-  }
+function renderLists(){
+ itemEditor(document.getElementById('educationList'),data.education,'education');
+ itemEditor(document.getElementById('projectsList'),data.projects,'project');
+ itemEditor(document.getElementById('learningList'),data.learning,'learning');
+ itemEditor(document.getElementById('recommendationsList'),data.recommendations,'recommendation');
 
-  function saveState(state){localStorage.setItem(KEY,JSON.stringify(state))}
+ const links=document.getElementById('linksList');links.innerHTML='';
+ data.links.forEach((x,i)=>{
+  const el=document.createElement('div');el.className='ce-item';
+  el.innerHTML=`<div class="ce-item-head"><div class="ce-item-title">${esc(x.label||'Link')}</div><div class="ce-item-actions"><button data-del>Delete</button></div></div>
+  <label>Label</label><input data-k="label" value="${esc(x.label)}">
+  <label>URL</label><input data-k="url" value="${esc(x.url)}">`;
+  el.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{x[inp.dataset.k]=inp.value});
+  el.querySelector('[data-del]').onclick=()=>{data.links.splice(i,1);renderAll()};
+  links.appendChild(el);
+ });
 
-  function fileToDataURL(file, cb){
-    const r=new FileReader();
-    r.onload=()=>cb(r.result);
-    r.readAsDataURL(file);
-  }
+ const logos=document.getElementById('logosList');logos.innerHTML='';
+ [...document.images].filter(img=>!img.closest('#completeEditor')).forEach((img,i)=>{
+  const el=document.createElement('div');el.className='ce-item ce-logo';
+  const key='logo_'+i;
+  const saved=data.logos[key];
+  if(saved)img.src=saved.src;
+  el.innerHTML=`<img src="${esc(img.src)}" alt=""><div>
+  <div class="ce-item-title">${esc(img.alt||'Portfolio Image')} #${i+1}</div>
+  <div class="ce-item-actions">
+   <button data-upload>Upload</button><button data-url>Image URL</button><button data-alt>Alt Text</button><button data-reset>Restore</button>
+  </div></div>`;
+  const preview=el.querySelector('img');
+  el.querySelector('[data-upload]').onclick=()=>{
+   const input=document.createElement('input');input.type='file';input.accept='image/*';
+   input.onchange=()=>{const f=input.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{img.src=r.result;preview.src=r.result;data.logos[key]={src:r.result,alt:img.alt};persist()};r.readAsDataURL(f)};
+   input.click();
+  };
+  el.querySelector('[data-url]').onclick=()=>{const u=prompt('Image URL:',img.src);if(u){img.src=u;preview.src=u;data.logos[key]={src:u,alt:img.alt};persist()}};
+  el.querySelector('[data-alt]').onclick=()=>{const a=prompt('Alt text:',img.alt||'Portfolio image');if(a!==null){img.alt=a;data.logos[key]={src:img.src,alt:a};persist();renderAll()}};
+  el.querySelector('[data-reset]').onclick=()=>{delete data.logos[key];persist();location.reload()};
+  logos.appendChild(el);
+ });
+}
 
-  function render(){
-    const state=loadState();
-    list.innerHTML='';
-    const imgs=images();
+function renderAll(){fields();renderLists()}
+function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 
-    if(!imgs.length){
-      list.innerHTML='<div class="editor-note">No editable portfolio images were found.</div>';
-      return;
-    }
+document.getElementById('addEducation').onclick=()=>{data.education.push({school:'New Institution',period:'',type:'Education',details:''});renderAll()};
+document.getElementById('addProject').onclick=()=>{data.projects.push({title:'New Project',description:'',technologies:'',url:''});renderAll()};
+document.getElementById('addLearning').onclick=()=>{data.learning.push({title:'New Learning Note',description:'',url:''});renderAll()};
+document.getElementById('addRecommendation').onclick=()=>{data.recommendations.push({person:'Name',role:'',text:''});renderAll()};
+document.getElementById('addLink').onclick=()=>{data.links.push({label:'New Link',url:'https://'});renderAll()};
 
-    imgs.forEach((img,i)=>{
-      img.dataset.logoEditId='logo_'+i;
-      if(state[img.dataset.logoEditId]) img.src=state[img.dataset.logoEditId].src;
+document.getElementById('ceSave').onclick=()=>{
+ // Apply key profile fields to the visible portfolio where matching elements exist.
+ const title=document.querySelector('.hero__title');if(title&&data.profile.name)title.textContent=data.profile.name;
+ const sub=document.querySelector('.hero__subtitle');if(sub&&data.profile.headline)sub.textContent=data.profile.headline;
+ const about=document.querySelector('.about__copy p');if(about&&data.profile.about)about.textContent=data.profile.about;
+ persist();
+};
+document.getElementById('ceReset').onclick=()=>{
+ if(confirm('Reset the complete editor data and restore the original portfolio?')){localStorage.removeItem(KEY);location.reload()}
+};
+document.getElementById('ceClose').onclick=closeEditor;
+document.getElementById('cePreview').onclick=closeEditor;
+document.getElementById('ceReload').onclick=()=>location.reload();
+document.getElementById('ceExport').onclick=()=>{
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector('#completeEditor')?.remove();
+ clone.querySelector('#complete-portfolio-editor-style')?.remove();
+ clone.querySelector('#complete-portfolio-editor-script')?.remove();
+ const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_edited.html';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
 
-      const item=document.createElement('div');
-      item.className='logo-editor-item';
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){e.preventDefault();openEditor()}
+ if(e.key==='Escape'&&root.classList.contains('open'))closeEditor();
+});
 
-      const preview=document.createElement('img');
-      preview.className='logo-editor-preview';
-      preview.src=img.src;
-      preview.alt=img.alt||'Portfolio image';
-
-      const body=document.createElement('div');
-      const name=document.createElement('div');
-      name.className='logo-editor-name';
-      name.textContent=(img.alt||'Portfolio image')+' #'+(i+1);
-
-      const meta=document.createElement('div');
-      meta.className='logo-editor-meta';
-      meta.textContent=img.src.length>90 ? img.src.slice(0,90)+'…' : img.src;
-
-      const actions=document.createElement('div');
-      actions.className='logo-editor-actions';
-
-      const upload=document.createElement('input');
-      upload.type='file';
-      upload.accept='image/*';
-      upload.style.display='none';
-
-      const uploadBtn=document.createElement('button');
-      uploadBtn.className='logo-primary';
-      uploadBtn.textContent='Upload Logo/Image';
-      uploadBtn.onclick=()=>upload.click();
-
-      upload.onchange=()=>{
-        const f=upload.files&&upload.files[0];
-        if(!f)return;
-        fileToDataURL(f,data=>{
-          img.src=data;
-          preview.src=data;
-          const s=loadState();
-          s[img.dataset.logoEditId]={src:data,alt:img.alt||'Portfolio image'};
-          saveState(s);
-          meta.textContent='Custom uploaded image';
-        });
-      };
-
-      const urlBtn=document.createElement('button');
-      urlBtn.textContent='Use Image URL';
-      urlBtn.onclick=()=>{
-        const u=prompt('Paste an image URL:',img.src);
-        if(u===null)return;
-        img.src=u;
-        preview.src=u;
-        const s=loadState();
-        s[img.dataset.logoEditId]={src:u,alt:img.alt||'Portfolio image'};
-        saveState(s);
-        meta.textContent=u.length>90?u.slice(0,90)+'…':u;
-      };
-
-      const altBtn=document.createElement('button');
-      altBtn.textContent='Edit Alt Text';
-      altBtn.onclick=()=>{
-        const a=prompt('Alternative text:',img.alt||'Portfolio image');
-        if(a===null)return;
-        img.alt=a;
-        name.textContent=a+' #'+(i+1);
-        const s=loadState();
-        s[img.dataset.logoEditId]={src:img.src,alt:a};
-        saveState(s);
-      };
-
-      const resetBtn=document.createElement('button');
-      resetBtn.textContent='Restore Original';
-      resetBtn.onclick=()=>{
-        const s=loadState();
-        delete s[img.dataset.logoEditId];
-        saveState(s);
-        location.reload();
-      };
-
-      actions.append(upload,uploadBtn,urlBtn,altBtn,resetBtn);
-      body.append(name,meta,actions);
-      item.append(preview,body);
-      list.appendChild(item);
-    });
-  }
-
-  // Add a broad "editable everything" mode to the existing Direct Edit button.
-  // Text remains visually unchanged; only editor mode outlines appear while editing.
-  const oldDirect=document.getElementById('editModeBtn');
-  if(oldDirect && !oldDirect.dataset.fullEditEnhanced){
-    oldDirect.dataset.fullEditEnhanced='1';
-    const originalText=oldDirect.textContent;
-    oldDirect.addEventListener('click',()=>{
-      const on=document.body.classList.contains('edit-mode');
-      document.querySelectorAll('body *:not(#editorDrawer):not(#editorDrawer *):not(#editorLauncher):not(script):not(style)')
-        .forEach(el=>{
-          if(el.children.length===0 && el.textContent.trim()){
-            el.contentEditable=on?'true':'false';
-          }
-        });
-      oldDirect.textContent=on?'Disable Direct Edit':originalText;
-    });
-  }
-
-  // Populate the image editor whenever its tab is opened.
-  document.querySelectorAll('.editor-tabs button[data-tab]').forEach(btn=>{
-    if(!btn.dataset.logoHook){
-      btn.dataset.logoHook='1';
-      btn.addEventListener('click',()=>{
-        if(btn.dataset.tab==='images') render();
-      });
-    }
-  });
-
-  // Apply saved logo changes immediately on page load.
-  const state=loadState();
-  images().forEach((img,i)=>{
-    const key='logo_'+i;
-    img.dataset.logoEditId=key;
-    if(state[key]){
-      img.src=state[key].src;
-      if(state[key].alt!==undefined) img.alt=state[key].alt;
-    }
-  });
+// One discreet access point: Ctrl+Shift+E. No floating edit button is added.
+window.openPortfolioEditor=openEditor;
+window.closePortfolioEditor=closeEditor;
 })();
 </script>
 
+
+<div id="portfolioCustomizer" aria-hidden="true">
+  <aside class="pce-side">
+    <div class="pce-brand">&lt;<b>A</b>/&gt; Portfolio Editor</div>
+    <nav class="pce-nav">
+      <button class="pce-tab active" data-pce-pane="dashboard">⌂ Dashboard</button>
+      <button class="pce-tab" data-pce-pane="content">✎ Edit Content</button>
+      <button class="pce-tab" data-pce-pane="sections">▤ Sections</button>
+      <button class="pce-tab" data-pce-pane="design">◈ Design</button>
+      <button class="pce-tab" data-pce-pane="media">▧ Logos &amp; Images</button>
+      <button class="pce-tab" data-pce-pane="links">↗ Links</button>
+      <button class="pce-tab" data-pce-pane="data">☷ Data</button>
+    </nav>
+    <div class="pce-side-note">
+      <b>Private editor</b><br>
+      No editor button is shown on the public portfolio.<br><br>
+      Open with <span class="pce-kbd">Ctrl</span> + <span class="pce-kbd">Shift</span> + <span class="pce-kbd">E</span>.
+    </div>
+  </aside>
+
+  <main class="pce-main">
+    <header class="pce-top">
+      <div>
+        <h2 id="pceTitle">Portfolio Dashboard</h2>
+        <div class="pce-status" id="pceStatus">● Ready</div>
+      </div>
+      <div class="pce-actions">
+        <button class="pce-btn" id="pceEditPage">Edit Page</button>
+        <button class="pce-btn" id="pcePreview">Preview</button>
+        <button class="pce-btn primary" id="pceSave">Save</button>
+        <button class="pce-btn" id="pceExport">Export HTML</button>
+        <button class="pce-btn danger" id="pceReset">Reset</button>
+        <button class="pce-btn" id="pceClose">Close</button>
+      </div>
+    </header>
+
+    <div class="pce-content">
+
+      <section class="pce-pane active" data-pce-view="dashboard">
+        <div class="pce-card">
+          <h3>Complete Portfolio Control Center</h3>
+          <p class="pce-note">
+            This editor lets you change the content, sections, links, images, logos, colors, fonts,
+            spacing, visibility and page metadata while keeping the normal portfolio interface intact.
+          </p>
+          <div class="pce-grid">
+            <div class="pce-card"><h3>Content</h3><p class="pce-note">Click <b>Edit Page</b> and directly edit text on the portfolio.</p></div>
+            <div class="pce-card"><h3>Design</h3><p class="pce-note">Change the main colors, typography, radius, spacing and container width.</p></div>
+            <div class="pce-card"><h3>Sections</h3><p class="pce-note">Hide, show, reorder and add custom sections.</p></div>
+            <div class="pce-card"><h3>Media</h3><p class="pce-note">Replace any logo or image with your own upload or URL.</p></div>
+          </div>
+        </div>
+        <div class="pce-card">
+          <h3>Quick Start</h3>
+          <p class="pce-note">1. Edit Page → click any text. 2. Design → customise the appearance. 3. Media → replace images/logos. 4. Save → keep changes in this browser. 5. Export HTML → create your edited standalone portfolio.</p>
+        </div>
+      </section>
+
+      <section class="pce-pane" data-pce-view="content">
+        <div class="pce-card">
+          <h3>Direct Page Editing</h3>
+          <p class="pce-note">Turn on <b>Edit Page</b>. Then click text anywhere on the portfolio to edit it directly. Changes are captured when you press Save.</p>
+          <div class="pce-actions">
+            <button class="pce-btn primary" id="pceStartEditing">Enable Direct Editing</button>
+            <button class="pce-btn" id="pceStopEditing">Disable Direct Editing</button>
+          </div>
+        </div>
+        <div class="pce-card">
+          <h3>Page Metadata</h3>
+          <div class="pce-grid">
+            <div class="pce-field"><label>Browser Title</label><input id="pceMetaTitle"></div>
+            <div class="pce-field"><label>Description</label><input id="pceMetaDescription"></div>
+            <div class="pce-field"><label>Author</label><input id="pceMetaAuthor"></div>
+            <div class="pce-field"><label>Language</label><input id="pceMetaLanguage"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pce-pane" data-pce-view="sections">
+        <div class="pce-card">
+          <h3>Section Manager</h3>
+          <p class="pce-note">Use the arrows to reorder sections. Hide sections you do not want to display. The public interface remains the same unless you change something here.</p>
+          <div id="pceSectionList" class="pce-list"></div>
+          <button class="pce-btn primary" id="pceAddSection">+ Add Custom Section</button>
+        </div>
+      </section>
+
+      <section class="pce-pane" data-pce-view="design">
+        <div class="pce-card">
+          <h3>Colors</h3>
+          <div class="pce-grid">
+            <div class="pce-field"><label>Background</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--bg"><input data-color-text="--bg"></div></div>
+            <div class="pce-field"><label>Alternate Background</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--bg2"><input data-color-text="--bg2"></div></div>
+            <div class="pce-field"><label>Panel</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--panel"><input data-color-text="--panel"></div></div>
+            <div class="pce-field"><label>Panel 2</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--panel2"><input data-color-text="--panel2"></div></div>
+            <div class="pce-field"><label>Text</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--text"><input data-color-text="--text"></div></div>
+            <div class="pce-field"><label>Muted Text</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--muted"><input data-color-text="--muted"></div></div>
+            <div class="pce-field"><label>Border / Line</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--line"><input data-color-text="--line"></div></div>
+            <div class="pce-field"><label>Primary Accent</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--accent"><input data-color-text="--accent"></div></div>
+            <div class="pce-field"><label>Secondary Accent</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--accent2"><input data-color-text="--accent2"></div></div>
+            <div class="pce-field"><label>Terminal / Command</label><div class="pce-color-row"><input class="pce-color" type="color" data-var="--command"><input data-color-text="--command"></div></div>
+          </div>
+        </div>
+
+        <div class="pce-card">
+          <h3>Typography &amp; Layout</h3>
+          <div class="pce-grid">
+            <div class="pce-field"><label>Main Font</label>
+              <select id="pceFont">
+                <option value="Inter,system-ui,sans-serif">Inter</option>
+                <option value="Arial,sans-serif">Arial</option>
+                <option value="Georgia,serif">Georgia</option>
+                <option value="'Trebuchet MS',sans-serif">Trebuchet MS</option>
+                <option value="'Courier New',monospace">Courier New</option>
+              </select>
+            </div>
+            <div class="pce-field"><label>Heading Font</label>
+              <select id="pceHeadingFont">
+                <option value="'Space Grotesk',sans-serif">Space Grotesk</option>
+                <option value="Inter,system-ui,sans-serif">Inter</option>
+                <option value="Arial,sans-serif">Arial</option>
+                <option value="Georgia,serif">Georgia</option>
+              </select>
+            </div>
+            <div class="pce-field"><label>Corner Radius</label><input id="pceRadius" type="range" min="0" max="24" value="8" class="pce-range"><span id="pceRadiusVal" class="pce-note"></span></div>
+            <div class="pce-field"><label>Section Spacing</label><input id="pceSpacing" type="range" min="40" max="160" value="95" class="pce-range"><span id="pceSpacingVal" class="pce-note"></span></div>
+            <div class="pce-field"><label>Container Width</label><input id="pceWidth" type="range" min="900" max="1500" value="1160" class="pce-range"><span id="pceWidthVal" class="pce-note"></span></div>
+            <div class="pce-field"><label>Body Font Size</label><input id="pceBodySize" type="range" min="13" max="20" value="16" class="pce-range"><span id="pceBodySizeVal" class="pce-note"></span></div>
+          </div>
+        </div>
+
+        <div class="pce-card">
+          <h3>Custom CSS</h3>
+          <p class="pce-note">For advanced customisation, add your own CSS. It is saved with the portfolio and included when exported.</p>
+          <textarea id="pceCustomCss" style="width:100%;min-height:180px;background:#030a11;color:#fff;border:1px solid #173149;border-radius:5px;padding:10px;font:12px 'JetBrains Mono',monospace"></textarea>
+          <button class="pce-btn primary" id="pceApplyCss" style="margin-top:8px">Apply CSS</button>
+        </div>
+      </section>
+
+      <section class="pce-pane" data-pce-view="media">
+        <div class="pce-card">
+          <h3>All Portfolio Images &amp; Logos</h3>
+          <p class="pce-note">Upload your own files, paste image URLs, edit alt text or restore the original image.</p>
+          <div id="pceMediaList" class="pce-list"></div>
+        </div>
+      </section>
+
+      <section class="pce-pane" data-pce-view="links">
+        <div class="pce-card">
+          <h3>All Portfolio Links</h3>
+          <p class="pce-note">Edit the destination of any portfolio link. Add a new link to the page when needed.</p>
+          <div id="pceLinkList" class="pce-list"></div>
+          <button class="pce-btn primary" id="pceAddLink">+ Add Link</button>
+        </div>
+      </section>
+
+      <section class="pce-pane" data-pce-view="logos"><div id="arulLogoStudio">
+<div class="pce-card"><h3>Logo Studio — Your Own Logos</h3><p class="pce-note">Upload your own logos, icons, badges and favicons. Save multiple versions in a personal logo library and assign them to any image/logo on the portfolio.</p><div class="als-toolbar"><button class="pce-btn primary" id="alsPick">Pick Logo/Image From Portfolio</button><button class="pce-btn" id="alsNew">Create Logo Slot</button><button class="pce-btn" id="alsFavicon">Set Site Favicon</button></div></div>
+<div class="pce-card"><h3>Upload Your Own Logo</h3><div class="als-drop" id="alsDrop">Drop an image here or click to choose a file<br><span class="als-small">PNG, JPG, WEBP, SVG and browser-supported images</span></div><input id="alsFile" type="file" accept="image/*" style="display:none"><div class="pce-grid"><div class="pce-field"><label>Logo Name</label><input class="als-input" id="alsName" placeholder="My Personal Logo"></div><div class="pce-field"><label>Alt Text</label><input class="als-input" id="alsAlt" placeholder="Arul Oly logo"></div></div><div id="alsSelectedPreview" class="als-preview"><div class="als-placeholder">Choose a logo first.</div></div><button class="pce-btn primary" id="alsAddLibrary">Add To My Logo Library</button></div>
+<div class="pce-card"><h3>Logo Slots</h3><p class="pce-note">A slot controls one exact portfolio element. You can enter a CSS selector or visually pick the target.</p><div id="alsSlots" class="als-grid"></div></div>
+<div class="pce-card"><h3>My Logo Library</h3><div id="alsLibrary" class="als-library"></div><div id="alsLibraryEmpty" class="pce-empty">No custom logos yet.</div></div>
+<div class="pce-card"><h3>Common Logo Targets</h3><div class="als-grid"><div class="als-card"><h4>Navbar / Brand</h4><button class="pce-btn" data-als-preset="navbar">Create Slot</button></div><div class="als-card"><h4>Hero / Profile</h4><button class="pce-btn" data-als-preset="hero">Create Slot</button></div><div class="als-card"><h4>Social / Website</h4><button class="pce-btn" data-als-preset="social">Create Slot</button></div><div class="als-card"><h4>Favicon</h4><button class="pce-btn" data-als-preset="favicon">Create Slot</button></div></div></div>
+</div></section>
+<section class="pce-pane" data-pce-view="data">
+        <div class="pce-card">
+          <h3>Backup &amp; Restore</h3>
+          <p class="pce-note">Export your portfolio as HTML for a complete standalone backup. You can also download a JSON backup of editor settings and restore it later.</p>
+          <div class="pce-actions">
+            <button class="pce-btn primary" id="pceExportJson">Export Settings JSON</button>
+            <label class="pce-btn" style="display:inline-block;cursor:pointer">Import Settings JSON<input id="pceImportJson" type="file" accept=".json,application/json" style="display:none"></label>
+          </div>
+        </div>
+        <div class="pce-card">
+          <h3>Reset</h3>
+          <p class="pce-note">Reset only the custom editor settings or completely reload the original HTML.</p>
+          <button class="pce-btn danger" id="pceClearSettings">Clear Saved Settings</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+
+<script id="complete-custom-editor-script">
+(function(){
+  const KEY='arulOlyFullCustomPortfolioV2';
+  const editor=document.getElementById('portfolioCustomizer');
+  if(!editor)return;
+
+  const excluded=el=>!el || el.closest('#portfolioCustomizer') || el.closest('#portfolioCMS') || el.closest('#completeEditor') || el.closest('script') || el.closest('style');
+  const pageNodes=()=>[...document.querySelectorAll('body *')].filter(excluded);
+  const textNodes=()=>pageNodes().filter(el=>{
+    if(!el.textContent.trim()) return false;
+    if(['SCRIPT','STYLE','CANVAS','IMG','SVG','PATH'].includes(el.tagName)) return false;
+    const childElements=[...el.children];
+    return childElements.length===0 || (childElements.length<=1 && ['SPAN','BR'].includes(childElements[0]?.tagName));
+  });
+
+  function getState(){
+    try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}
+  }
+  let state=getState();
+  state.text=state.text||{};
+  state.links=state.links||{};
+  state.images=state.images||{};
+  state.sections=state.sections||{};
+  state.design=state.design||{};
+  state.meta=state.meta||{};
+  state.customCss=state.customCss||'';
+
+  const cssRoot=document.documentElement;
+  function setStatus(t){const x=document.getElementById('pceStatus');if(x)x.textContent=t}
+  function persist(){
+    localStorage.setItem(KEY,JSON.stringify(state));
+    setStatus('● Saved locally');
+  }
+  function idFor(el){
+    if(el.dataset.pceId)return el.dataset.pceId;
+    const all=pageNodes();
+    const idx=all.indexOf(el);
+    const base=(el.tagName||'X').toLowerCase()+'_'+(idx<0?Math.random().toString(36).slice(2):idx);
+    el.dataset.pceId=base;
+    return base;
+  }
+  function applySaved(){
+    textNodes().forEach(el=>{
+      const id=idFor(el);
+      if(state.text[id]!==undefined)el.innerHTML=state.text[id];
+    });
+    [...document.querySelectorAll('a')].filter(excluded).forEach(a=>{
+      const id=idFor(a);
+      if(state.links[id])a.href=state.links[id];
+    });
+    [...document.images].filter(excluded).forEach(img=>{
+      const id=idFor(img);
+      if(state.images[id]){
+        img.src=state.images[id].src;
+        if(state.images[id].alt!==undefined)img.alt=state.images[id].alt;
+      }
+    });
+    Object.entries(state.design||{}).forEach(([k,v])=>cssRoot.style.setProperty(k,v));
+    applyDesignExtra();
+    Object.entries(state.sections||{}).forEach(([id,v])=>{
+      const sec=document.getElementById(id);
+      if(sec)sec.style.display=v.visible===false?'none':'';
+    });
+    if(state.customCss)ensureCustomCss().textContent=state.customCss;
+    if(state.meta.title)document.title=state.meta.title;
+    if(state.meta.description){
+      const m=document.querySelector('meta[name="description"]');
+      if(m)m.content=state.meta.description;
+    }
+    if(state.meta.author){
+      const m=document.querySelector('meta[name="author"]');
+      if(m)m.content=state.meta.author;
+    }
+  }
+
+  function ensureCustomCss(){
+    let s=document.getElementById('pceUserCss');
+    if(!s){
+      s=document.createElement('style');
+      s.id='pceUserCss';
+      document.head.appendChild(s);
+    }
+    return s;
+  }
+  function applyDesignExtra(){
+    const d=state.design;
+    if(d.font)document.body.style.fontFamily=d.font;
+    if(d.headingFont){
+      document.querySelectorAll('.hero__title,.section__title,.nav__logo').forEach(x=>x.style.fontFamily=d.headingFont);
+    }
+    if(d.radius){
+      document.querySelectorAll('.btn,.social-icon,.project-card,.cert-card,.teaching-card,.achieve-card,.gallery-item,.blog-card,.timeline__card,.social-category,.photo-frame').forEach(x=>x.style.borderRadius=d.radius);
+    }
+    if(d.spacing)document.querySelectorAll('.section').forEach(x=>x.style.paddingTop=d.spacing);
+    if(d.width)document.querySelectorAll('.container').forEach(x=>x.style.maxWidth=d.width);
+    if(d.bodySize)document.body.style.fontSize=d.bodySize;
+  }
+
+  function enableDirect(){
+    editor.classList.add('pce-editing');
+    textNodes().forEach(el=>{
+      el.dataset.pceEditable='true';
+      el.contentEditable='true';
+      el.spellcheck=false;
+      el.addEventListener('input',()=>{
+        state.text[idFor(el)]=el.innerHTML;
+      },{passive:true});
+    });
+    [...document.querySelectorAll('a')].filter(excluded).forEach(a=>{
+      if(a.dataset.pceLinkBound)return;
+      a.dataset.pceLinkBound='1';
+      a.addEventListener('dblclick',e=>{
+        e.preventDefault();
+        const u=prompt('Edit link URL:',a.href);
+        if(u!==null){a.href=u;state.links[idFor(a)]=u;setStatus('● Link changed')}
+      });
+    });
+    [...document.images].filter(excluded).forEach(img=>{
+      if(img.dataset.pceImageBound)return;
+      img.dataset.pceImageBound='1';
+      img.addEventListener('dblclick',e=>{
+        e.preventDefault();
+        const choice=prompt('Image edit: 1 = upload, 2 = URL, 3 = alt text');
+        if(choice==='2'){
+          const u=prompt('Image URL:',img.src);
+          if(u){img.src=u;state.images[idFor(img)]={src:u,alt:img.alt};setStatus('● Image changed')}
+        }else if(choice==='3'){
+          const a=prompt('Alt text:',img.alt||'Portfolio image');
+          if(a!==null){img.alt=a;state.images[idFor(img)]={src:img.src,alt:a};setStatus('● Image alt text changed')}
+        }else if(choice==='1'){
+          const input=document.createElement('input');
+          input.type='file';input.accept='image/*';
+          input.onchange=()=>{
+            const f=input.files?.[0];if(!f)return;
+            const r=new FileReader();
+            r.onload=()=>{img.src=r.result;state.images[idFor(img)]={src:r.result,alt:img.alt};setStatus('● Image uploaded')};
+            r.readAsDataURL(f);
+          };
+          input.click();
+        }
+      });
+    });
+    setStatus('● Direct editing enabled');
+  }
+  function disableDirect(){
+    editor.classList.remove('pce-editing');
+    textNodes().forEach(el=>{el.contentEditable='false';delete el.dataset.pceEditable});
+    setStatus('● Direct editing disabled');
+  }
+
+  function open(){editor.classList.add('open');editor.setAttribute('aria-hidden','false');renderAll()}
+  function close(){disableDirect();editor.classList.remove('open');editor.setAttribute('aria-hidden','true')}
+
+  document.querySelectorAll('.pce-tab').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.pce-tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.pce-pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const p=document.querySelector(`[data-pce-view="${b.dataset.pcePane}"]`);
+    if(p)p.classList.add('active');
+    document.getElementById('pceTitle').textContent=b.textContent.replace(/^[^A-Za-z]+/,'').trim();
+    if(b.dataset.pcePane==='sections')renderSections();
+    if(b.dataset.pcePane==='media')renderMedia();
+    if(b.dataset.pcePane==='links')renderLinks();
+  });
+
+  document.getElementById('pceEditPage').onclick=()=>{
+    enableDirect();
+    document.querySelector('.pce-tab[data-pce-pane="content"]').click();
+  };
+  document.getElementById('pceStartEditing').onclick=enableDirect;
+  document.getElementById('pceStopEditing').onclick=disableDirect;
+  document.getElementById('pceClose').onclick=close;
+  document.getElementById('pcePreview').onclick=close;
+
+  // Colors
+  document.querySelectorAll('[data-var]').forEach(input=>{
+    const key=input.dataset.var, txt=document.querySelector(`[data-color-text="${key}"]`);
+    const current=getComputedStyle(cssRoot).getPropertyValue(key).trim();
+    input.value=/^#[0-9a-f]{6}$/i.test(current)?current:'#1677ff';
+    if(txt)txt.value=current;
+    input.oninput=()=>{cssRoot.style.setProperty(key,input.value);if(txt)txt.value=input.value;state.design[key]=input.value};
+    if(txt)txt.oninput=()=>{cssRoot.style.setProperty(key,txt.value);input.value=/^#[0-9a-f]{6}$/i.test(txt.value)?txt.value:input.value;state.design[key]=txt.value};
+  });
+
+  const bindRange=(id,key,unit)=>{
+    const el=document.getElementById(id), val=document.getElementById(id+'Val');
+    if(!el)return;
+    const stored=state.design[key];
+    if(stored)el.value=parseInt(stored);
+    const update=()=>{const v=el.value+(unit||'');if(val)val.textContent=v;state.design[key]=v;applyDesignExtra()};
+    el.oninput=update;update();
+  };
+  bindRange('pceRadius','radius','px');
+  bindRange('pceSpacing','spacing','px');
+  bindRange('pceWidth','width','px');
+  bindRange('pceBodySize','bodySize','px');
+
+  const font=document.getElementById('pceFont'), heading=document.getElementById('pceHeadingFont');
+  font.value=state.design.font||font.value;heading.value=state.design.headingFont||heading.value;
+  font.onchange=()=>{state.design.font=font.value;applyDesignExtra()};
+  heading.onchange=()=>{state.design.headingFont=heading.value;applyDesignExtra()};
+  document.getElementById('pceCustomCss').value=state.customCss||'';
+  document.getElementById('pceApplyCss').onclick=()=>{state.customCss=document.getElementById('pceCustomCss').value;ensureCustomCss().textContent=state.customCss;setStatus('● Custom CSS applied')};
+
+  // Metadata
+  const title=document.getElementById('pceMetaTitle'), desc=document.getElementById('pceMetaDescription'), author=document.getElementById('pceMetaAuthor'), lang=document.getElementById('pceMetaLanguage');
+  title.value=state.meta.title||document.title;
+  desc.value=state.meta.description||document.querySelector('meta[name="description"]')?.content||'';
+  author.value=state.meta.author||document.querySelector('meta[name="author"]')?.content||'';
+  lang.value=state.meta.language||document.documentElement.lang||'en';
+  title.oninput=()=>{state.meta.title=title.value;document.title=title.value};
+  desc.oninput=()=>{state.meta.description=desc.value;const m=document.querySelector('meta[name="description"]');if(m)m.content=desc.value};
+  author.oninput=()=>{state.meta.author=author.value;const m=document.querySelector('meta[name="author"]');if(m)m.content=author.value};
+  lang.oninput=()=>{state.meta.language=lang.value;document.documentElement.lang=lang.value};
+
+  function renderSections(){
+    const box=document.getElementById('pceSectionList');box.innerHTML='';
+    const sections=[...document.querySelectorAll('main > section')].filter(s=>!s.closest('#portfolioCustomizer'));
+    if(!sections.length){box.innerHTML='<div class="pce-empty">No sections found.</div>';return}
+    sections.forEach((sec,i)=>{
+      const id=sec.id||('custom-section-'+i), heading=sec.querySelector('h1,h2,h3')?.textContent?.trim()||id;
+      if(!sec.id)sec.id=id;
+      if(!state.sections[id])state.sections[id]={visible:true};
+      const item=document.createElement('div');item.className='pce-item';
+      item.innerHTML=`<div class="pce-item-head"><div class="pce-item-title">${escapeHtml(heading)}</div><div class="pce-item-actions">
+        <button class="pce-mini" data-up>↑</button><button class="pce-mini" data-down>↓</button>
+        <button class="pce-mini" data-rename>Rename</button><button class="pce-mini" data-hide>${state.sections[id].visible===false?'Show':'Hide'}</button>
+      </div></div>`;
+      item.querySelector('[data-up]').onclick=()=>{
+        const prev=sec.previousElementSibling;if(prev&&prev.tagName==='SECTION')sec.parentNode.insertBefore(sec,prev);renderSections();
+      };
+      item.querySelector('[data-down]').onclick=()=>{
+        const next=sec.nextElementSibling;if(next&&next.tagName==='SECTION')sec.parentNode.insertBefore(next,sec);renderSections();
+      };
+      item.querySelector('[data-hide]').onclick=()=>{
+        state.sections[id].visible=state.sections[id].visible===false;sec.style.display=state.sections[id].visible===false?'none':'';persist();renderSections();
+      };
+      item.querySelector('[data-rename]').onclick=()=>{
+        const h=sec.querySelector('h1,h2,h3');
+        const n=prompt('Section heading:',h?.textContent||heading);
+        if(n!==null&&h){h.textContent=n;state.text[idFor(h)]=h.innerHTML;persist();renderSections()}
+      };
+      box.appendChild(item);
+    });
+  }
+
+  document.getElementById('pceAddSection').onclick=()=>{
+    const title=prompt('New section title:','My New Section');
+    if(title===null)return;
+    const text=prompt('Section text:','Add your content here.');
+    if(text===null)return;
+    const sec=document.createElement('section');
+    sec.className='section';
+    sec.id='custom-'+Date.now();
+    sec.innerHTML=`<div class="container"><p class="eyebrow">$ custom.section</p><h2 class="section__title">${escapeHtml(title)}</h2><p class="section__lede">${escapeHtml(text)}</p></div>`;
+    const main=document.querySelector('main');
+    const cli=document.getElementById('cli-lab');
+    if(cli)main.insertBefore(sec,cli);else main.appendChild(sec);
+    state.sections[sec.id]={visible:true};persist();renderSections();
+  };
+
+  function renderMedia(){
+    const box=document.getElementById('pceMediaList');box.innerHTML='';
+    const imgs=[...document.images].filter(excluded);
+    if(!imgs.length){box.innerHTML='<div class="pce-empty">No images found.</div>';return}
+    imgs.forEach((img,i)=>{
+      const id=idFor(img), item=document.createElement('div');item.className='pce-item pce-media';
+      item.innerHTML=`<img src="${escapeAttr(img.src)}" alt=""><div>
+        <div class="pce-item-title">${escapeHtml(img.alt||'Portfolio Image')} #${i+1}</div>
+        <div class="pce-item-actions">
+          <button class="pce-mini primary" data-upload>Upload</button>
+          <button class="pce-mini" data-url>Image URL</button>
+          <button class="pce-mini" data-alt>Alt Text</button>
+          <button class="pce-mini danger" data-reset>Restore</button>
+        </div></div>`;
+      const preview=item.querySelector('img');
+      item.querySelector('[data-upload]').onclick=()=>{
+        const input=document.createElement('input');input.type='file';input.accept='image/*';
+        input.onchange=()=>{const f=input.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{img.src=r.result;preview.src=r.result;state.images[id]={src:r.result,alt:img.alt};persist()};r.readAsDataURL(f)};
+        input.click();
+      };
+      item.querySelector('[data-url]').onclick=()=>{
+        const u=prompt('Image URL:',img.src);if(u){img.src=u;preview.src=u;state.images[id]={src:u,alt:img.alt};persist()}
+      };
+      item.querySelector('[data-alt]').onclick=()=>{
+        const a=prompt('Alt text:',img.alt||'Portfolio image');if(a!==null){img.alt=a;state.images[id]={src:img.src,alt:a};persist();renderMedia()}
+      };
+      item.querySelector('[data-reset]').onclick=()=>{delete state.images[id];persist();location.reload()};
+      box.appendChild(item);
+    });
+  }
+
+  function renderLinks(){
+    const box=document.getElementById('pceLinkList');box.innerHTML='';
+    const links=[...document.querySelectorAll('a')].filter(excluded);
+    links.forEach((a,i)=>{
+      const id=idFor(a), item=document.createElement('div');item.className='pce-item';
+      item.innerHTML=`<div class="pce-item-head"><div class="pce-item-title">${escapeHtml(a.textContent.trim()||a.getAttribute('aria-label')||'Link')} #${i+1}</div>
+      <div class="pce-item-actions"><button class="pce-mini" data-edit>Edit URL</button></div></div>
+      <div class="pce-note" style="word-break:break-all;margin-top:5px">${escapeHtml(a.href)}</div>`;
+      item.querySelector('[data-edit]').onclick=()=>{const u=prompt('Link URL:',a.href);if(u!==null){a.href=u;state.links[id]=u;persist();renderLinks()}};
+      box.appendChild(item);
+    });
+  }
+  document.getElementById('pceAddLink').onclick=()=>{
+    const text=prompt('Link label:','New Link');if(text===null)return;
+    const url=prompt('URL:','https://');if(url===null)return;
+    const a=document.createElement('a');a.className='nav__link';a.href=url;a.textContent=text;
+    const nav=document.querySelector('.nav__links');if(nav)nav.appendChild(a);
+    state.links[idFor(a)]=url;state.text[idFor(a)]=a.innerHTML;persist();renderLinks();
+  };
+
+  document.getElementById('pceSave').onclick=()=>{
+    textNodes().forEach(el=>{if(el.contentEditable==='true')state.text[idFor(el)]=el.innerHTML});
+    [...document.querySelectorAll('a')].filter(excluded).forEach(a=>state.links[idFor(a)]=a.href);
+    [...document.images].filter(excluded).forEach(img=>state.images[idFor(img)]={src:img.src,alt:img.alt});
+    persist();
+  };
+
+  document.getElementById('pceExport').onclick=()=>{
+    // Ensure current edits are included before exporting.
+    document.getElementById('pceSave').click();
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelector('#portfolioCustomizer')?.remove();
+    clone.querySelector('#portfolioCMS')?.remove();
+    clone.querySelector('#completeEditor')?.remove();
+    clone.querySelectorAll('#complete-custom-editor-hide-old,#complete-custom-editor-style,#complete-custom-editor-script,#complete-custom-editor-hide-old').forEach(x=>x.remove());
+    clone.querySelectorAll('[contenteditable="true"]').forEach(x=>x.removeAttribute('contenteditable'));
+    const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_Customised.html';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+    setStatus('● HTML exported');
+  };
+
+  document.getElementById('pceReset').onclick=()=>{
+    if(confirm('Reset all saved customisation and reload the original portfolio?')){
+      localStorage.removeItem(KEY);location.reload();
+    }
+  };
+  document.getElementById('pceClearSettings').onclick=()=>{
+    if(confirm('Clear all saved editor settings?')){
+      localStorage.removeItem(KEY);location.reload();
+    }
+  };
+  document.getElementById('pceExportJson').onclick=()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_Settings.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+  };
+  document.getElementById('pceImportJson').onchange=e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{state=JSON.parse(r.result);persist();location.reload()}
+      catch(err){alert('That settings file is not valid JSON.')}
+    };
+    r.readAsText(file);
+  };
+
+  function escapeHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function escapeAttr(s){return escapeHtml(s).replace(/'/g,'&#39;')}
+
+  // Open privately. No visible editor button is added to the public page.
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){
+      e.preventDefault();
+      if(editor.classList.contains('open'))close();else open();
+    }
+    if(e.key==='Escape'&&editor.classList.contains('open'))close();
+  });
+
+  applySaved();
+  window.openArulPortfolioEditor=open;
+})();
+</script>
+
+<script id="arul-logo-studio-js">
+(function(){
+const KEY='arulOlyLogoStudioV2';let D={library:{},slots:{},favicon:''};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}D.library=D.library||{};D.slots=D.slots||{};
+const E=document.getElementById('portfolioCustomizer');if(!E)return;const pane=document.querySelector('[data-pce-view="logos"]');if(!pane)return;
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}function all(sel){try{return [...document.querySelectorAll(sel)]}catch(e){return []}}
+function path(el){if(!el)return'';if(el.id)return'#'+CSS.escape(el.id);let a=[];while(el&&el.nodeType===1&&el.tagName!=='BODY'){let p=el.tagName.toLowerCase();if(el.classList.length)p+='.'+[...el.classList].slice(0,2).map(CSS.escape).join('.');let par=el.parentElement;if(par){let ss=[...par.children].filter(x=>x.tagName===el.tagName);if(ss.length>1)p+=':nth-of-type('+(ss.indexOf(el)+1)+')'}a.unshift(p);el=par}return a.join(' > ')}
+function apply(s){if(!s.selector)return;all(s.selector).forEach(el=>{if(el.tagName==='IMG'){if(s.src)el.src=s.src;if(s.alt!==undefined)el.alt=s.alt}else if(s.src){el.style.backgroundImage=`url("${s.src.replaceAll('"','\\"')}")`;el.style.backgroundSize=s.size||'contain';el.style.backgroundPosition=s.pos||'center';el.style.backgroundRepeat='no-repeat'}})}
+function favicon(src){let x=document.querySelector('link[rel="icon"]');if(!x){x=document.createElement('link');x.rel='icon';document.head.appendChild(x)}x.href=src}
+function read(f,cb){if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+const nav=document.querySelector('.pce-nav');if(nav&&!nav.querySelector('[data-pce-pane="logos"]')){let b=document.createElement('button');b.className='pce-tab';b.dataset.pcePane='logos';b.textContent='◇ Logo Studio';nav.appendChild(b)}
+const tab=nav?.querySelector('[data-pce-pane="logos"]');function openPane(){tab?.click();render()}
+if(tab)tab.onclick=()=>{document.querySelectorAll('.pce-tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pce-pane').forEach(x=>x.classList.remove('active'));tab.classList.add('active');pane.classList.add('active');document.getElementById('pceTitle').textContent='Logo Studio';render()};
+let pending='';const f=document.getElementById('alsFile'),drop=document.getElementById('alsDrop');drop.onclick=()=>f.click();drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');read(e.dataTransfer.files?.[0],setPending)};f.onchange=()=>read(f.files?.[0],setPending);function setPending(src){pending=src;document.getElementById('alsSelectedPreview').innerHTML=`<img src="${src}" alt="">`}
+document.getElementById('alsAddLibrary').onclick=()=>{if(!pending)return alert('Choose a logo first.');let n=document.getElementById('alsName').value.trim()||'Logo '+(Object.keys(D.library).length+1),id='logo_'+Date.now();D.library[id]={name:n,alt:document.getElementById('alsAlt').value.trim()||n,src:pending};save();pending='';f.value='';render()};
+document.getElementById('alsNew').onclick=()=>{let n=prompt('Logo slot name:','My Logo Slot');if(n===null)return;D.slots['slot_'+Date.now()]={name:n,selector:'',src:'',alt:'',size:'contain',pos:'center'};save();render()};
+document.getElementById('alsFavicon').onclick=()=>{let u=prompt('Paste favicon URL or Logo Library ID:','');if(!u)return;D.favicon=D.library[u]?.src||u;favicon(D.favicon);save()};
+document.getElementById('alsPick').onclick=()=>{E.style.display='none';document.body.style.cursor='crosshair';const pick=e=>{let el=e.target.closest('img,svg,[class*="logo" i],[class*="icon" i]');if(!el)return;e.preventDefault();e.stopPropagation();document.removeEventListener('click',pick,true);document.body.style.cursor='';E.style.display='';E.classList.add('open');let id='slot_'+Date.now();D.slots[id]={name:el.alt||el.textContent?.trim()||'Picked Logo',selector:path(el),src:el.tagName==='IMG'?el.src:'',alt:el.alt||'',size:'contain',pos:'center'};save();openPane()};document.addEventListener('click',pick,true);alert('Click the logo/image you want to control. The editor will return automatically.')};
+document.querySelectorAll('[data-als-preset]').forEach(b=>b.onclick=()=>{let t=b.dataset.alsPreset;if(t==='favicon'){document.getElementById('alsFavicon').click();return}let s=prompt('CSS selector (or use Pick Logo/Image):',t==='navbar'?'.nav__logo img':t==='hero'?'.hero img, .hero__media img':'.social-icon img, .socials img');if(s===null)return;D.slots['slot_'+Date.now()]={name:t[0].toUpperCase()+t.slice(1)+' Logo',selector:s,src:'',alt:'',size:'contain',pos:'center'};save();render()});
+function render(){let slots=document.getElementById('alsSlots'),lib=document.getElementById('alsLibrary'),empty=document.getElementById('alsLibraryEmpty');if(!slots)return;slots.innerHTML='';Object.entries(D.slots).forEach(([id,s])=>{let c=document.createElement('div');c.className='als-card';c.innerHTML=`<h4>${esc(s.name)}</h4><div class="als-small">Target selector</div><input class="als-input sel" value="${esc(s.selector)}"><div class="als-preview">${s.src?`<img src="${esc(s.src)}" alt="">`:'<div class="als-placeholder">No custom logo assigned</div>'}</div><div class="als-row"><button class="pce-btn primary choose">Choose Logo</button><button class="pce-btn pick">Pick Target</button></div><div class="pce-field"><label>Alt Text</label><input class="als-input alt" value="${esc(s.alt||'')}"></div><div class="als-row"><select class="als-input size"><option value="contain">contain</option><option value="cover">cover</option></select><select class="als-input pos"><option>center</option><option>top</option><option>bottom</option><option>left</option><option>right</option></select></div><div class="als-toolbar"><button class="pce-mini apply">Apply</button><button class="pce-mini danger del">Delete</button></div>`;c.querySelector('.size').value=s.size||'contain';c.querySelector('.pos').value=s.pos||'center';c.querySelector('.sel').oninput=e=>{s.selector=e.target.value;save()};c.querySelector('.alt').oninput=e=>{s.alt=e.target.value;save()};c.querySelector('.size').onchange=e=>{s.size=e.target.value;save()};c.querySelector('.pos').onchange=e=>{s.pos=e.target.value;save()};c.querySelector('.apply').onclick=()=>{apply(s);save()};c.querySelector('.del').onclick=()=>{if(confirm('Delete this logo slot?')){delete D.slots[id];save();render()}};c.querySelector('.choose').onclick=()=>{let list=Object.entries(D.library).map(([k,v])=>k+' — '+v.name).join('\n');let k=prompt('Enter Logo Library ID:\n\n'+list,'');if(k&&D.library[k]){s.src=D.library[k].src;s.alt=D.library[k].alt;apply(s);save();render()}};c.querySelector('.pick').onclick=()=>{E.style.display='none';document.body.style.cursor='crosshair';const pick=e=>{let el=e.target.closest('img,svg,[class*="logo" i],[class*="icon" i]');if(!el)return;e.preventDefault();e.stopPropagation();document.removeEventListener('click',pick,true);document.body.style.cursor='';E.style.display='';E.classList.add('open');s.selector=path(el);if(el.tagName==='IMG'){s.alt=s.alt||el.alt;s.src=s.src||el.src}save();openPane()};document.addEventListener('click',pick,true);alert('Click the target logo/image on the portfolio.')};slots.appendChild(c)});
+lib.innerHTML='';let entries=Object.entries(D.library);empty.style.display=entries.length?'none':'block';entries.forEach(([id,v])=>{let x=document.createElement('div');x.className='als-library-item';x.innerHTML=`<img src="${esc(v.src)}"><div><b>${esc(v.name)}</b><div class="als-small">${esc(id)} · ${esc(v.alt||'')}</div></div><div><button class="pce-mini use">Use</button> <button class="pce-mini danger del">Delete</button></div>`;x.querySelector('.use').onclick=()=>{let k=prompt('Slot ID to assign this logo:\n\n'+Object.entries(D.slots).map(([a,b])=>a+' — '+b.name).join('\n'),'');if(k&&D.slots[k]){D.slots[k].src=v.src;D.slots[k].alt=v.alt;apply(D.slots[k]);save();render()}};x.querySelector('.del').onclick=()=>{if(confirm('Delete this logo from the library?')){delete D.library[id];save();render()}};lib.appendChild(x)});
+}
+Object.values(D.slots).forEach(apply);if(D.favicon)favicon(D.favicon);render();window.openArulLogoStudio=openPane;
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='l'){e.preventDefault();if(window.openArulPortfolioEditor)window.openArulPortfolioEditor();setTimeout(openPane,80)}});
+})();
+</script>
 </body>
 </html>

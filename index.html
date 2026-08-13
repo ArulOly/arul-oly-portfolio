@@ -144,6 +144,23 @@ footer{background:#020810}
 <style id="arul-logo-studio-css">
 #arulLogoStudio{display:block}.als-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.als-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.als-card{background:#071827;border:1px solid #173149;border-radius:7px;padding:13px}.als-card h4{margin:0 0 8px;font-size:12px}.als-preview{height:92px;border:1px dashed #244866;border-radius:6px;background:#030a11;display:flex;align-items:center;justify-content:center;margin:8px 0;overflow:hidden}.als-preview img{max-width:90%;max-height:80px;object-fit:contain}.als-placeholder{font-size:10px;color:#627b91;text-align:center;padding:10px}.als-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.als-input{width:100%;background:#030a11;color:#fff;border:1px solid #173149;border-radius:5px;padding:8px;font-size:11px}.als-small{font-size:10px;color:#8196a9;line-height:1.5}.als-drop{border:1px dashed #244866;border-radius:6px;padding:14px;text-align:center;color:#8196a9;font-size:10px;cursor:pointer}.als-drop.drag{border-color:#1677ff;background:#071b2b;color:#fff}.als-library{display:flex;flex-direction:column;gap:8px}.als-library-item{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:#071827;border:1px solid #173149;border-radius:6px;padding:8px}.als-library-item img{width:52px;height:42px;object-fit:contain;background:#030a11;border:1px solid #173149;border-radius:4px}@media(max-width:800px){.als-grid{grid-template-columns:1fr}}
 </style>
+
+<style id="arul-section-editor-v2-css">
+.sec-editor-grid{display:grid;grid-template-columns:280px 1fr;gap:14px}
+.sec-tree{max-height:600px;overflow:auto;border:1px solid #173149;border-radius:8px;padding:8px}
+.sec-tree button{display:block;width:100%;text-align:left;margin:5px 0;padding:9px;background:#071827;color:#dcecff;border:1px solid #173149;border-radius:6px;cursor:pointer}
+.sec-tree button:hover,.sec-tree button.active{border-color:#378cff;background:#0a2236}
+.sec-panel{border:1px solid #173149;border-radius:8px;padding:14px;background:#071827}
+.sec-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec-row label{font-size:11px;color:#8fa8ba;display:block;margin:8px 0 4px}
+.sec-row input,.sec-row textarea{width:100%;box-sizing:border-box;background:#030a11;color:#fff;border:1px solid #173149;border-radius:6px;padding:9px}
+.sec-row textarea{min-height:130px;resize:vertical}
+.sec-block{margin:12px 0;padding:10px;border:1px solid #173149;border-radius:7px}
+.sec-block summary{cursor:pointer;font-weight:600}
+.sec-editor-live [data-sec-editable="1"]{outline:1px dashed #4e9cff;outline-offset:3px}
+@media(max-width:850px){.sec-editor-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 
@@ -2096,6 +2113,97 @@ let tab=nav?.querySelector('[data-pce-pane="contentplus"]');if(tab)tab.onclick=(
 render();
 }
 apply();setTimeout(pane,200);
+})();
+</script>
+
+
+<script id="arul-section-editor-v2-js">
+(function(){
+const KEY='arulSectionContentEditorV2';
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(saved));
+const root=()=>document.querySelector('main')||document.body;
+const sections=()=>[...root().querySelectorAll('section')].filter(s=>!s.closest('#portfolioCustomizer'));
+function uid(el){return el.dataset.secEditId||(el.dataset.secEditId='sec_'+Date.now()+'_'+Math.random().toString(36).slice(2,8))}
+function title(sec,i){return sec.querySelector('h1,h2,h3')?.textContent.trim()||sec.id||sec.className||('Section '+(i+1))}
+function editableNodes(sec){
+ return [...sec.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,a,span,strong,em,button')].filter(e=>{
+   if(e.closest('#portfolioCustomizer'))return false;
+   if(e.querySelector('img,svg'))return false;
+   return e.textContent.trim().length>0;
+ });
+}
+function apply(){
+ Object.entries(saved).forEach(([k,v])=>{
+   const e=document.querySelector('[data-sec-edit-id="'+CSS.escape(k)+'"]');
+   if(e&&v!==null)e.innerHTML=v;
+ });
+}
+function ensureIds(){
+ sections().forEach(s=>editableNodes(s).forEach(e=>{uid(e);e.dataset.secEditable='1'}));
+}
+function editorPane(){
+ const host=document.querySelector('#portfolioCustomizer');
+ if(!host||document.querySelector('[data-pce-view="sectioncontent"]'))return;
+ const nav=host.querySelector('.pce-nav');
+ if(nav){
+   const tab=document.createElement('button');
+   tab.className='pce-tab';tab.dataset.pcePane='sectioncontent';tab.textContent='▣ Section Editor';
+   nav.appendChild(tab);
+ }
+ const pane=document.createElement('section');
+ pane.className='pce-pane';pane.dataset.pceView='sectioncontent';
+ pane.innerHTML=`<div class="pce-card"><h3>Edit Every Section's Information</h3><p class="pce-note">Choose a section, then edit each heading, paragraph, list item, link label, button text and other written information individually.</p><div class="pce-actions"><button class="pce-btn primary" id="seLive">Direct Edit On Page</button><button class="pce-btn" id="seSaveAll">Save All Changes</button><button class="pce-btn danger" id="seReset">Reset Content Changes</button></div></div><div class="sec-editor-grid"><div class="sec-tree" id="seTree"></div><div class="sec-panel"><h3 id="seHeading">Select a section</h3><div id="seFields"></div></div></div>`;
+ host.querySelector('.pce-pane')?.parentElement.appendChild(pane);
+ let current=null;
+ function renderTree(){
+   ensureIds();const tree=pane.querySelector('#seTree');tree.innerHTML='';
+   sections().forEach((s,i)=>{
+     const b=document.createElement('button');b.textContent=title(s,i);
+     b.onclick=()=>{current=s;renderFields();tree.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')};
+     tree.appendChild(b);
+   });
+ }
+ function renderFields(){
+   if(!current)return;
+   pane.querySelector('#seHeading').textContent='Editing: '+title(current,0);
+   const fields=pane.querySelector('#seFields');fields.innerHTML='';
+   editableNodes(current).forEach((e,i)=>{
+     const k=uid(e),wrap=document.createElement('details');wrap.className='sec-block';wrap.open=i<4;
+     const preview=(saved[k]??e.innerHTML).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,70);
+     wrap.innerHTML=`<summary>${e.tagName.toLowerCase()} — ${preview}</summary>
+       <div class="sec-row"><div><label>Content</label><textarea></textarea></div><div>
+       <label>Element type</label><input value="${e.tagName.toLowerCase()}" readonly>
+       <label>Current preview</label><textarea readonly>${preview}</textarea></div></div>
+       <div class="pce-actions"><button class="pce-btn primary">Apply This</button></div>`;
+     const ta=wrap.querySelector('textarea');ta.value=saved[k]??e.innerHTML;
+     wrap.querySelector('button').onclick=()=>{saved[k]=ta.value;e.innerHTML=ta.value;save();renderFields()};
+     fields.appendChild(wrap);
+   });
+ }
+ pane.querySelector('#seLive').onclick=()=>{
+   const on=!document.body.classList.contains('sec-editor-live');
+   document.body.classList.toggle('sec-editor-live',on);ensureIds();
+   editableNodes(root()).forEach(e=>{
+     e.contentEditable=on?'true':'false';
+     e.oninput=()=>{saved[uid(e)]=e.innerHTML;save()};
+   });
+ };
+ pane.querySelector('#seSaveAll').onclick=()=>{save();alert('All section content changes have been saved in this browser.')};
+ pane.querySelector('#seReset').onclick=()=>{
+   if(confirm('Reset all saved content edits?')){localStorage.removeItem(KEY);location.reload()}
+ };
+ const tab=host.querySelector('[data-pce-pane="sectioncontent"]');
+ tab.onclick=()=>{
+   host.querySelectorAll('.pce-tab').forEach(x=>x.classList.remove('active'));
+   host.querySelectorAll('.pce-pane').forEach(x=>x.classList.remove('active'));
+   tab.classList.add('active');pane.classList.add('active');
+   const t=document.querySelector('#pceTitle');if(t)t.textContent='Edit Section Information';
+   renderTree();
+ };
+ ensureIds();apply();
+}
+setTimeout(editorPane,400);
 })();
 </script>
 

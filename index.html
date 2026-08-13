@@ -207,7 +207,15 @@ body.arul-editing [class*="project-card"], body.arul-editing [class*="gallery-ca
 #arul-section-navigator a:hover{color:#fff;border-color:#4a9cff}
 </style>
 
-</head>
+<style id="arul-text-style-editor-css">
+#arul-text-style-toolbar{position:fixed;right:18px;bottom:18px;z-index:100000;width:280px;padding:14px;border:1px solid #2f80ed;border-radius:12px;background:#0d1a27;color:#dbe7f3;box-shadow:0 18px 50px rgba(0,0,0,.5);font-family:Arial,sans-serif;display:none}
+#arul-text-style-toolbar.show{display:block}#arul-text-style-toolbar h4{margin:0 0 10px;font-size:14px}
+#arul-text-style-toolbar label{display:block;font-size:11px;margin:9px 0 4px;color:#9fb3c8}
+#arul-text-style-toolbar select,#arul-text-style-toolbar input[type=number]{width:100%;box-sizing:border-box;padding:7px;background:#08111a;color:#fff;border:1px solid #34516b;border-radius:6px}
+#arul-text-style-toolbar input[type=color]{width:100%;height:34px;border:1px solid #34516b;border-radius:6px;background:#08111a;padding:2px}
+#arul-text-style-toolbar .row{display:flex;gap:7px;margin-top:10px}#arul-text-style-toolbar button{flex:1;padding:8px;border:1px solid #2f80ed;border-radius:6px;background:#10263b;color:#fff;cursor:pointer}
+body.arul-editing .arul-editable-text{outline:1px dashed rgba(47,128,237,.55);outline-offset:2px;cursor:text}.arul-selected-text{outline:2px solid #2f80ed!important;outline-offset:3px}
+</style></head>
 <body>
 
 <nav id="arul-section-navigator" aria-label="Portfolio sections">
@@ -2565,5 +2573,23 @@ lab.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{let x=b.dataset.os;l
 })();
 </script>
 
-</body>
+<script id="arul-text-style-editor-js">
+(function(){
+let target=null,editing=false;
+const bar=document.createElement("div");bar.id="arul-text-style-toolbar";
+bar.innerHTML=`<h4>Text Customization</h4><label>Font family</label><select id="af"><option value="">Original / Inherit</option><option value="Arial, sans-serif">Arial</option><option value="Helvetica, sans-serif">Helvetica</option><option value="'Times New Roman', serif">Times New Roman</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="'Trebuchet MS', sans-serif">Trebuchet MS</option><option value="Consolas, monospace">Consolas</option><option value="'Courier New', monospace">Courier New</option><option value="monospace">Monospace</option></select><label>Text colour</label><input id="ac" type="color" value="#dbe7f3"><label>Font size (px)</label><input id="as" type="number" min="8" max="120" placeholder="Original"><label>Font weight</label><select id="aw"><option value="">Original</option><option value="300">Light</option><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semi Bold</option><option value="700">Bold</option><option value="800">Extra Bold</option><option value="900">Black</option></select><label>Font style</label><select id="ai"><option value="">Original</option><option value="normal">Normal</option><option value="italic">Italic</option></select><div class="row"><button id="ar">Reset</button><button id="ax">Close</button></div>`;
+document.body.appendChild(bar);
+const f=bar.querySelector("#af"),c=bar.querySelector("#ac"),s=bar.querySelector("#as"),w=bar.querySelector("#aw"),i=bar.querySelector("#ai");
+function apply(){if(!target)return;target.style.fontFamily=f.value;target.style.color=c.value;target.style.fontSize=s.value?s.value+"px":"";target.style.fontWeight=w.value;target.style.fontStyle=i.value}
+[f,c,s,w,i].forEach(x=>x.addEventListener("input",apply));
+bar.querySelector("#ar").onclick=()=>{if(!target)return;["fontFamily","color","fontSize","fontWeight","fontStyle"].forEach(k=>target.style[k]="");f.value="";c.value="#dbe7f3";s.value="";w.value="";i.value=""};
+bar.querySelector("#ax").onclick=()=>{bar.classList.remove("show");target?.classList.remove("arul-selected-text");target=null};
+function hex(rgb){let m=rgb.match(/\d+/g);return m&&m.length>=3?"#"+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,"0")).join(""):"#dbe7f3"}
+function setup(){(document.querySelector("main")||document.body).querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,li,a,strong,b,small,label,button").forEach(el=>{if(el.closest("#arul-text-style-toolbar")||el.closest("#arul-section-navigator")||el.dataset.arulText)return;el.dataset.arulText="1";el.classList.add("arul-editable-text");el.addEventListener("dblclick",e=>{if(!editing)return;e.preventDefault();e.stopPropagation();target?.classList.remove("arul-selected-text");target=el;target.classList.add("arul-selected-text");let cs=getComputedStyle(el);f.value=el.style.fontFamily||"";c.value=hex(cs.color);s.value=parseFloat(cs.fontSize)||"";w.value=el.style.fontWeight||"";i.value=el.style.fontStyle||"";bar.classList.add("show")})})}
+setup();
+const toggle=[...document.querySelectorAll("button,a,input")].find(el=>/edit(ing)?\s*(is\s*)?(on|off)|edit mode|direct edit/i.test((el.textContent||el.value||"").trim()));
+if(toggle){toggle.addEventListener("click",()=>setTimeout(()=>{editing=/on/i.test((toggle.textContent||toggle.value||""));document.body.classList.toggle("arul-editing",editing);if(!editing)bar.classList.remove("show");setup()},0));editing=/on/i.test((toggle.textContent||toggle.value||""))}else{editing=true;document.body.classList.add("arul-editing")}
+new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body>
 </html>

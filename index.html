@@ -161,6 +161,18 @@ footer{background:#020810}
 @media(max-width:850px){.sec-editor-grid{grid-template-columns:1fr}}
 </style>
 
+
+<style id="direct-edit-topbar">
+#arulDirectEditBar{position:fixed;top:0;left:0;right:0;z-index:2147483646;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;background:#07111a;border-bottom:1px solid #1f3b52;color:#fff;font:12px ui-monospace,Consolas,monospace;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+#arulDirectEditBar .left,#arulDirectEditBar .right{display:flex;align-items:center;gap:8px}
+#arulDirectEditBar button{border:1px solid #31506a;background:#0b1b29;color:#eaf5ff;border-radius:6px;padding:7px 10px;cursor:pointer;font:inherit}
+#arulDirectEditBar button.primary{background:#103b2c;border-color:#2c8a65;color:#9fffd0}
+#arulDirectEditBar button.active{background:#1d5d45;border-color:#63d89d}
+body.arul-direct-edit{padding-top:48px}
+body.arul-direct-edit main [contenteditable="true"]{outline:1px dashed rgba(109,210,255,.65);outline-offset:3px;cursor:text}
+body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120,180,.08)}
+</style>
+
 </head>
 <body>
 
@@ -2208,5 +2220,50 @@ setTimeout(editorPane,400);
 </script>
 
 <style>.arul-cli{background:#050b10;border:1px solid #1d3547;border-radius:10px;overflow:hidden;margin:18px 0;font-family:Consolas,monospace;color:#e8f0f6}.arul-cli-head{padding:9px 12px;border-bottom:1px solid #1d3547;display:flex;justify-content:space-between;font-size:12px}.arul-cli-body{padding:14px;min-height:240px;max-height:400px;overflow:auto;white-space:pre-wrap}.arul-cli-input{display:flex;gap:8px;padding:12px;border-top:1px solid #1d3547}.arul-cli-input span{color:#62e68b}.arul-cli-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.cli-p{color:#62e68b}.cli-e{color:#ff7777}.cli-i{color:#75b8ff}</style>
-<script>(function(){const s=document.createElement("section");s.className="section";s.id="cli-lab";s.innerHTML=`<h2>Interactive CLI Lab</h2><p>Practice safe simulated Windows and Linux commands directly in the portfolio.</p><div class="arul-cli" id="linuxCli"><div class="arul-cli-head"><b>Linux CLI</b><span>simulation</span></div><div class="arul-cli-body"></div><div class="arul-cli-input"><span>arul@linux:~$</span><input placeholder="Type help"></div></div><div class="arul-cli" id="windowsCli"><div class="arul-cli-head"><b>Windows CLI</b><span>simulation</span></div><div class="arul-cli-body"></div><div class="arul-cli-input"><span>C:\Users\Arul&gt;</span><input placeholder="Type help"></div></div>`;const m=document.querySelector("main");if(m&&!document.querySelector("#cli-lab"))m.appendChild(s);function t(r,win){let o=r.querySelector(".arul-cli-body"),i=r.querySelector("input"),p=r.querySelector("span").textContent,w=(z,c="")=>{let d=document.createElement("div");d.className=c;d.textContent=z;o.appendChild(d);o.scrollTop=o.scrollHeight};i.onkeydown=e=>{if(e.key!=="Enter")return;let a=i.value.trim(),c=a.toLowerCase();if(!a)return;w(p+" "+a,"cli-p");i.value="";if(c==="clear"||c==="cls"){o.innerHTML="";return}if(c==="help"){w(win?"help, cls, cd, dir, whoami, systeminfo, ipconfig, tree, type notes.txt, echo, date":"help, clear, pwd, ls, whoami, uname, ip, cd, cat notes.txt, tree, history, echo, date","cli-i");return}let z={"pwd":"/home/arul","cd":win?"C:\\Users\\Arul":"/home/arul","ls":"projects  notes.txt  certifications  portfolio","dir":"Projects    Notes.txt    Certifications    Portfolio","whoami":win?"DESKTOP\\Arul":"arul","uname":"Linux arul-lab 6.x x86_64","systeminfo":"OS Name: Microsoft Windows\nSystem Type: x64-based PC\nEnvironment: Portfolio CLI Simulation","ip":"eth0: inet 192.168.1.25/24","ipconfig":"IPv4 Address . . . : 192.168.1.25","tree":"Projects\n├── Certifications\n└── Portfolio","cat notes.txt":"Portfolio CLI lab — editable simulated environment.","type notes.txt":"Portfolio CLI lab — editable simulated environment."};if(c.startsWith("echo ")){w(a.slice(5));return}if(c==="date"){w(new Date().toString());return}if(z[c]!==undefined){w(z[c]);return}w(win?"'"+a+"' is not recognized as a command.":"command not found: "+a,"cli-e")};w((win?"Windows":"Linux")+" CLI ready. Type help.","cli-i")}t(document.querySelector("#linuxCli"),false);t(document.querySelector("#windowsCli"),true)})();</script></body>
+<script>(function(){const s=document.createElement("section");s.className="section";s.id="cli-lab";s.innerHTML=`<h2>Interactive CLI Lab</h2><p>Practice safe simulated Windows and Linux commands directly in the portfolio.</p><div class="arul-cli" id="linuxCli"><div class="arul-cli-head"><b>Linux CLI</b><span>simulation</span></div><div class="arul-cli-body"></div><div class="arul-cli-input"><span>arul@linux:~$</span><input placeholder="Type help"></div></div><div class="arul-cli" id="windowsCli"><div class="arul-cli-head"><b>Windows CLI</b><span>simulation</span></div><div class="arul-cli-body"></div><div class="arul-cli-input"><span>C:\Users\Arul&gt;</span><input placeholder="Type help"></div></div>`;const m=document.querySelector("main");if(m&&!document.querySelector("#cli-lab"))m.appendChild(s);function t(r,win){let o=r.querySelector(".arul-cli-body"),i=r.querySelector("input"),p=r.querySelector("span").textContent,w=(z,c="")=>{let d=document.createElement("div");d.className=c;d.textContent=z;o.appendChild(d);o.scrollTop=o.scrollHeight};i.onkeydown=e=>{if(e.key!=="Enter")return;let a=i.value.trim(),c=a.toLowerCase();if(!a)return;w(p+" "+a,"cli-p");i.value="";if(c==="clear"||c==="cls"){o.innerHTML="";return}if(c==="help"){w(win?"help, cls, cd, dir, whoami, systeminfo, ipconfig, tree, type notes.txt, echo, date":"help, clear, pwd, ls, whoami, uname, ip, cd, cat notes.txt, tree, history, echo, date","cli-i");return}let z={"pwd":"/home/arul","cd":win?"C:\\Users\\Arul":"/home/arul","ls":"projects  notes.txt  certifications  portfolio","dir":"Projects    Notes.txt    Certifications    Portfolio","whoami":win?"DESKTOP\\Arul":"arul","uname":"Linux arul-lab 6.x x86_64","systeminfo":"OS Name: Microsoft Windows\nSystem Type: x64-based PC\nEnvironment: Portfolio CLI Simulation","ip":"eth0: inet 192.168.1.25/24","ipconfig":"IPv4 Address . . . : 192.168.1.25","tree":"Projects\n├── Certifications\n└── Portfolio","cat notes.txt":"Portfolio CLI lab — editable simulated environment.","type notes.txt":"Portfolio CLI lab — editable simulated environment."};if(c.startsWith("echo ")){w(a.slice(5));return}if(c==="date"){w(new Date().toString());return}if(z[c]!==undefined){w(z[c]);return}w(win?"'"+a+"' is not recognized as a command.":"command not found: "+a,"cli-e")};w((win?"Windows":"Linux")+" CLI ready. Type help.","cli-i")}t(document.querySelector("#linuxCli"),false);t(document.querySelector("#windowsCli"),true)})();</script>
+<script id="direct-edit-topbar-js">
+(function(){
+ const KEY='arulDirectEditTextTopV1';
+ let changes={};try{changes=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function save(){localStorage.setItem(KEY,JSON.stringify(changes))}
+ function editable(){
+   return [...(document.querySelector('main')||document.body).querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,a,button,blockquote,figcaption,strong,em')]
+    .filter(e=>!e.closest('#portfolioCustomizer')&&!e.closest('#arulDirectEditBar')&&e.textContent.trim()&&!e.querySelector('img,svg'));
+ }
+ function key(e){
+   if(e.dataset.arulDirectId)return e.dataset.arulDirectId;
+   e.dataset.arulDirectId='txt_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+   return e.dataset.arulDirectId;
+ }
+ function apply(){
+   editable().forEach(e=>{const k=key(e);if(changes[k]!==undefined)e.innerHTML=changes[k]});
+ }
+ function mode(on){
+   document.body.classList.toggle('arul-direct-edit',on);
+   editable().forEach(e=>{
+     e.contentEditable=on?'true':'false';
+     e.spellcheck=true;
+     if(on)e.oninput=()=>{changes[key(e)]=e.innerHTML;save();update()};
+   });
+   update();
+ }
+ function update(){
+   const on=document.body.classList.contains('arul-direct-edit');
+   document.getElementById('arulEditToggle').textContent=on?'✓ Editing On':'✎ Direct Edit';
+   document.getElementById('arulEditToggle').classList.toggle('active',on);
+   document.getElementById('arulEditStatus').textContent=on?'Click any text in the portfolio to edit':'Editing is off';
+ }
+ const bar=document.createElement('div');
+ bar.id='arulDirectEditBar';
+ bar.innerHTML=`<div class="left"><strong>&lt;A/&gt;</strong><span id="arulEditStatus">Editing is off</span></div>
+ <div class="right"><button id="arulEditToggle" class="primary">✎ Direct Edit</button><button id="arulEditSave">Save</button><button id="arulEditReset">Reset Text</button></div>`;
+ document.body.prepend(bar);
+ document.getElementById('arulEditToggle').onclick=()=>mode(!document.body.classList.contains('arul-direct-edit'));
+ document.getElementById('arulEditSave').onclick=()=>{save();alert('Your text changes have been saved in this browser.')};
+ document.getElementById('arulEditReset').onclick=()=>{if(confirm('Reset all direct text edits?')){localStorage.removeItem(KEY);location.reload()}};
+ apply();update();
+})();
+</script>
+
+</body>
 </html>

@@ -175,19 +175,6 @@ body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120
 
 <style>
 #cli-lab{margin-top:28px}.arul-terminal{background:#05090d;border:1px solid #20384a;border-radius:12px;overflow:hidden;font-family:Consolas,monospace;color:#e7eef5}.arul-tabs{display:flex;border-bottom:1px solid #20384a;background:#08111a}.arul-tabs button{padding:11px 16px;background:transparent;border:0;border-right:1px solid #20384a;color:#9bb0c1;cursor:pointer}.arul-tabs button.active{background:#11202d;color:#fff}.arul-panel{display:none}.arul-panel.active{display:block}.arul-output{height:410px;overflow:auto;padding:14px;white-space:pre-wrap;line-height:1.55;font-size:13px}.arul-input{display:flex;gap:8px;border-top:1px solid #20384a;padding:11px 14px}.arul-prompt{color:#70f0a0}.arul-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.ok{color:#b8ffd0}.info{color:#8dc8ff}.err{color:#ff8f8f}.cmd{color:#70f0a0}
-</style><style id="arul-cli-final-style">
-#cli-lab{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;margin:48px auto!important;max-width:1200px!important;padding:28px!important}
-#cli-lab .cli-shell{display:block!important;background:#05090d;border:1px solid #29475c;border-radius:14px;overflow:hidden;box-shadow:0 16px 45px rgba(0,0,0,.28);font-family:Consolas,monospace}
-#cli-lab .cli-tabs{display:flex;background:#0b151f;border-bottom:1px solid #29475c}
-#cli-lab .cli-tabs button{padding:12px 18px;border:0;border-right:1px solid #29475c;background:#0b151f;color:#9eb2c1;cursor:pointer}
-#cli-lab .cli-tabs button.active{background:#132432;color:#fff}
-#cli-lab .cli-panel{display:none!important}
-#cli-lab .cli-panel.active{display:block!important}
-#cli-lab .cli-output{display:block!important;height:380px;overflow:auto;padding:16px;color:#e8f0f5;white-space:pre-wrap;line-height:1.6;text-align:left}
-#cli-lab .cli-input-row{display:flex;padding:12px 16px;border-top:1px solid #29475c;gap:10px}
-#cli-lab .cli-prompt{color:#6df0a1;white-space:nowrap}
-#cli-lab .cli-input{display:block!important;flex:1!important;background:transparent!important;border:0!important;outline:0!important;color:#fff!important;font-family:inherit!important;font-size:14px!important}
-#cli-lab .cli-ok{color:#a9f5c3}.cli-info{color:#8bc8ff}.cli-error{color:#ff9292}.cli-command{color:#6df0a1}
 </style>
 </head>
 <body>
@@ -2181,7 +2168,145 @@ setTimeout(editorPane,400);
 </script>
 
 <style>.arul-cli{background:#050b10;border:1px solid #1d3547;border-radius:10px;overflow:hidden;margin:18px 0;font-family:Consolas,monospace;color:#e8f0f6}.arul-cli-head{padding:9px 12px;border-bottom:1px solid #1d3547;display:flex;justify-content:space-between;font-size:12px}.arul-cli-body{padding:14px;min-height:240px;max-height:400px;overflow:auto;white-space:pre-wrap}.arul-cli-input{display:flex;gap:8px;padding:12px;border-top:1px solid #1d3547}.arul-cli-input span{color:#62e68b}.arul-cli-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.cli-p{color:#62e68b}.cli-e{color:#ff7777}.cli-i{color:#75b8ff}</style>
-<script>(function(){const s=document.createElement("section");s.className="section";s.id="cli-lab";s.innerHTML=`<h2>Interactive CLI Lab</h2><p>Practice safe simulated Windows and Linux commands directly in the portfolio.</p><div class="arul-cli" id="linuxCli"><div class="arul-cli-head"><b>Linux CLI</b><span>simulation</span></div><div class="arul-cli-body"></div><div class="arul-cli-input"><span>arul@linux:~$</span><input placeholder="Type help"></div></div><div class="arul-cli" id="windowsCli"><div class="arul-cli-head"><b>Windows CLI</b><span>simulation</span></div><div class="arul-cli-body"></div><div class="arul-cli-input"><span>C:\Users\Arul&gt;</span><input placeholder="Type help"></div></div>`;const m=document.querySelector("main");if(m&&!document.querySelector("#cli-lab"))m.appendChild(s);function t(r,win){let o=r.querySelector(".arul-cli-body"),i=r.querySelector("input"),p=r.querySelector("span").textContent,w=(z,c="")=>{let d=document.createElement("div");d.className=c;d.textContent=z;o.appendChild(d);o.scrollTop=o.scrollHeight};i.onkeydown=e=>{if(e.key!=="Enter")return;let a=i.value.trim(),c=a.toLowerCase();if(!a)return;w(p+" "+a,"cli-p");i.value="";if(c==="clear"||c==="cls"){o.innerHTML="";return}if(c==="help"){w(win?"help, cls, cd, dir, whoami, systeminfo, ipconfig, tree, type notes.txt, echo, date":"help, clear, pwd, ls, whoami, uname, ip, cd, cat notes.txt, tree, history, echo, date","cli-i");return}let z={"pwd":"/home/arul","cd":win?"C:\\Users\\Arul":"/home/arul","ls":"projects  notes.txt  certifications  portfolio","dir":"Projects    Notes.txt    Certifications    Portfolio","whoami":win?"DESKTOP\\Arul":"arul","uname":"Linux arul-lab 6.x x86_64","systeminfo":"OS Name: Microsoft Windows\nSystem Type: x64-based PC\nEnvironment: Portfolio CLI Simulation","ip":"eth0: inet 192.168.1.25/24","ipconfig":"IPv4 Address . . . : 192.168.1.25","tree":"Projects\n├── Certifications\n└── Portfolio","cat notes.txt":"Portfolio CLI lab — editable simulated environment.","type notes.txt":"Portfolio CLI lab — editable simulated environment."};if(c.startsWith("echo ")){w(a.slice(5));return}if(c==="date"){w(new Date().toString());return}if(z[c]!==undefined){w(z[c]);return}w(win?"'"+a+"' is not recognized as a command.":"command not found: "+a,"cli-e")};w((win?"Windows":"Linux")+" CLI ready. Type help.","cli-i")}t(document.querySelector("#linuxCli"),false);t(document.querySelector("#windowsCli"),true)})();</script>
+<script id="arul-enhanced-interactive-cli">
+(function(){
+  const s=document.createElement("section");
+  s.className="section"; s.id="interactive-cli-lab";
+  s.innerHTML=`
+    <h2>Interactive CLI Lab</h2>
+    <p>Practice Windows and Linux commands in safe, browser-based simulated terminals.</p>
+    <div class="arul-cli" id="linuxCli">
+      <div class="arul-cli-head"><b>Linux CLI</b><span>interactive simulation</span></div>
+      <div class="arul-cli-body"></div>
+      <div class="arul-cli-input"><span>arul@linux:~$</span><input placeholder="Type help and press Enter"></div>
+    </div>
+    <div class="arul-cli" id="windowsCli">
+      <div class="arul-cli-head"><b>Windows CLI</b><span>interactive simulation</span></div>
+      <div class="arul-cli-body"></div>
+      <div class="arul-cli-input"><span>C:\Users\Arul&gt;</span><input placeholder="Type help and press Enter"></div>
+    </div>`;
+
+  const main=document.querySelector("main");
+  if(main && !document.querySelector("#interactive-cli-lab")) main.appendChild(s);
+
+  function makeFS(win){
+    return win
+      ? {dirs:{"C:\\Users\\Arul":["Documents","Projects","Desktop","notes.txt"],"C:\\Users\\Arul\\Documents":["study.txt"],"C:\\Users\\Arul\\Projects":["portfolio.txt"],"C:\\Users\\Arul\\Desktop":[]},
+         files:{"C:\\Users\\Arul\\notes.txt":"Windows CLI notes","C:\\Users\\Arul\\Documents\\study.txt":"Study workspace","C:\\Users\\Arul\\Projects\\portfolio.txt":"Arul Oly Portfolio Project"}}
+      : {dirs:{"/home/arul":["projects","notes","certifications","readme.txt"],"/home/arul/projects":["portfolio.txt"],"/home/arul/notes":["learning.txt"],"/home/arul/certifications":[]},
+         files:{"/home/arul/readme.txt":"Welcome to Arul's Linux CLI lab.","/home/arul/projects/portfolio.txt":"Arul Oly Portfolio Project","/home/arul/notes/learning.txt":"Networking | Cybersecurity | Python | AI"}};
+  }
+
+  function terminal(root,win){
+    const o=root.querySelector(".arul-cli-body"), i=root.querySelector("input"), ps=root.querySelector(".arul-cli-input span");
+    let cwd=win?"C:\\Users\\Arul":"/home/arul", fs=makeFS(win), hist=[], hi=0;
+
+    const write=(x,c="")=>{const d=document.createElement("div");d.className=c;d.textContent=x;o.appendChild(d);o.scrollTop=o.scrollHeight};
+    const prompt=()=>{ps.textContent=win?cwd+">":"arul@linux:"+cwd.replace("/home/arul","~")+"$"};
+    const sep=win?"\\":"/";
+
+    function norm(p){
+      if(!p) return cwd;
+      if(win && /^[a-z]:\\/i.test(p)) return p.replace(/\\+$/,"");
+      if(!win && p.startsWith("/")) return p.replace(/\/+$/,"")||"/";
+      let parts=(cwd+sep+p).replace(/[\\/]+/g,sep).split(sep), out=[];
+      for(let x of parts){ if(!x||x===".") continue; if(x==="..") out.pop(); else out.push(x) }
+      return win ? (out[0]?.endsWith(":") ? out[0]+"\\"+out.slice(1).join("\\") : "C:\\"+out.join("\\")) : "/"+out.join("/");
+    }
+    const nameOf=p=>p.split(/[\\/]/).filter(Boolean).pop();
+    const parent=p=>{let a=p.split(/[\\/]/).filter(Boolean);a.pop();return win?(a[0]?.endsWith(":")?a[0]+"\\"+a.slice(1).join("\\"):"C:\\"):("/"+a.join("/"))};
+    const existsDir=p=>Array.isArray(fs.dirs[p]);
+    const existsFile=p=>Object.prototype.hasOwnProperty.call(fs.files,p);
+
+    function list(p,long=false){
+      const items=fs.dirs[p]||[];
+      if(long && !win) return items.map(x=>fs.dirs[norm(p+sep+x)]?"drwxr-xr-x "+x:"-rw-r--r-- "+x).join("\n");
+      return items.join(win?"\n":"  ");
+    }
+    function addItem(dir,name){ if(!fs.dirs[dir].includes(name)) fs.dirs[dir].push(name) }
+    function removeItem(dir,name){ fs.dirs[dir]=(fs.dirs[dir]||[]).filter(x=>x!==name) }
+
+    function help(){
+      write(win?
+`Windows commands:
+dir, cd, mkdir, rmdir, del, copy, move, type, tree
+tasklist, taskkill, cls, ipconfig, ping
+whoami, hostname, systeminfo, ver, date, time, echo, history, reset`
+:
+`Linux commands:
+ls, cd, pwd, mkdir, rmdir, rm, cp, mv, cat, touch, tree
+ps, kill, clear, ip, ifconfig, ping
+whoami, hostname, uname, date, time, echo, history, reset`,"cli-i");
+    }
+
+    function run(raw){
+      const original=raw.trim(); if(!original)return;
+      write(ps.textContent+" "+original,"cli-p");
+      hist.push(original); hi=hist.length;
+
+      let redirect=original.match(/^(.*?)\s*(>>|>)\s*(.+)$/), line=redirect?redirect[1].trim():original;
+      let [cmd,...rest]=line.match(/(?:[^\s"]+|"[^"]*")+/g)||[];
+      cmd=(cmd||"").toLowerCase(); let args=rest.map(x=>x.replace(/^"|"$/g,"")), arg=args.join(" ");
+
+      const redirectText=text=>{
+        if(!redirect)return false;
+        const target=norm(redirect[3].trim()), par=parent(target), n=nameOf(target);
+        if(!existsDir(par)){write("Path not found","cli-e");return true}
+        fs.files[target]=(redirect[2]===">>"&&existsFile(target)?fs.files[target]+"\n":"")+text;
+        addItem(par,n); return true;
+      };
+
+      if(cmd==="help"||cmd==="?"){help();return}
+      if(cmd==="clear"||cmd==="cls"){o.innerHTML="";return}
+      if(cmd==="pwd"){write(cwd);return}
+      if(cmd==="cd"){if(!arg){cwd=win?"C:\\Users\\Arul":"/home/arul";prompt();return}const d=norm(arg);if(existsDir(d)){cwd=d;prompt()}else write("Directory not found","cli-e");return}
+      if(cmd==="ls"||cmd==="dir"){const d=arg?norm(arg):cwd;if(existsDir(d))write(list(d,args.includes("-l")));else write("Path not found","cli-e");return}
+      if(cmd==="mkdir"){const d=norm(arg);if(!arg||existsDir(d)||existsFile(d)){write("Cannot create directory","cli-e");return}const p=parent(d);if(!existsDir(p)){write("Parent path not found","cli-e");return}fs.dirs[d]=[];addItem(p,nameOf(d));write("Directory created: "+nameOf(d),"cli-i");return}
+      if(cmd==="rmdir"){const d=norm(arg);if(!existsDir(d)||fs.dirs[d].length){write("Directory not empty or not found","cli-e");return}removeItem(parent(d),nameOf(d));delete fs.dirs[d];return}
+      if(cmd==="touch"){const f=norm(arg),p=parent(f);if(!arg||!existsDir(p)){write("Path not found","cli-e");return}if(!existsFile(f)){fs.files[f]="";addItem(p,nameOf(f))}write("File ready: "+nameOf(f),"cli-i");return}
+      if(cmd==="rm"||cmd==="del"){const f=norm(arg);if(existsFile(f)){delete fs.files[f];removeItem(parent(f),nameOf(f));write("Deleted: "+nameOf(f),"cli-i")}else if(existsDir(f)){write("Use rmdir for an empty directory","cli-e")}else write("File not found","cli-e");return}
+      if(cmd==="cat"||cmd==="type"){const f=norm(arg);if(existsFile(f))write(fs.files[f]);else write("File not found","cli-e");return}
+      if(cmd==="echo"){if(redirectText(arg))return;write(arg);return}
+      if(cmd==="copy"||cmd==="cp"||cmd==="move"||cmd==="mv"){
+        if(args.length<2){write("Usage: "+cmd+" source destination","cli-e");return}
+        const from=norm(args[0]),to=norm(args[1]);
+        if(!existsFile(from)){write("Source file not found","cli-e");return}
+        const dest=existsDir(to)?norm(to+sep+nameOf(from)):to, p=parent(dest);
+        if(!existsDir(p)){write("Destination path not found","cli-e");return}
+        fs.files[dest]=fs.files[from];addItem(p,nameOf(dest));
+        if(cmd==="move"||cmd==="mv"){delete fs.files[from];removeItem(parent(from),nameOf(from))}
+        write((cmd==="move"||cmd==="mv"?"Moved: ":"Copied: ")+nameOf(from),"cli-i");return
+      }
+      if(cmd==="tree"){
+        const start=arg?norm(arg):cwd;if(!existsDir(start)){write("Path not found","cli-e");return}
+        const lines=[];function walk(d,prefix,label){lines.push(prefix+label);(fs.dirs[d]||[]).forEach((x,idx)=>{const q=norm(d+sep+x),last=idx===fs.dirs[d].length-1;lines.push(prefix+(last?"└── ":"├── ")+x);if(existsDir(q))walk(q,prefix+(last?"    ":"│   "),"")})} walk(start,"",nameOf(start)||start);write(lines.filter(x=>x!=="").join("\n"));return
+      }
+      if(cmd==="tasklist"||cmd==="ps"){write(win?"Image Name                 PID\nPortfolioBrowser.exe       1042\nTerminalSimulation.exe     2108":"PID TTY          TIME CMD\n1042 pts/0    00:00:01 portfolio\n2108 pts/0    00:00:00 terminal");return}
+      if(cmd==="taskkill"||cmd==="kill"){if(!arg){write("Specify a process or PID","cli-e")}else write("Simulated process stop request accepted: "+arg,"cli-i");return}
+      if(cmd==="ipconfig"||cmd==="ip"||cmd==="ifconfig"){write(win?"Windows IP Configuration\n\nIPv4 Address . . . : 192.168.1.25\nDefault Gateway . . : 192.168.1.1":"eth0: inet 192.168.1.25/24\nlo: inet 127.0.0.1/8");return}
+      if(cmd==="ping"){write(arg?`Pinging ${arg} [simulation]\nReply: time=12ms\nReply: time=10ms\nReply: time=11ms`:"Usage: ping host","cli-i");return}
+      if(cmd==="whoami"){write(win?"DESKTOP\\Arul":"arul");return}
+      if(cmd==="hostname"){write("arul-portfolio");return}
+      if(cmd==="uname"){write("Linux arul-lab 6.x x86_64");return}
+      if(cmd==="systeminfo"){write("OS Name: Microsoft Windows\nSystem Type: x64-based PC\nEnvironment: Portfolio CLI Simulation");return}
+      if(cmd==="ver"){write("Microsoft Windows [Version 11.0 Portfolio Lab]");return}
+      if(cmd==="date"){write(new Date().toDateString());return}
+      if(cmd==="time"){write(new Date().toLocaleTimeString());return}
+      if(cmd==="history"){write(hist.map((x,n)=>`${n+1}  ${x}`).join("\n"));return}
+      if(cmd==="reset"){fs=makeFS(win);cwd=win?"C:\\Users\\Arul":"/home/arul";prompt();write("CLI simulation reset.","cli-i");return}
+      write(win?`'${cmd}' is not recognized as a command.`:`command not found: ${cmd}`,"cli-e");
+    }
+
+    i.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){run(i.value);i.value=""}
+      else if(e.key==="ArrowUp"){e.preventDefault();if(hi>0)i.value=hist[--hi]||""}
+      else if(e.key==="ArrowDown"){e.preventDefault();if(hi<hist.length-1)i.value=hist[++hi]||"";else{hi=hist.length;i.value=""}}
+    });
+    prompt();write((win?"Windows":"Linux")+" CLI ready. Type help.","cli-i");
+  }
+  terminal(document.querySelector("#linuxCli"),false);
+  terminal(document.querySelector("#windowsCli"),true);
+})();</script>
 <script id="direct-edit-topbar-js">
 (function(){
  const KEY='arulDirectEditTextTopV1';
@@ -2277,58 +2402,6 @@ function terminal(panel,win){
 }
 terminal(lab.querySelector('[data-panel="linux"]'),false);terminal(lab.querySelector('[data-panel="windows"]'),true);
 lab.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{let x=b.dataset.os;lab.querySelectorAll('[data-os]').forEach(q=>q.classList.toggle('active',q===b));lab.querySelectorAll('[data-panel]').forEach(q=>q.classList.toggle('active',q.dataset.panel===x));lab.querySelector('[data-panel="'+x+'"] input').focus()});
-})();
-</script><section id="cli-lab" class="section">
-<h2>Advanced Interactive CLI Lab</h2>
-<p>Practice Linux and Windows commands directly inside the portfolio using safe browser-based virtual environments.</p>
-<div class="cli-shell">
-<div class="cli-tabs"><button class="active" data-cli="linux">Linux CLI</button><button data-cli="windows">Windows CLI</button></div>
-<div class="cli-panel active" data-cli-panel="linux"><div class="cli-output"></div><div class="cli-input-row"><span class="cli-prompt"></span><input class="cli-input" autocomplete="off" placeholder="Type help and press Enter"></div></div>
-<div class="cli-panel" data-cli-panel="windows"><div class="cli-output"></div><div class="cli-input-row"><span class="cli-prompt"></span><input class="cli-input" autocomplete="off" placeholder="Type help and press Enter"></div></div>
-</div></section>
-<script id="arul-cli-final-script">
-(function(){
-const lab=document.getElementById('cli-lab'); if(!lab) return;
-function setup(panel, win){
- const out=panel.querySelector('.cli-output'), inp=panel.querySelector('.cli-input'), prompt=panel.querySelector('.cli-prompt');
- let cwd=win?'C:\\Users\\Arul':'/home/arul', hist=[], index=0;
- const fs=win
- ? {'C:\\Users\\Arul':['Documents','Projects','Desktop','notes.txt'],'C:\\Users\\Arul\\Documents':['study.txt'],'C:\\Users\\Arul\\Projects':['portfolio.txt']}
- : {'/home/arul':['projects','notes','readme.txt'],'/home/arul/projects':['portfolio.txt'],'/home/arul/notes':['learning.txt']};
- const w=(t,c='')=>{let d=document.createElement('div');d.className=c;d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight};
- const set=()=>prompt.textContent=win?cwd+'>':'arul@portfolio:'+cwd.replace('/home/arul','~')+'$';
- const join=(base,p)=>{if(!p)return base;if(p==='..'){let x=base.split(win?'\\':'/').filter(Boolean);x.pop();return win?'C:\\'+x.slice(1).join('\\'):'/'+x.join('/')}if(p.startsWith(win?'C:\\':'/'))return p.replace(/[\\/]$/,'');return base+(win?'\\':'/')+p.replace(/[\\/]$/,'')};
- function run(raw){
-  let s=raw.trim(); if(!s)return; w(prompt.textContent+' '+s,'cli-command');hist.push(s);index=hist.length;
-  let [cmd,...rest]=s.split(/\s+/),arg=rest.join(' ');cmd=cmd.toLowerCase();
-  if(cmd==='help'||cmd==='?'){w(win?'help, cls, cd, dir, tree, mkdir, del, type, echo, whoami, hostname, ipconfig, systeminfo, ver, date, time, history, reset':'help, clear, pwd, cd, ls, tree, mkdir, rm, touch, cat, echo, whoami, hostname, uname, ip, date, time, history, reset','cli-info');return}
-  if(cmd==='clear'||cmd==='cls'){out.innerHTML='';return}
-  if(cmd==='pwd'){w(cwd);return}
-  if(cmd==='cd'){if(!arg){cwd=win?'C:\\Users\\Arul':'/home/arul';set();return}let n=join(cwd,arg);if(fs[n]){cwd=n;set()}else w('Directory not found','cli-error');return}
-  if(cmd==='ls'||cmd==='dir'){w((fs[cwd]||[]).join(win?'\n':'  '));return}
-  if(cmd==='mkdir'){if(!arg){w('Missing directory name','cli-error');return}let n=join(cwd,arg);if(fs[n])w('Already exists','cli-error');else{fs[n]=[];fs[cwd]=(fs[cwd]||[]).concat(arg);w('Directory created: '+arg,'cli-ok')}return}
-  if(cmd==='touch'){if(!arg){w('Missing file name','cli-error');return}fs[cwd]=(fs[cwd]||[]).includes(arg)?fs[cwd]:(fs[cwd]||[]).concat(arg);w('File created: '+arg,'cli-ok');return}
-  if(cmd==='rm'||cmd==='del'){let a=arg.split(/[\\/]/).pop();fs[cwd]=(fs[cwd]||[]).filter(x=>x!==a);w('Removed: '+a,'cli-ok');return}
-  if(cmd==='cat'||cmd==='type'){w('Virtual file: '+arg+'\nThis is a safe portfolio CLI environment.');return}
-  if(cmd==='echo'){w(arg);return}
-  if(cmd==='whoami'){w(win?'DESKTOP\\Arul':'arul');return}
-  if(cmd==='hostname'){w('arul-portfolio');return}
-  if(cmd==='uname'){w('Linux portfolio-lab x86_64');return}
-  if(cmd==='ip'||cmd==='ipconfig'){w(win?'IPv4 Address: 192.168.56.25\nDefault Gateway: 192.168.56.1':'eth0: inet 192.168.56.25/24\nlo: inet 127.0.0.1/8');return}
-  if(cmd==='systeminfo'){w('Host Name: ARUL-PORTFOLIO\nOS: Windows CLI Simulation\nSystem Type: x64 Browser Environment');return}
-  if(cmd==='ver'){w('Microsoft Windows [Version 11.0 Portfolio Lab]');return}
-  if(cmd==='date'){w(new Date().toDateString());return}
-  if(cmd==='time'){w(new Date().toLocaleTimeString());return}
-  if(cmd==='history'){w(hist.map((x,i)=>(i+1)+' '+x).join('\n'));return}
-  if(cmd==='reset'){location.reload();return}
-  w(win?`'${cmd}' is not recognized as a command.`:`${cmd}: command not found`,'cli-error');
- }
- inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}else if(e.key==='ArrowUp'){e.preventDefault();if(index>0)inp.value=hist[--index]||''}else if(e.key==='ArrowDown'){e.preventDefault();if(index<hist.length-1)inp.value=hist[++index]||'';else{index=hist.length;inp.value=''}}});
- set();w((win?'Windows':'Linux')+' CLI loaded successfully. Type help to begin.','cli-ok');
-}
-setup(lab.querySelector('[data-cli-panel="linux"]'),false);
-setup(lab.querySelector('[data-cli-panel="windows"]'),true);
-lab.querySelectorAll('[data-cli]').forEach(b=>b.onclick=()=>{const os=b.dataset.cli;lab.querySelectorAll('[data-cli]').forEach(x=>x.classList.toggle('active',x===b));lab.querySelectorAll('[data-cli-panel]').forEach(x=>x.classList.toggle('active',x.dataset.cliPanel===os));lab.querySelector('[data-cli-panel="'+os+'"] .cli-input').focus()});
 })();
 </script>
 </body>

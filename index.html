@@ -2064,5 +2064,40 @@ Object.values(D.slots).forEach(apply);if(D.favicon)favicon(D.favicon);render();w
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='l'){e.preventDefault();if(window.openArulPortfolioEditor)window.openArulPortfolioEditor();setTimeout(openPane,80)}});
 })();
 </script>
+
+<style>
+.pce-content-tools{display:grid;gap:12px}.pce-content-list{max-height:420px;overflow:auto;display:grid;gap:8px}
+.pce-content-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px;border:1px solid #173149;border-radius:6px}
+.pce-live-edit [contenteditable="true"]{outline:1px dashed #378cff;outline-offset:3px}
+.pce-textarea{width:100%;min-height:140px;resize:vertical;background:#030a11;color:#fff;border:1px solid #173149;border-radius:6px;padding:10px}
+</style>
+<script>
+(function(){
+const KEY='arulContentEditorUltimate', S={};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const els=()=>[...document.querySelectorAll('main h1,main h2,main h3,main h4,main p,main li,main blockquote,main .card,main .project-card,main .education-item,main .experience-item')].filter(x=>!x.closest('#portfolioCustomizer'));
+const key=e=>e.dataset.arulEditId||(e.dataset.arulEditId='ce_'+Date.now()+'_'+Math.random().toString(36).slice(2));
+const apply=()=>els().forEach(e=>{let k=key(e);if(S[k]!==undefined)e.innerHTML=S[k]});
+function pane(){
+if(document.querySelector('[data-pce-view="contentplus"]'))return;
+const nav=document.querySelector('.pce-nav');
+if(nav){let b=document.createElement('button');b.className='pce-tab';b.dataset.pcePane='contentplus';b.textContent='✎ Content Editor';nav.appendChild(b)}
+let p=document.createElement('section');p.className='pce-pane';p.dataset.pceView='contentplus';
+p.innerHTML=`<div class="pce-content-tools"><div class="pce-card"><h3>Complete Section Content Editor</h3><p class="pce-note">Edit the actual content inside every section: headings, About Me, education, skills, projects, learning notes, testimonials, cards and paragraphs.</p><div class="pce-actions"><button class="pce-btn primary" id="ceLive">Enable Direct Editing</button><button class="pce-btn" id="ceRefresh">Refresh</button></div></div><div class="pce-card"><h3>All Editable Content</h3><div id="ceList" class="pce-content-list"></div></div><div class="pce-card"><h3>Edit Selected Item</h3><input id="ceKey" type="hidden"><input id="ceLabel" class="pce-input" readonly><textarea id="ceValue" class="pce-textarea"></textarea><div class="pce-actions"><button class="pce-btn primary" id="ceApply">Apply</button><button class="pce-btn danger" id="ceDelete">Remove</button></div></div><div class="pce-card"><h3>Add Your Own Section</h3><input id="ceTitle" class="pce-input" placeholder="Section title"><textarea id="ceNew" class="pce-textarea" placeholder="Your own content"></textarea><button class="pce-btn primary" id="ceAdd">Add Section</button></div></div>`;
+const host=document.querySelector('.pce-pane')?.parentElement||document.body;host.appendChild(p);
+const render=()=>{let l=p.querySelector('#ceList');l.innerHTML='';els().forEach(e=>{let k=key(e),r=document.createElement('div');r.className='pce-content-row';r.innerHTML=`<span>&lt;${e.tagName.toLowerCase()}&gt; ${e.textContent.trim().replace(/\s+/g,' ').slice(0,70)}</span><button class="pce-mini">Edit</button>`;r.querySelector('button').onclick=()=>{p.querySelector('#ceKey').value=k;p.querySelector('#ceLabel').value=e.tagName+' — '+e.textContent.trim().slice(0,100);p.querySelector('#ceValue').value=S[k]??e.innerHTML};l.appendChild(r)})};
+p.querySelector('#ceLive').onclick=()=>{document.body.classList.toggle('pce-live-edit');let on=document.body.classList.contains('pce-live-edit');els().forEach(e=>{e.contentEditable=on;e.oninput=()=>{S[key(e)]=e.innerHTML;save()}})};
+p.querySelector('#ceRefresh').onclick=render;
+p.querySelector('#ceApply').onclick=()=>{let k=p.querySelector('#ceKey').value,e=els().find(x=>x.dataset.arulEditId===k);if(e){S[k]=p.querySelector('#ceValue').value;e.innerHTML=S[k];save();render()}};
+p.querySelector('#ceDelete').onclick=()=>{let k=p.querySelector('#ceKey').value,e=els().find(x=>x.dataset.arulEditId===k);if(e&&confirm('Remove this item?')){e.remove();save();render()}};
+p.querySelector('#ceAdd').onclick=()=>{let title=p.querySelector('#ceTitle').value||'New Section',content=p.querySelector('#ceNew').value||'<p>Add your content here.</p>',s=document.createElement('section');s.className='section custom-content-section';s.innerHTML='<h2>'+title+'</h2><div>'+content+'</div>';(document.querySelector('main')||document.body).appendChild(s);key(s);S[key(s)]=s.innerHTML;save();render()};
+let tab=nav?.querySelector('[data-pce-pane="contentplus"]');if(tab)tab.onclick=()=>{document.querySelectorAll('.pce-tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pce-pane').forEach(x=>x.classList.remove('active'));tab.classList.add('active');p.classList.add('active');let t=document.querySelector('#pceTitle');if(t)t.textContent='Complete Content Editor';render()};
+render();
+}
+apply();setTimeout(pane,200);
+})();
+</script>
+
 </body>
 </html>

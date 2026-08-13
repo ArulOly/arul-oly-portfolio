@@ -176,8 +176,55 @@ body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120
 <style>
 #cli-lab{margin-top:28px}.arul-terminal{background:#05090d;border:1px solid #20384a;border-radius:12px;overflow:hidden;font-family:Consolas,monospace;color:#e7eef5}.arul-tabs{display:flex;border-bottom:1px solid #20384a;background:#08111a}.arul-tabs button{padding:11px 16px;background:transparent;border:0;border-right:1px solid #20384a;color:#9bb0c1;cursor:pointer}.arul-tabs button.active{background:#11202d;color:#fff}.arul-panel{display:none}.arul-panel.active{display:block}.arul-output{height:410px;overflow:auto;padding:14px;white-space:pre-wrap;line-height:1.55;font-size:13px}.arul-input{display:flex;gap:8px;border-top:1px solid #20384a;padding:11px 14px}.arul-prompt{color:#70f0a0}.arul-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.ok{color:#b8ffd0}.info{color:#8dc8ff}.err{color:#ff8f8f}.cmd{color:#70f0a0}
 </style>
+
+<style id="arul-card-editor-css">
+body.arul-editing .project-card, body.arul-editing .gallery-card,
+body.arul-editing [class*="project-card"], body.arul-editing [class*="gallery-card"]{
+  outline:2px dashed #2f80ed; outline-offset:4px; cursor:text;
+}
+.arul-edit-tip{font-size:12px;opacity:.72;margin:8px 0 18px}
+.arul-link-editor{position:fixed;z-index:99999;display:none;min-width:320px;max-width:90vw;padding:14px;border:1px solid #2f80ed;border-radius:10px;background:#0d1a27;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.arul-link-editor label{display:block;font-size:12px;margin-bottom:6px}
+.arul-link-editor input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #34516b;border-radius:6px;background:#08111a;color:#fff}
+.arul-link-editor .row{display:flex;gap:8px;margin-top:10px}
+.arul-link-editor button{padding:8px 11px;border:1px solid #2f80ed;border-radius:6px;background:#10263b;color:#fff;cursor:pointer}
+.arul-link-editor .remove{border-color:#884040}
+.arul-edit-link{display:inline-block;margin-top:10px;color:#6fb3ff;text-decoration:none;word-break:break-all}
+</style>
+
+
+<style id="arul-sections-visible-css">
+#arul-section-navigator{
+  position:sticky;top:0;z-index:9998;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:12px 18px;background:#0b1520;border-bottom:1px solid #243d52;
+}
+#arul-section-navigator .label{font-family:Consolas,monospace;font-size:12px;color:#76e6a7;margin-right:6px}
+#arul-section-navigator a{
+  color:#b9c8d6;text-decoration:none;border:1px solid #29465e;
+  padding:7px 10px;border-radius:6px;font-size:12px;
+}
+#arul-section-navigator a:hover{color:#fff;border-color:#4a9cff}
+</style>
+
 </head>
 <body>
+
+<nav id="arul-section-navigator" aria-label="Portfolio sections">
+  <span class="label">$ portfolio --sections</span>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#projects">Projects</a>
+  <a href="#gallery">Learning Gallery</a>
+  <a href="#interactive-cli-lab">Interactive CLI</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</nav>
+
 
 
   <!-- ============ PRELOADER ============ -->
@@ -216,7 +263,7 @@ body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120
     </div>
   </header>
 
-  <main>
+  <main id="home">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
       <canvas class="hero__net" id="netCanvas" aria-hidden="true"></canvas>
@@ -1218,7 +1265,7 @@ collectEditable();load();renderLinks();renderCollection('projects');renderCollec
         </div>
       </section>
 
-      <section class="ce-pane" data-pane-view="profile">
+      <section class="ce-pane" data-pane-view="profile" id="about">
         <div class="ce-grid">
           <div class="ce-card"><h3>Identity</h3>
             <label>Full Name</label><input id="fName" value="Arul Oly">
@@ -1244,7 +1291,7 @@ collectEditable();load();renderLinks();renderCollection('projects');renderCollec
         <div class="ce-card"><h3>Learning Notes</h3><div id="learningList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addLearning">+ Add Learning Note</button></div>
       </section>
 
-      <section class="ce-pane" data-pane-view="recommendations">
+      <section class="ce-pane" data-pane-view="recommendations" id="testimonials">
         <div class="ce-card"><h3>Testimonials & Recommendations</h3><div id="recommendationsList" class="ce-list"></div><button class="ce-btn primary ce-add" id="addRecommendation">+ Add Recommendation</button></div>
       </section>
 
@@ -1618,7 +1665,7 @@ window.closePortfolioEditor=closeEditor;
 <div class="pce-card"><h3>My Logo Library</h3><div id="alsLibrary" class="als-library"></div><div id="alsLibraryEmpty" class="pce-empty">No custom logos yet.</div></div>
 <div class="pce-card"><h3>Common Logo Targets</h3><div class="als-grid"><div class="als-card"><h4>Navbar / Brand</h4><button class="pce-btn" data-als-preset="navbar">Create Slot</button></div><div class="als-card"><h4>Hero / Profile</h4><button class="pce-btn" data-als-preset="hero">Create Slot</button></div><div class="als-card"><h4>Social / Website</h4><button class="pce-btn" data-als-preset="social">Create Slot</button></div><div class="als-card"><h4>Favicon</h4><button class="pce-btn" data-als-preset="favicon">Create Slot</button></div></div></div>
 </div></section>
-<section class="pce-pane" data-pce-view="data">
+<section class="pce-pane" data-pce-view="data" id="interactive-cli-lab">
         <div class="pce-card">
           <h3>Backup &amp; Restore</h3>
           <p class="pce-note">Export your portfolio as HTML for a complete standalone backup. You can also download a JSON backup of editor settings and restore it later.</p>
@@ -2404,5 +2451,119 @@ terminal(lab.querySelector('[data-panel="linux"]'),false);terminal(lab.querySele
 lab.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{let x=b.dataset.os;lab.querySelectorAll('[data-os]').forEach(q=>q.classList.toggle('active',q===b));lab.querySelectorAll('[data-panel]').forEach(q=>q.classList.toggle('active',q.dataset.panel===x));lab.querySelector('[data-panel="'+x+'"] input').focus()});
 })();
 </script>
+
+<script id="arul-card-editor-js">
+(function(){
+  const editToggle = [...document.querySelectorAll('button,a,input')].find(el =>
+    /edit(ing)?\s*(is\s*)?(on|off)|edit mode|direct edit/i.test((el.textContent||el.value||'').trim())
+  );
+  let editing = false, selected = null;
+
+  const panel=document.createElement('div');
+  panel.className='arul-link-editor';
+  panel.innerHTML='<label>Link for this card (URL)</label><input type="url" placeholder="https://example.com"><div class="row"><button class="save">Save Link</button><button class="remove">Remove Link</button><button class="close">Close</button></div>';
+  document.body.appendChild(panel);
+  const urlInput=panel.querySelector('input');
+
+  function setEditing(on){
+    editing=on;
+    document.body.classList.toggle('arul-editing',on);
+    if(editToggle) editToggle.textContent=on?'</> Editing is on':'</> Editing is off';
+    document.querySelectorAll('.arul-edit-tip').forEach(x=>x.remove());
+    if(on){
+      document.querySelectorAll('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]').forEach(card=>{
+        if(!card.querySelector('.arul-edit-tip')){
+          const tip=document.createElement('div');
+          tip.className='arul-edit-tip';
+          tip.textContent='Edit mode: click text to edit • Ctrl/Cmd + click card to set its link';
+          card.appendChild(tip);
+        }
+      });
+    }
+  }
+
+  if(editToggle){
+    editToggle.addEventListener('click',e=>{e.preventDefault();setEditing(!editing)});
+  } else {
+    setEditing(true);
+  }
+
+  function editableText(card){
+    card.querySelectorAll('h1,h2,h3,h4,p,span,li,strong,b,small,.tag').forEach(el=>{
+      if(el.classList.contains('arul-edit-tip')) return;
+      el.contentEditable=editing ? 'true':'false';
+      el.addEventListener('input',()=>localStorage.setItem('arulPortfolioHTML',document.documentElement.outerHTML));
+    });
+  }
+
+  document.addEventListener('click',e=>{
+    if(!editing) return;
+    const card=e.target.closest('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]');
+    if(!card) return;
+    editableText(card);
+    if(e.ctrlKey || e.metaKey){
+      e.preventDefault();
+      selected=card;
+      urlInput.value=card.dataset.cardLink||'';
+      panel.style.display='block';
+      panel.style.left=Math.min(e.clientX,innerWidth-350)+'px';
+      panel.style.top=Math.min(e.clientY,innerHeight-180)+'px';
+      urlInput.focus();
+    }
+  });
+
+  panel.querySelector('.save').onclick=()=>{
+    if(!selected)return;
+    let url=urlInput.value.trim();
+    if(url && !/^https?:\/\//i.test(url)) url='https://'+url;
+    selected.dataset.cardLink=url;
+    let a=selected.querySelector('.arul-edit-link');
+    if(!a){a=document.createElement('a');a.className='arul-edit-link';a.target='_blank';selected.appendChild(a);}
+    a.href=url;a.textContent=url||'';
+    localStorage.setItem('arulPortfolioHTML',document.documentElement.outerHTML);
+    panel.style.display='none';
+  };
+  panel.querySelector('.remove').onclick=()=>{
+    if(selected){selected.dataset.cardLink='';selected.querySelector('.arul-edit-link')?.remove();}
+    panel.style.display='none';
+  };
+  panel.querySelector('.close').onclick=()=>panel.style.display='none';
+
+  document.addEventListener('click',e=>{
+    if(!editing)return;
+    const a=e.target.closest('.arul-edit-link');
+    if(a)e.preventDefault();
+  });
+
+  // Make existing card links work normally outside edit mode.
+  document.addEventListener('click',e=>{
+    if(editing)return;
+    const card=e.target.closest('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]');
+    if(card?.dataset.cardLink && !e.target.closest('a')) window.open(card.dataset.cardLink,'_blank','noopener');
+  });
+
+  // Restore saved edits for this browser when available.
+  try{
+    const saved=localStorage.getItem('arulPortfolioCardEdits');
+    if(saved){
+      const data=JSON.parse(saved);
+      document.querySelectorAll('[data-card-id]').forEach(card=>{
+        const x=data[card.dataset.cardId];
+        if(x){ card.innerHTML=x.html; card.dataset.cardLink=x.link||''; }
+      });
+    }
+  }catch(_){}
+
+  window.addEventListener('beforeunload',()=>{
+    const data={};
+    document.querySelectorAll('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]').forEach((card,n)=>{
+      if(!card.dataset.cardId) card.dataset.cardId='card-'+n;
+      data[card.dataset.cardId]={html:card.innerHTML,link:card.dataset.cardLink||''};
+    });
+    localStorage.setItem('arulPortfolioCardEdits',JSON.stringify(data));
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -220,7 +220,12 @@ body.arul-editing .arul-editable-text{outline:1px dashed rgba(47,128,237,.55);ou
 .arul-profile-photo{width:100%;height:100%;min-height:420px;overflow:hidden;border-radius:inherit;background:#142536}
 .arul-profile-photo img,.arul-inline-profile-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 </style>
-</head>
+<style id="arul-reliable-save-css">
+#arulReliableSave{position:fixed;right:18px;top:72px;z-index:100001;display:flex;gap:8px;padding:9px;background:#0b1621;border:1px solid #29465e;border-radius:10px;box-shadow:0 10px 30px #0008}
+#arulReliableSave button{border:1px solid #2f80ed;background:#10263b;color:#fff;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer}
+#arulReliableSave button:hover{background:#173a58}
+#arulReliableSave .status{font:11px Consolas,monospace;color:#8ee8b1;align-self:center;max-width:160px}
+</style></head>
 <body>
 
 <nav id="arul-section-navigator" aria-label="Portfolio sections">
@@ -2595,6 +2600,53 @@ setup();
 const toggle=[...document.querySelectorAll("button,a,input")].find(el=>/edit(ing)?\s*(is\s*)?(on|off)|edit mode|direct edit/i.test((el.textContent||el.value||"").trim()));
 if(toggle){toggle.addEventListener("click",()=>setTimeout(()=>{editing=/on/i.test((toggle.textContent||toggle.value||""));document.body.classList.toggle("arul-editing",editing);if(!editing)bar.classList.remove("show");setup()},0));editing=/on/i.test((toggle.textContent||toggle.value||""))}else{editing=true;document.body.classList.add("arul-editing")}
 new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
+})();
+</script><script id="arul-reliable-save-js">
+(function(){
+const KEY='arulReliablePortfolioSaveV1';
+const root=()=>document.querySelector('main')||document.body;
+const targets=()=>[...root().querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,a,figcaption,strong,em,small,.chip,.tag')]
+ .filter(el=>el.textContent.trim()&&!el.closest('#portfolioCustomizer')&&!el.closest('#arulReliableSave')&&!el.querySelector('img,svg,canvas'));
+
+function snapshot(){
+ return targets().map(el=>({
+  html:el.innerHTML,
+  style:el.getAttribute('style')||'',
+  href:el.tagName==='A'?el.getAttribute('href')||'':null
+ }));
+}
+function apply(data){
+ if(!Array.isArray(data))return;
+ targets().forEach((el,i)=>{
+  const d=data[i]; if(!d)return;
+  el.innerHTML=d.html;
+  if(d.style)el.setAttribute('style',d.style); else el.removeAttribute('style');
+  if(el.tagName==='A'&&d.href!==null)el.setAttribute('href',d.href);
+ });
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(snapshot()));status('✓ Saved locally')}catch(e){status('Save failed')}}
+function load(){try{apply(JSON.parse(localStorage.getItem(KEY)||'null')))}catch(e){}}
+const box=document.createElement('div');box.id='arulReliableSave';
+box.innerHTML='<button id="arulSaveNow">Save Changes</button><button id="arulExportNow">Export HTML</button><span class="status" id="arulSaveStatus">Ready</span>';
+document.body.appendChild(box);
+const status=t=>{const x=document.getElementById('arulSaveStatus');if(x)x.textContent=t};
+document.getElementById('arulSaveNow').onclick=save;
+document.getElementById('arulExportNow').onclick=()=>{
+ save();
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector('#arulReliableSave')?.remove();
+ clone.querySelector('#arul-reliable-save-css')?.remove();
+ clone.querySelector('#arul-reliable-save-js')?.remove();
+ clone.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
+ const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_Saved.html';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);status('✓ Exported HTML');
+};
+// Apply after existing editors have initialized, then keep saving new edits automatically.
+setTimeout(load,900);
+document.addEventListener('input',e=>{if(root().contains(e.target))save()});
+document.addEventListener('change',e=>{if(root().contains(e.target))save()});
+window.addEventListener('beforeunload',save);
 })();
 </script></body>
 </html>

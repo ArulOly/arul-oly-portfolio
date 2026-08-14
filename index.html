@@ -2649,4 +2649,25 @@ document.addEventListener('change',e=>{if(root().contains(e.target))save()});
 window.addEventListener('beforeunload',save);
 })();
 </script></body>
+
+  <!-- Save button -->
+<button id="saveBtn">Save</button>
+
+<script>
+// Attach click event to Save button
+document.getElementById("saveBtn").addEventListener("click", function() {
+    // Collect data from your form fields
+    const name = document.getElementById("nameInput")?.value || "";
+    const email = document.getElementById("emailInput")?.value || "";
+    const about = document.getElementById("aboutInput")?.value || "";
+
+    // Save everything into localStorage
+    const portfolioData = { name, email, about };
+    localStorage.setItem("portfolioData", JSON.stringify(portfolioData));
+
+    // Confirmation
+    alert("Portfolio saved locally!");
+});
+</script>
+
 </html>

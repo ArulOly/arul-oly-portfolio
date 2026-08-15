@@ -220,12 +220,9 @@ body.arul-editing .arul-editable-text{outline:1px dashed rgba(47,128,237,.55);ou
 .arul-profile-photo{width:100%;height:100%;min-height:420px;overflow:hidden;border-radius:inherit;background:#142536}
 .arul-profile-photo img,.arul-inline-profile-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 </style>
-<style id="arul-reliable-save-css">
-#arulReliableSave{position:fixed;right:18px;top:72px;z-index:100001;display:flex;gap:8px;padding:9px;background:#0b1621;border:1px solid #29465e;border-radius:10px;box-shadow:0 10px 30px #0008}
-#arulReliableSave button{border:1px solid #2f80ed;background:#10263b;color:#fff;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer}
-#arulReliableSave button:hover{background:#173a58}
-#arulReliableSave .status{font:11px Consolas,monospace;color:#8ee8b1;align-self:center;max-width:160px}
-</style></head>
+<style id="arul-single-editor-css">
+#arulSingleEditor{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#091522;border-bottom:1px solid #29465e;padding:9px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-sizing:border-box;font-family:Arial,sans-serif}#arulSingleEditor .title{font:700 13px Consolas,monospace;color:#82e9ad;margin-right:5px}#arulSingleEditor button{padding:8px 11px;border-radius:7px;border:1px solid #315a78;background:#10263b;color:#eef6ff;font-weight:700;cursor:pointer}#arulSingleEditor button:hover{border-color:#63aaf0}#arulSingleEditor button.on{background:#1d5fa7}#arulSingleEditor .status{font:11px Consolas,monospace;color:#a7c6df}body{padding-top:62px!important}body.arul-single-editing [data-arul-editable="true"]{outline:1px dashed #4c9cff!important;outline-offset:3px;cursor:text}body.arul-single-editing [data-arul-editable="true"]:hover{outline:2px solid #78b8f4!important}</style>
+</head>
 <body>
 
 <nav id="arul-section-navigator" aria-label="Portfolio sections">
@@ -2601,73 +2598,20 @@ const toggle=[...document.querySelectorAll("button,a,input")].find(el=>/edit(ing
 if(toggle){toggle.addEventListener("click",()=>setTimeout(()=>{editing=/on/i.test((toggle.textContent||toggle.value||""));document.body.classList.toggle("arul-editing",editing);if(!editing)bar.classList.remove("show");setup()},0));editing=/on/i.test((toggle.textContent||toggle.value||""))}else{editing=true;document.body.classList.add("arul-editing")}
 new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
 })();
-</script><script id="arul-reliable-save-js">
+</script><script id="arul-single-editor-js">
 (function(){
-const KEY='arulReliablePortfolioSaveV1';
+'use strict'; const KEY='ArulOlyPortfolioSingleSaveV1'; let editing=false;
 const root=()=>document.querySelector('main')||document.body;
-const targets=()=>[...root().querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,a,figcaption,strong,em,small,.chip,.tag')]
- .filter(el=>el.textContent.trim()&&!el.closest('#portfolioCustomizer')&&!el.closest('#arulReliableSave')&&!el.querySelector('img,svg,canvas'));
-
-function snapshot(){
- return targets().map(el=>({
-  html:el.innerHTML,
-  style:el.getAttribute('style')||'',
-  href:el.tagName==='A'?el.getAttribute('href')||'':null
- }));
-}
-function apply(data){
- if(!Array.isArray(data))return;
- targets().forEach((el,i)=>{
-  const d=data[i]; if(!d)return;
-  el.innerHTML=d.html;
-  if(d.style)el.setAttribute('style',d.style); else el.removeAttribute('style');
-  if(el.tagName==='A'&&d.href!==null)el.setAttribute('href',d.href);
- });
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(snapshot()));status('✓ Saved locally')}catch(e){status('Save failed')}}
-function load(){try{apply(JSON.parse(localStorage.getItem(KEY)||'null')))}catch(e){}}
-const box=document.createElement('div');box.id='arulReliableSave';
-box.innerHTML='<button id="arulSaveNow">Save Changes</button><button id="arulExportNow">Export HTML</button><span class="status" id="arulSaveStatus">Ready</span>';
-document.body.appendChild(box);
-const status=t=>{const x=document.getElementById('arulSaveStatus');if(x)x.textContent=t};
-document.getElementById('arulSaveNow').onclick=save;
-document.getElementById('arulExportNow').onclick=()=>{
- save();
- const clone=document.documentElement.cloneNode(true);
- clone.querySelector('#arulReliableSave')?.remove();
- clone.querySelector('#arul-reliable-save-css')?.remove();
- clone.querySelector('#arul-reliable-save-js')?.remove();
- clone.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
- const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_Saved.html';a.click();
- setTimeout(()=>URL.revokeObjectURL(a.href),1000);status('✓ Exported HTML');
-};
-// Apply after existing editors have initialized, then keep saving new edits automatically.
-setTimeout(load,900);
-document.addEventListener('input',e=>{if(root().contains(e.target))save()});
-document.addEventListener('change',e=>{if(root().contains(e.target))save()});
-window.addEventListener('beforeunload',save);
-})();
-</script></body>
-
-  <!-- Save button -->
-<button id="saveBtn">Save</button>
-
-<script>
-// Attach click event to Save button
-document.getElementById("saveBtn").addEventListener("click", function() {
-    // Collect data from your form fields
-    const name = document.getElementById("nameInput")?.value || "";
-    const email = document.getElementById("emailInput")?.value || "";
-    const about = document.getElementById("aboutInput")?.value || "";
-
-    // Save everything into localStorage
-    const portfolioData = { name, email, about };
-    localStorage.setItem("portfolioData", JSON.stringify(portfolioData));
-
-    // Confirmation
-    alert("Portfolio saved locally!");
-});
-</script>
-
+function nodes(){return [...root().querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,a,strong,b,small,em,i,label,figcaption')].filter(x=>x.textContent.trim()&&!x.closest('#arulSingleEditor')&&!x.closest('script,style'))}
+function identify(){nodes().forEach((x,i)=>{if(!x.dataset.arulKey)x.dataset.arulKey='text-'+i;x.dataset.arulEditable='true'})}
+function status(t){const s=document.getElementById('arulSingleStatus');if(s)s.textContent=t}
+function save(){try{identify();const data={};nodes().forEach(x=>data[x.dataset.arulKey]={html:x.innerHTML,style:x.getAttribute('style')||'',href:x.tagName==='A'?(x.getAttribute('href')||''):null});localStorage.setItem(KEY,JSON.stringify(data));status('✓ Saved')}catch(e){status('Save failed')}}
+function restore(){try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');identify();nodes().forEach(x=>{const d=data[x.dataset.arulKey];if(!d)return;x.innerHTML=d.html;if(d.style)x.setAttribute('style',d.style);else x.removeAttribute('style');if(x.tagName==='A'&&d.href!==null)x.setAttribute('href',d.href)})}catch(e){}}
+function setEdit(on){editing=on;document.body.classList.toggle('arul-single-editing',on);identify();nodes().forEach(x=>{x.contentEditable=on?'true':'false';x.spellcheck=on});const b=document.getElementById('arulSingleToggle');b.textContent=on?'Editing: ON':'Enable Editing';b.classList.toggle('on',on);status(on?'Edit text directly, then Save':'All sections visible')}
+function exportFile(){save();const c=document.documentElement.cloneNode(true);c.querySelector('#arulSingleEditor')?.remove();c.querySelector('#arul-single-editor-css')?.remove();c.querySelector('#arul-single-editor-js')?.remove();c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.querySelectorAll('[data-arul-editable],[data-arul-key]').forEach(x=>{x.removeAttribute('data-arul-editable');x.removeAttribute('data-arul-key')});c.body.classList.remove('arul-single-editing');const blob=new Blob(['<!doctype html>\n'+c.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_Saved.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status('✓ Permanent HTML exported')}
+const bar=document.createElement('div');bar.id='arulSingleEditor';bar.innerHTML='<span class="title">&lt;A/&gt; PORTFOLIO EDITOR</span><button id="arulSingleToggle">Enable Editing</button><button id="arulSingleSave">Save Changes</button><button id="arulSingleExport">Export Updated HTML</button><button id="arulSingleReset">Reset Saved Changes</button><span class="status" id="arulSingleStatus">All sections visible</span>';document.body.insertBefore(bar,document.body.firstChild);
+document.getElementById('arulSingleToggle').onclick=()=>setEdit(!editing);document.getElementById('arulSingleSave').onclick=save;document.getElementById('arulSingleExport').onclick=exportFile;document.getElementById('arulSingleReset').onclick=()=>{if(confirm('Reset saved edits?')){localStorage.removeItem(KEY);location.reload()}};
+document.addEventListener('input',e=>{if(editing&&e.target?.dataset?.arulEditable==='true')status('Unsaved changes...')});window.addEventListener('beforeunload',()=>save());identify();restore();setEdit(false);
+})();</script>
+</body>
 </html>

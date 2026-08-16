@@ -222,6 +222,14 @@ body.arul-editing .arul-editable-text{outline:1px dashed rgba(47,128,237,.55);ou
 </style>
 <style id="arul-single-editor-css">
 #arulSingleEditor{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#091522;border-bottom:1px solid #29465e;padding:9px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-sizing:border-box;font-family:Arial,sans-serif}#arulSingleEditor .title{font:700 13px Consolas,monospace;color:#82e9ad;margin-right:5px}#arulSingleEditor button{padding:8px 11px;border-radius:7px;border:1px solid #315a78;background:#10263b;color:#eef6ff;font-weight:700;cursor:pointer}#arulSingleEditor button:hover{border-color:#63aaf0}#arulSingleEditor button.on{background:#1d5fa7}#arulSingleEditor .status{font:11px Consolas,monospace;color:#a7c6df}body{padding-top:62px!important}body.arul-single-editing [data-arul-editable="true"]{outline:1px dashed #4c9cff!important;outline-offset:3px;cursor:text}body.arul-single-editing [data-arul-editable="true"]:hover{outline:2px solid #78b8f4!important}</style>
+<style id="ao-final-editor-css">
+#aoFinalEditor{position:fixed;top:0;left:0;right:0;z-index:999999;background:#091522;border-bottom:1px solid #31546d;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif}
+#aoFinalEditor button{background:#10263b;color:white;border:1px solid #4c9cff;border-radius:7px;padding:8px 11px;font-weight:bold;cursor:pointer}
+#aoFinalEditor .title{font-family:Consolas,monospace;color:#81e7ad;font-weight:bold}
+#aoFinalEditor .status{font:11px Consolas;color:#b8d7ec}
+body{padding-top:64px!important}
+body.ao-edit [data-ao-edit-id]{outline:1px dashed #4c9cff;outline-offset:3px}
+</style>
 </head>
 <body>
 
@@ -2613,5 +2621,79 @@ const bar=document.createElement('div');bar.id='arulSingleEditor';bar.innerHTML=
 document.getElementById('arulSingleToggle').onclick=()=>setEdit(!editing);document.getElementById('arulSingleSave').onclick=save;document.getElementById('arulSingleExport').onclick=exportFile;document.getElementById('arulSingleReset').onclick=()=>{if(confirm('Reset saved edits?')){localStorage.removeItem(KEY);location.reload()}};
 document.addEventListener('input',e=>{if(editing&&e.target?.dataset?.arulEditable==='true')status('Unsaved changes...')});window.addEventListener('beforeunload',()=>save());identify();restore();setEdit(false);
 })();</script>
+<script id="ao-final-editor-js">
+(function(){
+const KEY="ARUL_PORTFOLIO_COMPLETE_V5";
+let on=false;
+const root=()=>document.querySelector("main")||document.body;
+
+// Select only outermost meaningful text blocks. This avoids parent/child overwrite conflicts.
+function els(){
+ const selector="h1,h2,h3,h4,h5,h6,p,li,a,label,figcaption,button,.tag,.chip";
+ return [...root().querySelectorAll(selector)].filter(e=>{
+   if(e.closest("#aoFinalEditor")||e.closest("script,style")) return false;
+   return e.textContent.trim().length>0;
+ });
+}
+function id(e){
+ if(e.dataset.aoEditId)return e.dataset.aoEditId;
+ let p=[],x=e;
+ while(x&&x!==root()){
+   let parent=x.parentElement;if(!parent)break;
+   let n=[...parent.children].indexOf(x);
+   p.unshift(x.tagName.toLowerCase()+"_"+n);x=parent;
+ }
+ return e.dataset.aoEditId="ao_"+p.join("_");
+}
+function save(){
+ let d={};
+ els().forEach(e=>d[id(e)]={html:e.innerHTML,style:e.getAttribute("style")||"",href:e.tagName==="A"?(e.getAttribute("href")||""):null});
+ localStorage.setItem(KEY,JSON.stringify(d));
+ status("✓ All changes saved");
+}
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||"{}");
+  els().forEach(e=>{
+   let v=d[id(e)];if(!v)return;
+   e.innerHTML=v.html;
+   if(v.style)e.setAttribute("style",v.style); else e.removeAttribute("style");
+   if(e.tagName==="A"&&v.href!==null)e.setAttribute("href",v.href);
+  });
+ }catch(err){}
+}
+function status(t){document.getElementById("aoFinalStatus").textContent=t}
+function toggle(){
+ on=!on;document.body.classList.toggle("ao-edit",on);
+ els().forEach(e=>{id(e);e.contentEditable=on?"true":"false";e.spellcheck=on;});
+ document.getElementById("aoFinalToggle").textContent=on?"Editing: ON":"Enable Editing";
+ status(on?"Edit text directly":"Ready");
+}
+function exportFile(){
+ save();
+ const c=document.documentElement.cloneNode(true);
+ c.querySelector("#aoFinalEditor")?.remove();
+ c.querySelector("#ao-final-editor-css")?.remove();
+ c.querySelector("#ao-final-editor-js")?.remove();
+ c.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
+ c.querySelectorAll("[data-ao-edit-id]").forEach(e=>e.removeAttribute("data-ao-edit-id"));
+ c.body.classList.remove("ao-edit");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["<!doctype html>\n"+c.outerHTML],{type:"text/html"}));
+ a.download="Arul_Oly_Portfolio_PERMANENT.html";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);status("✓ Permanent file exported");
+}
+const bar=document.createElement("div");bar.id="aoFinalEditor";
+bar.innerHTML='<span class="title">&lt;A/&gt; PORTFOLIO EDITOR</span><button id="aoFinalToggle">Enable Editing</button><button id="aoFinalSave">Save All</button><button id="aoFinalExport">Export Permanent HTML</button><button id="aoFinalReset">Reset</button><span class="status" id="aoFinalStatus">Ready</span>';
+document.body.prepend(bar);
+document.getElementById("aoFinalToggle").onclick=toggle;
+document.getElementById("aoFinalSave").onclick=save;
+document.getElementById("aoFinalExport").onclick=exportFile;
+document.getElementById("aoFinalReset").onclick=()=>{localStorage.removeItem(KEY);location.reload()};
+document.addEventListener("input",e=>{if(on&&e.target.dataset.aoEditId){save();}});
+window.addEventListener("beforeunload",save);
+load();
+})();
+</script>
 </body>
 </html>

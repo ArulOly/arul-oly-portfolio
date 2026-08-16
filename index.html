@@ -177,20 +177,7 @@ body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120
 #cli-lab{margin-top:28px}.arul-terminal{background:#05090d;border:1px solid #20384a;border-radius:12px;overflow:hidden;font-family:Consolas,monospace;color:#e7eef5}.arul-tabs{display:flex;border-bottom:1px solid #20384a;background:#08111a}.arul-tabs button{padding:11px 16px;background:transparent;border:0;border-right:1px solid #20384a;color:#9bb0c1;cursor:pointer}.arul-tabs button.active{background:#11202d;color:#fff}.arul-panel{display:none}.arul-panel.active{display:block}.arul-output{height:410px;overflow:auto;padding:14px;white-space:pre-wrap;line-height:1.55;font-size:13px}.arul-input{display:flex;gap:8px;border-top:1px solid #20384a;padding:11px 14px}.arul-prompt{color:#70f0a0}.arul-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.ok{color:#b8ffd0}.info{color:#8dc8ff}.err{color:#ff8f8f}.cmd{color:#70f0a0}
 </style>
 
-<style id="arul-card-editor-css">
-body.arul-editing .project-card, body.arul-editing .gallery-card,
-body.arul-editing [class*="project-card"], body.arul-editing [class*="gallery-card"]{
-  outline:2px dashed #2f80ed; outline-offset:4px; cursor:text;
-}
-.arul-edit-tip{font-size:12px;opacity:.72;margin:8px 0 18px}
-.arul-link-editor{position:fixed;z-index:99999;display:none;min-width:320px;max-width:90vw;padding:14px;border:1px solid #2f80ed;border-radius:10px;background:#0d1a27;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.arul-link-editor label{display:block;font-size:12px;margin-bottom:6px}
-.arul-link-editor input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #34516b;border-radius:6px;background:#08111a;color:#fff}
-.arul-link-editor .row{display:flex;gap:8px;margin-top:10px}
-.arul-link-editor button{padding:8px 11px;border:1px solid #2f80ed;border-radius:6px;background:#10263b;color:#fff;cursor:pointer}
-.arul-link-editor .remove{border-color:#884040}
-.arul-edit-link{display:inline-block;margin-top:10px;color:#6fb3ff;text-decoration:none;word-break:break-all}
-</style>
+
 
 
 <style id="arul-sections-visible-css">
@@ -207,29 +194,39 @@ body.arul-editing [class*="project-card"], body.arul-editing [class*="gallery-ca
 #arul-section-navigator a:hover{color:#fff;border-color:#4a9cff}
 </style>
 
-<style id="arul-text-style-editor-css">
-#arul-text-style-toolbar{position:fixed;right:18px;bottom:18px;z-index:100000;width:280px;padding:14px;border:1px solid #2f80ed;border-radius:12px;background:#0d1a27;color:#dbe7f3;box-shadow:0 18px 50px rgba(0,0,0,.5);font-family:Arial,sans-serif;display:none}
-#arul-text-style-toolbar.show{display:block}#arul-text-style-toolbar h4{margin:0 0 10px;font-size:14px}
-#arul-text-style-toolbar label{display:block;font-size:11px;margin:9px 0 4px;color:#9fb3c8}
-#arul-text-style-toolbar select,#arul-text-style-toolbar input[type=number]{width:100%;box-sizing:border-box;padding:7px;background:#08111a;color:#fff;border:1px solid #34516b;border-radius:6px}
-#arul-text-style-toolbar input[type=color]{width:100%;height:34px;border:1px solid #34516b;border-radius:6px;background:#08111a;padding:2px}
-#arul-text-style-toolbar .row{display:flex;gap:7px;margin-top:10px}#arul-text-style-toolbar button{flex:1;padding:8px;border:1px solid #2f80ed;border-radius:6px;background:#10263b;color:#fff;cursor:pointer}
-body.arul-editing .arul-editable-text{outline:1px dashed rgba(47,128,237,.55);outline-offset:2px;cursor:text}.arul-selected-text{outline:2px solid #2f80ed!important;outline-offset:3px}
-</style>
+
 <style id="arul-profile-photo-style">
 .arul-profile-photo{width:100%;height:100%;min-height:420px;overflow:hidden;border-radius:inherit;background:#142536}
 .arul-profile-photo img,.arul-inline-profile-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 </style>
 <style id="arul-single-editor-css">
 #arulSingleEditor{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#091522;border-bottom:1px solid #29465e;padding:9px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-sizing:border-box;font-family:Arial,sans-serif}#arulSingleEditor .title{font:700 13px Consolas,monospace;color:#82e9ad;margin-right:5px}#arulSingleEditor button{padding:8px 11px;border-radius:7px;border:1px solid #315a78;background:#10263b;color:#eef6ff;font-weight:700;cursor:pointer}#arulSingleEditor button:hover{border-color:#63aaf0}#arulSingleEditor button.on{background:#1d5fa7}#arulSingleEditor .status{font:11px Consolas,monospace;color:#a7c6df}body{padding-top:62px!important}body.arul-single-editing [data-arul-editable="true"]{outline:1px dashed #4c9cff!important;outline-offset:3px;cursor:text}body.arul-single-editing [data-arul-editable="true"]:hover{outline:2px solid #78b8f4!important}</style>
-<style id="ao-final-editor-css">
-#aoFinalEditor{position:fixed;top:0;left:0;right:0;z-index:999999;background:#091522;border-bottom:1px solid #31546d;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif}
-#aoFinalEditor button{background:#10263b;color:white;border:1px solid #4c9cff;border-radius:7px;padding:8px 11px;font-weight:bold;cursor:pointer}
-#aoFinalEditor .title{font-family:Consolas,monospace;color:#81e7ad;font-weight:bold}
-#aoFinalEditor .status{font:11px Consolas;color:#b8d7ec}
+
+
+<style id="ao-section-save-css">
+#aoSectionEditor{
+ position:fixed;top:0;left:0;right:0;z-index:2147483647;
+ background:#091522;border-bottom:1px solid #31546d;
+ padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ box-sizing:border-box;font-family:Arial,sans-serif
+}
+#aoSectionEditor .title{font:700 13px Consolas,monospace;color:#81e7ad}
+#aoSectionEditor button{
+ background:#10263b;color:#eef6ff;border:1px solid #315a78;border-radius:7px;
+ padding:8px 11px;font-weight:700;cursor:pointer
+}
+#aoSectionEditor button:hover{border-color:#63aaf0}
+#aoSectionEditor button.on{background:#1d5fa7;border-color:#63aaf0}
+#aoSectionEditor .status{font:11px Consolas,monospace;color:#b8d7ec}
 body{padding-top:64px!important}
-body.ao-edit [data-ao-edit-id]{outline:1px dashed #4c9cff;outline-offset:3px}
+body.ao-section-editing [data-ao-section-id]{
+ outline:1px dashed rgba(76,156,255,.85)!important;outline-offset:4px
+}
+body.ao-section-editing [data-ao-section-id]:hover{
+ outline:2px solid #78b8f4!important
+}
 </style>
+
 </head>
 <body>
 
@@ -2475,138 +2472,9 @@ lab.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{let x=b.dataset.os;l
 })();
 </script>
 
-<script id="arul-card-editor-js">
-(function(){
-  const editToggle = [...document.querySelectorAll('button,a,input')].find(el =>
-    /edit(ing)?\s*(is\s*)?(on|off)|edit mode|direct edit/i.test((el.textContent||el.value||'').trim())
-  );
-  let editing = false, selected = null;
 
-  const panel=document.createElement('div');
-  panel.className='arul-link-editor';
-  panel.innerHTML='<label>Link for this card (URL)</label><input type="url" placeholder="https://example.com"><div class="row"><button class="save">Save Link</button><button class="remove">Remove Link</button><button class="close">Close</button></div>';
-  document.body.appendChild(panel);
-  const urlInput=panel.querySelector('input');
 
-  function setEditing(on){
-    editing=on;
-    document.body.classList.toggle('arul-editing',on);
-    if(editToggle) editToggle.textContent=on?'</> Editing is on':'</> Editing is off';
-    document.querySelectorAll('.arul-edit-tip').forEach(x=>x.remove());
-    if(on){
-      document.querySelectorAll('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]').forEach(card=>{
-        if(!card.querySelector('.arul-edit-tip')){
-          const tip=document.createElement('div');
-          tip.className='arul-edit-tip';
-          tip.textContent='Edit mode: click text to edit • Ctrl/Cmd + click card to set its link';
-          card.appendChild(tip);
-        }
-      });
-    }
-  }
-
-  if(editToggle){
-    editToggle.addEventListener('click',e=>{e.preventDefault();setEditing(!editing)});
-  } else {
-    setEditing(true);
-  }
-
-  function editableText(card){
-    card.querySelectorAll('h1,h2,h3,h4,p,span,li,strong,b,small,.tag').forEach(el=>{
-      if(el.classList.contains('arul-edit-tip')) return;
-      el.contentEditable=editing ? 'true':'false';
-      el.addEventListener('input',()=>localStorage.setItem('arulPortfolioHTML',document.documentElement.outerHTML));
-    });
-  }
-
-  document.addEventListener('click',e=>{
-    if(!editing) return;
-    const card=e.target.closest('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]');
-    if(!card) return;
-    editableText(card);
-    if(e.ctrlKey || e.metaKey){
-      e.preventDefault();
-      selected=card;
-      urlInput.value=card.dataset.cardLink||'';
-      panel.style.display='block';
-      panel.style.left=Math.min(e.clientX,innerWidth-350)+'px';
-      panel.style.top=Math.min(e.clientY,innerHeight-180)+'px';
-      urlInput.focus();
-    }
-  });
-
-  panel.querySelector('.save').onclick=()=>{
-    if(!selected)return;
-    let url=urlInput.value.trim();
-    if(url && !/^https?:\/\//i.test(url)) url='https://'+url;
-    selected.dataset.cardLink=url;
-    let a=selected.querySelector('.arul-edit-link');
-    if(!a){a=document.createElement('a');a.className='arul-edit-link';a.target='_blank';selected.appendChild(a);}
-    a.href=url;a.textContent=url||'';
-    localStorage.setItem('arulPortfolioHTML',document.documentElement.outerHTML);
-    panel.style.display='none';
-  };
-  panel.querySelector('.remove').onclick=()=>{
-    if(selected){selected.dataset.cardLink='';selected.querySelector('.arul-edit-link')?.remove();}
-    panel.style.display='none';
-  };
-  panel.querySelector('.close').onclick=()=>panel.style.display='none';
-
-  document.addEventListener('click',e=>{
-    if(!editing)return;
-    const a=e.target.closest('.arul-edit-link');
-    if(a)e.preventDefault();
-  });
-
-  // Make existing card links work normally outside edit mode.
-  document.addEventListener('click',e=>{
-    if(editing)return;
-    const card=e.target.closest('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]');
-    if(card?.dataset.cardLink && !e.target.closest('a')) window.open(card.dataset.cardLink,'_blank','noopener');
-  });
-
-  // Restore saved edits for this browser when available.
-  try{
-    const saved=localStorage.getItem('arulPortfolioCardEdits');
-    if(saved){
-      const data=JSON.parse(saved);
-      document.querySelectorAll('[data-card-id]').forEach(card=>{
-        const x=data[card.dataset.cardId];
-        if(x){ card.innerHTML=x.html; card.dataset.cardLink=x.link||''; }
-      });
-    }
-  }catch(_){}
-
-  window.addEventListener('beforeunload',()=>{
-    const data={};
-    document.querySelectorAll('.project-card,.gallery-card,[class*="project-card"],[class*="gallery-card"]').forEach((card,n)=>{
-      if(!card.dataset.cardId) card.dataset.cardId='card-'+n;
-      data[card.dataset.cardId]={html:card.innerHTML,link:card.dataset.cardLink||''};
-    });
-    localStorage.setItem('arulPortfolioCardEdits',JSON.stringify(data));
-  });
-})();
-</script>
-
-<script id="arul-text-style-editor-js">
-(function(){
-let target=null,editing=false;
-const bar=document.createElement("div");bar.id="arul-text-style-toolbar";
-bar.innerHTML=`<h4>Text Customization</h4><label>Font family</label><select id="af"><option value="">Original / Inherit</option><option value="Arial, sans-serif">Arial</option><option value="Helvetica, sans-serif">Helvetica</option><option value="'Times New Roman', serif">Times New Roman</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="'Trebuchet MS', sans-serif">Trebuchet MS</option><option value="Consolas, monospace">Consolas</option><option value="'Courier New', monospace">Courier New</option><option value="monospace">Monospace</option></select><label>Text colour</label><input id="ac" type="color" value="#dbe7f3"><label>Font size (px)</label><input id="as" type="number" min="8" max="120" placeholder="Original"><label>Font weight</label><select id="aw"><option value="">Original</option><option value="300">Light</option><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semi Bold</option><option value="700">Bold</option><option value="800">Extra Bold</option><option value="900">Black</option></select><label>Font style</label><select id="ai"><option value="">Original</option><option value="normal">Normal</option><option value="italic">Italic</option></select><div class="row"><button id="ar">Reset</button><button id="ax">Close</button></div>`;
-document.body.appendChild(bar);
-const f=bar.querySelector("#af"),c=bar.querySelector("#ac"),s=bar.querySelector("#as"),w=bar.querySelector("#aw"),i=bar.querySelector("#ai");
-function apply(){if(!target)return;target.style.fontFamily=f.value;target.style.color=c.value;target.style.fontSize=s.value?s.value+"px":"";target.style.fontWeight=w.value;target.style.fontStyle=i.value}
-[f,c,s,w,i].forEach(x=>x.addEventListener("input",apply));
-bar.querySelector("#ar").onclick=()=>{if(!target)return;["fontFamily","color","fontSize","fontWeight","fontStyle"].forEach(k=>target.style[k]="");f.value="";c.value="#dbe7f3";s.value="";w.value="";i.value=""};
-bar.querySelector("#ax").onclick=()=>{bar.classList.remove("show");target?.classList.remove("arul-selected-text");target=null};
-function hex(rgb){let m=rgb.match(/\d+/g);return m&&m.length>=3?"#"+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,"0")).join(""):"#dbe7f3"}
-function setup(){(document.querySelector("main")||document.body).querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,li,a,strong,b,small,label,button").forEach(el=>{if(el.closest("#arul-text-style-toolbar")||el.closest("#arul-section-navigator")||el.dataset.arulText)return;el.dataset.arulText="1";el.classList.add("arul-editable-text");el.addEventListener("dblclick",e=>{if(!editing)return;e.preventDefault();e.stopPropagation();target?.classList.remove("arul-selected-text");target=el;target.classList.add("arul-selected-text");let cs=getComputedStyle(el);f.value=el.style.fontFamily||"";c.value=hex(cs.color);s.value=parseFloat(cs.fontSize)||"";w.value=el.style.fontWeight||"";i.value=el.style.fontStyle||"";bar.classList.add("show")})})}
-setup();
-const toggle=[...document.querySelectorAll("button,a,input")].find(el=>/edit(ing)?\s*(is\s*)?(on|off)|edit mode|direct edit/i.test((el.textContent||el.value||"").trim()));
-if(toggle){toggle.addEventListener("click",()=>setTimeout(()=>{editing=/on/i.test((toggle.textContent||toggle.value||""));document.body.classList.toggle("arul-editing",editing);if(!editing)bar.classList.remove("show");setup()},0));editing=/on/i.test((toggle.textContent||toggle.value||""))}else{editing=true;document.body.classList.add("arul-editing")}
-new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
-})();
-</script><script id="arul-single-editor-js">
+<script id="arul-single-editor-js">
 (function(){
 'use strict'; const KEY='ArulOlyPortfolioSingleSaveV1'; let editing=false;
 const root=()=>document.querySelector('main')||document.body;
@@ -2621,79 +2489,179 @@ const bar=document.createElement('div');bar.id='arulSingleEditor';bar.innerHTML=
 document.getElementById('arulSingleToggle').onclick=()=>setEdit(!editing);document.getElementById('arulSingleSave').onclick=save;document.getElementById('arulSingleExport').onclick=exportFile;document.getElementById('arulSingleReset').onclick=()=>{if(confirm('Reset saved edits?')){localStorage.removeItem(KEY);location.reload()}};
 document.addEventListener('input',e=>{if(editing&&e.target?.dataset?.arulEditable==='true')status('Unsaved changes...')});window.addEventListener('beforeunload',()=>save());identify();restore();setEdit(false);
 })();</script>
-<script id="ao-final-editor-js">
-(function(){
-const KEY="ARUL_PORTFOLIO_COMPLETE_V5";
-let on=false;
-const root=()=>document.querySelector("main")||document.body;
 
-// Select only outermost meaningful text blocks. This avoids parent/child overwrite conflicts.
-function els(){
- const selector="h1,h2,h3,h4,h5,h6,p,li,a,label,figcaption,button,.tag,.chip";
- return [...root().querySelectorAll(selector)].filter(e=>{
-   if(e.closest("#aoFinalEditor")||e.closest("script,style")) return false;
-   return e.textContent.trim().length>0;
- });
-}
-function id(e){
- if(e.dataset.aoEditId)return e.dataset.aoEditId;
- let p=[],x=e;
- while(x&&x!==root()){
-   let parent=x.parentElement;if(!parent)break;
-   let n=[...parent.children].indexOf(x);
-   p.unshift(x.tagName.toLowerCase()+"_"+n);x=parent;
- }
- return e.dataset.aoEditId="ao_"+p.join("_");
-}
-function save(){
- let d={};
- els().forEach(e=>d[id(e)]={html:e.innerHTML,style:e.getAttribute("style")||"",href:e.tagName==="A"?(e.getAttribute("href")||""):null});
- localStorage.setItem(KEY,JSON.stringify(d));
- status("✓ All changes saved");
-}
-function load(){
- try{
-  const d=JSON.parse(localStorage.getItem(KEY)||"{}");
-  els().forEach(e=>{
-   let v=d[id(e)];if(!v)return;
-   e.innerHTML=v.html;
-   if(v.style)e.setAttribute("style",v.style); else e.removeAttribute("style");
-   if(e.tagName==="A"&&v.href!==null)e.setAttribute("href",v.href);
+
+<script id="ao-section-save-js">
+(function(){
+"use strict";
+
+const KEY = "ARUL_PORTFOLIO_SECTION_SAVE_V1";
+let editing = false;
+
+function getRoot(){ return document.querySelector("main") || document.body; }
+
+function meaningfulSections(){
+  const root = getRoot();
+  let list = [...root.querySelectorAll("section, article, .section, .card, [class*='section'], [class*='card']")];
+
+  // Remove nested duplicates: save outermost meaningful blocks only.
+  list = list.filter(el => !list.some(other => other !== el && other.contains(el)));
+
+  // If no semantic sections exist, use direct children of main/body.
+  if (!list.length) {
+    list = [...root.children].filter(el => el.id !== "aoSectionEditor");
+  }
+
+  return list.filter(el => {
+    if (el.closest("#aoSectionEditor")) return false;
+    return el.textContent.trim().length > 0;
   });
- }catch(err){}
 }
-function status(t){document.getElementById("aoFinalStatus").textContent=t}
-function toggle(){
- on=!on;document.body.classList.toggle("ao-edit",on);
- els().forEach(e=>{id(e);e.contentEditable=on?"true":"false";e.spellcheck=on;});
- document.getElementById("aoFinalToggle").textContent=on?"Editing: ON":"Enable Editing";
- status(on?"Edit text directly":"Ready");
+
+function pathFor(el){
+  const root = getRoot();
+  const parts = [];
+  let node = el;
+  while(node && node !== root){
+    const parent = node.parentElement;
+    if(!parent) break;
+    const same = [...parent.children].filter(x => x.tagName === node.tagName);
+    parts.unshift(node.tagName.toLowerCase() + "_" + same.indexOf(node));
+    node = parent;
+  }
+  return "section_" + parts.join("_");
 }
-function exportFile(){
- save();
- const c=document.documentElement.cloneNode(true);
- c.querySelector("#aoFinalEditor")?.remove();
- c.querySelector("#ao-final-editor-css")?.remove();
- c.querySelector("#ao-final-editor-js")?.remove();
- c.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
- c.querySelectorAll("[data-ao-edit-id]").forEach(e=>e.removeAttribute("data-ao-edit-id"));
- c.body.classList.remove("ao-edit");
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob(["<!doctype html>\n"+c.outerHTML],{type:"text/html"}));
- a.download="Arul_Oly_Portfolio_PERMANENT.html";document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),1000);status("✓ Permanent file exported");
+
+function assignIds(){
+  meaningfulSections().forEach(el => {
+    if(!el.dataset.aoSectionId) el.dataset.aoSectionId = pathFor(el);
+  });
 }
-const bar=document.createElement("div");bar.id="aoFinalEditor";
-bar.innerHTML='<span class="title">&lt;A/&gt; PORTFOLIO EDITOR</span><button id="aoFinalToggle">Enable Editing</button><button id="aoFinalSave">Save All</button><button id="aoFinalExport">Export Permanent HTML</button><button id="aoFinalReset">Reset</button><span class="status" id="aoFinalStatus">Ready</span>';
-document.body.prepend(bar);
-document.getElementById("aoFinalToggle").onclick=toggle;
-document.getElementById("aoFinalSave").onclick=save;
-document.getElementById("aoFinalExport").onclick=exportFile;
-document.getElementById("aoFinalReset").onclick=()=>{localStorage.removeItem(KEY);location.reload()};
-document.addEventListener("input",e=>{if(on&&e.target.dataset.aoEditId){save();}});
-window.addEventListener("beforeunload",save);
-load();
+
+function sections(){
+  assignIds();
+  return meaningfulSections();
+}
+
+function snapshot(){
+  const data = {};
+  sections().forEach(el => {
+    data[el.dataset.aoSectionId] = {
+      html: el.innerHTML,
+      style: el.getAttribute("style") || ""
+    };
+  });
+  return data;
+}
+
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(snapshot()));
+    setStatus("✓ Entire portfolio saved");
+  }catch(e){
+    setStatus("Save failed in this browser");
+  }
+}
+
+function restore(){
+  try{
+    const data = JSON.parse(localStorage.getItem(KEY) || "{}");
+    sections().forEach(el => {
+      const saved = data[el.dataset.aoSectionId];
+      if(!saved) return;
+      el.innerHTML = saved.html;
+      if(saved.style) el.setAttribute("style", saved.style);
+      else el.removeAttribute("style");
+    });
+  }catch(e){}
+}
+
+function setStatus(text){
+  const el = document.getElementById("aoSectionStatus");
+  if(el) el.textContent = text;
+}
+
+function setEditing(on){
+  editing = on;
+  document.body.classList.toggle("ao-section-editing", on);
+  sections().forEach(el => {
+    el.contentEditable = on ? "true" : "false";
+    el.spellcheck = on;
+  });
+  const btn = document.getElementById("aoSectionToggle");
+  btn.textContent = on ? "Editing: ON" : "Enable Editing";
+  btn.classList.toggle("on", on);
+  setStatus(on ? "Click inside any section and edit" : "Ready");
+}
+
+function exportPermanent(){
+  save();
+
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#aoSectionEditor")?.remove();
+  clone.querySelector("#ao-section-save-css")?.remove();
+  clone.querySelector("#ao-section-save-js")?.remove();
+
+  clone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+  clone.querySelectorAll("[data-ao-section-id]").forEach(el => el.removeAttribute("data-ao-section-id"));
+  clone.body.classList.remove("ao-section-editing");
+
+  const blob = new Blob(
+    ["<!doctype html>\n" + clone.outerHTML],
+    {type:"text/html"}
+  );
+
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Arul_Oly_Portfolio_PERMANENT_FULL_SAVE.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  setStatus("✓ Permanent full portfolio exported");
+}
+
+const editor = document.createElement("div");
+editor.id = "aoSectionEditor";
+editor.innerHTML = `
+  <span class="title">&lt;A/&gt; PORTFOLIO EDITOR</span>
+  <button id="aoSectionToggle">Enable Editing</button>
+  <button id="aoSectionSave">Save Entire Portfolio</button>
+  <button id="aoSectionExport">Export Permanent HTML</button>
+  <button id="aoSectionReset">Reset Saved Data</button>
+  <span class="status" id="aoSectionStatus">Ready</span>
+`;
+
+document.body.prepend(editor);
+
+document.getElementById("aoSectionToggle").onclick = () => setEditing(!editing);
+document.getElementById("aoSectionSave").onclick = save;
+document.getElementById("aoSectionExport").onclick = exportPermanent;
+document.getElementById("aoSectionReset").onclick = () => {
+  if(confirm("Delete all saved portfolio changes and restore this original file?")){
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+};
+
+// Debounced auto-save prevents excessive writes while typing.
+let timer;
+document.addEventListener("input", e => {
+  if(!editing) return;
+  if(e.target.closest("#aoSectionEditor")) return;
+  clearTimeout(timer);
+  setStatus("Saving...");
+  timer = setTimeout(save, 350);
+});
+
+window.addEventListener("beforeunload", save);
+
+assignIds();
+restore();
+setEditing(false);
 })();
 </script>
+
 </body>
 </html>

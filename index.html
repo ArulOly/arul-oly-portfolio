@@ -2512,7 +2512,14 @@ const status=x=>{const s=document.getElementById("aoStatus");if(s)s.textContent=
 function save(){try{localStorage.setItem(KEY,JSON.stringify({html:root.innerHTML,style:root.getAttribute("style")||""}));status("✓ Everything saved")}catch(e){status("Save error")}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){root.innerHTML=d.html;if(d.style)root.setAttribute("style",d.style)}}catch(e){}}
 function queue(){clearTimeout(timer);status("Saving...");timer=setTimeout(save,250)}
-function setEditing(on){editing=on;root.contentEditable=on?"true":"false";root.spellcheck=on;document.body.classList.toggle("ao-editing",on);document.getElementById("aoEditToggle").textContent=on?"✓ Editing Enabled":"Enable Editing";status(on?"Every text field—including recommendation authors—is directly editable.":"Editing off")}
+function setEditing(on){editing=on;root.contentEditable="false";root.spellcheck=on;
+root.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,a,li,label,small,div").forEach(el=>{
+  if(on && el.textContent.trim() && !el.querySelector("input,textarea,button,select")){
+    el.contentEditable="true"; el.setAttribute("data-direct-edit","1");
+  } else if(!on && el.getAttribute("data-direct-edit")==="1"){
+    el.contentEditable="false"; el.removeAttribute("data-direct-edit");
+  }
+});document.body.classList.toggle("ao-editing",on);document.getElementById("aoEditToggle").textContent=on?"✓ Editing Enabled":"Enable Editing";status(on?"Every text field—including recommendation authors—is directly editable.":"Editing off")}
 load();setEditing(false);
 document.getElementById("aoEditToggle").onclick=()=>setEditing(!editing);
 document.getElementById("aoBold").onclick=()=>{document.execCommand("bold");queue()};

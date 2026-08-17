@@ -203,30 +203,14 @@ body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120
 #arulSingleEditor{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#091522;border-bottom:1px solid #29465e;padding:9px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-sizing:border-box;font-family:Arial,sans-serif}#arulSingleEditor .title{font:700 13px Consolas,monospace;color:#82e9ad;margin-right:5px}#arulSingleEditor button{padding:8px 11px;border-radius:7px;border:1px solid #315a78;background:#10263b;color:#eef6ff;font-weight:700;cursor:pointer}#arulSingleEditor button:hover{border-color:#63aaf0}#arulSingleEditor button.on{background:#1d5fa7}#arulSingleEditor .status{font:11px Consolas,monospace;color:#a7c6df}body{padding-top:62px!important}body.arul-single-editing [data-arul-editable="true"]{outline:1px dashed #4c9cff!important;outline-offset:3px;cursor:text}body.arul-single-editing [data-arul-editable="true"]:hover{outline:2px solid #78b8f4!important}</style>
 
 
-<style id="ao-section-save-css">
-#aoSectionEditor{
- position:fixed;top:0;left:0;right:0;z-index:2147483647;
- background:#091522;border-bottom:1px solid #31546d;
- padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
- box-sizing:border-box;font-family:Arial,sans-serif
-}
-#aoSectionEditor .title{font:700 13px Consolas,monospace;color:#81e7ad}
-#aoSectionEditor button{
- background:#10263b;color:#eef6ff;border:1px solid #315a78;border-radius:7px;
- padding:8px 11px;font-weight:700;cursor:pointer
-}
-#aoSectionEditor button:hover{border-color:#63aaf0}
-#aoSectionEditor button.on{background:#1d5fa7;border-color:#63aaf0}
-#aoSectionEditor .status{font:11px Consolas,monospace;color:#b8d7ec}
-body{padding-top:64px!important}
-body.ao-section-editing [data-ao-section-id]{
- outline:1px dashed rgba(76,156,255,.85)!important;outline-offset:4px
-}
-body.ao-section-editing [data-ao-section-id]:hover{
- outline:2px solid #78b8f4!important
-}
-</style>
 
+
+<style id="ao-full-editor-css">
+#aoFullEditor{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#091522;border-bottom:1px solid #31546d;padding:8px 12px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif}
+#aoFullEditor button,#aoFullEditor select,#aoFullEditor input{background:#10263b;color:#fff;border:1px solid #315a78;border-radius:6px;padding:7px 9px;font-weight:600}
+#aoFullEditor button{cursor:pointer}#aoFullEditor .title{font:700 12px Consolas;color:#81e7ad}#aoFullEditor .status{font:11px Consolas;color:#b8d7ec}
+body{padding-top:60px!important}body.ao-editing #aoPortfolioRoot{outline:2px dashed #4c9cff;outline-offset:4px}
+</style>
 </head>
 <body>
 
@@ -2491,177 +2475,21 @@ document.addEventListener('input',e=>{if(editing&&e.target?.dataset?.arulEditabl
 })();</script>
 
 
-<script id="ao-section-save-js">
-(function(){
-"use strict";
 
-const KEY = "ARUL_PORTFOLIO_SECTION_SAVE_V1";
-let editing = false;
 
-function getRoot(){ return document.querySelector("main") || document.body; }
-
-function meaningfulSections(){
-  const root = getRoot();
-  let list = [...root.querySelectorAll("section, article, .section, .card, [class*='section'], [class*='card']")];
-
-  // Remove nested duplicates: save outermost meaningful blocks only.
-  list = list.filter(el => !list.some(other => other !== el && other.contains(el)));
-
-  // If no semantic sections exist, use direct children of main/body.
-  if (!list.length) {
-    list = [...root.children].filter(el => el.id !== "aoSectionEditor");
-  }
-
-  return list.filter(el => {
-    if (el.closest("#aoSectionEditor")) return false;
-    return el.textContent.trim().length > 0;
-  });
-}
-
-function pathFor(el){
-  const root = getRoot();
-  const parts = [];
-  let node = el;
-  while(node && node !== root){
-    const parent = node.parentElement;
-    if(!parent) break;
-    const same = [...parent.children].filter(x => x.tagName === node.tagName);
-    parts.unshift(node.tagName.toLowerCase() + "_" + same.indexOf(node));
-    node = parent;
-  }
-  return "section_" + parts.join("_");
-}
-
-function assignIds(){
-  meaningfulSections().forEach(el => {
-    if(!el.dataset.aoSectionId) el.dataset.aoSectionId = pathFor(el);
-  });
-}
-
-function sections(){
-  assignIds();
-  return meaningfulSections();
-}
-
-function snapshot(){
-  const data = {};
-  sections().forEach(el => {
-    data[el.dataset.aoSectionId] = {
-      html: el.innerHTML,
-      style: el.getAttribute("style") || ""
-    };
-  });
-  return data;
-}
-
-function save(){
-  try{
-    localStorage.setItem(KEY, JSON.stringify(snapshot()));
-    setStatus("✓ Entire portfolio saved");
-  }catch(e){
-    setStatus("Save failed in this browser");
-  }
-}
-
-function restore(){
-  try{
-    const data = JSON.parse(localStorage.getItem(KEY) || "{}");
-    sections().forEach(el => {
-      const saved = data[el.dataset.aoSectionId];
-      if(!saved) return;
-      el.innerHTML = saved.html;
-      if(saved.style) el.setAttribute("style", saved.style);
-      else el.removeAttribute("style");
-    });
-  }catch(e){}
-}
-
-function setStatus(text){
-  const el = document.getElementById("aoSectionStatus");
-  if(el) el.textContent = text;
-}
-
-function setEditing(on){
-  editing = on;
-  document.body.classList.toggle("ao-section-editing", on);
-  sections().forEach(el => {
-    el.contentEditable = on ? "true" : "false";
-    el.spellcheck = on;
-  });
-  const btn = document.getElementById("aoSectionToggle");
-  btn.textContent = on ? "Editing: ON" : "Enable Editing";
-  btn.classList.toggle("on", on);
-  setStatus(on ? "Click inside any section and edit" : "Ready");
-}
-
-function exportPermanent(){
-  save();
-
-  const clone = document.documentElement.cloneNode(true);
-  clone.querySelector("#aoSectionEditor")?.remove();
-  clone.querySelector("#ao-section-save-css")?.remove();
-  clone.querySelector("#ao-section-save-js")?.remove();
-
-  clone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
-  clone.querySelectorAll("[data-ao-section-id]").forEach(el => el.removeAttribute("data-ao-section-id"));
-  clone.body.classList.remove("ao-section-editing");
-
-  const blob = new Blob(
-    ["<!doctype html>\n" + clone.outerHTML],
-    {type:"text/html"}
-  );
-
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Arul_Oly_Portfolio_PERMANENT_FULL_SAVE.html";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  setStatus("✓ Permanent full portfolio exported");
-}
-
-const editor = document.createElement("div");
-editor.id = "aoSectionEditor";
-editor.innerHTML = `
-  <span class="title">&lt;A/&gt; PORTFOLIO EDITOR</span>
-  <button id="aoSectionToggle">Enable Editing</button>
-  <button id="aoSectionSave">Save Entire Portfolio</button>
-  <button id="aoSectionExport">Export Permanent HTML</button>
-  <button id="aoSectionReset">Reset Saved Data</button>
-  <span class="status" id="aoSectionStatus">Ready</span>
-`;
-
-document.body.prepend(editor);
-
-document.getElementById("aoSectionToggle").onclick = () => setEditing(!editing);
-document.getElementById("aoSectionSave").onclick = save;
-document.getElementById("aoSectionExport").onclick = exportPermanent;
-document.getElementById("aoSectionReset").onclick = () => {
-  if(confirm("Delete all saved portfolio changes and restore this original file?")){
-    localStorage.removeItem(KEY);
-    location.reload();
-  }
-};
-
-// Debounced auto-save prevents excessive writes while typing.
-let timer;
-document.addEventListener("input", e => {
-  if(!editing) return;
-  if(e.target.closest("#aoSectionEditor")) return;
-  clearTimeout(timer);
-  setStatus("Saving...");
-  timer = setTimeout(save, 350);
-});
-
-window.addEventListener("beforeunload", save);
-
-assignIds();
-restore();
-setEditing(false);
-})();
-</script>
-
+<script id="ao-full-editor-js">
+(()=>{const K="ARUL_FULL_DOCUMENT_V1";let edit=false,t;
+let r=document.querySelector("main")||[...document.body.children].find(x=>x.textContent.length>200);r.id="aoPortfolioRoot";
+const save=()=>{localStorage.setItem(K,JSON.stringify({html:r.innerHTML,style:r.getAttribute("style")||""}));S("✓ Entire portfolio saved")};
+const load=()=>{try{let d=JSON.parse(localStorage.getItem(K)||"null");if(d){r.innerHTML=d.html;if(d.style)r.setAttribute("style",d.style)}}catch(e){}};
+const S=x=>document.getElementById("aoStatus").textContent=x;
+const cmd=(c,v)=>{if(edit){document.execCommand(c,false,v);queue()}};
+const queue=()=>{clearTimeout(t);S("Saving...");t=setTimeout(save,400)};
+const toggle=()=>{edit=!edit;r.contentEditable=edit;r.spellcheck=edit;document.body.classList.toggle("ao-editing",edit);document.getElementById("aoToggle").textContent=edit?"Editing ON":"Enable Editing";S(edit?"Edit any text, heading, card, or recommendation":"Ready")};
+const exp=()=>{save();let c=document.documentElement.cloneNode(true);c.querySelector("#aoFullEditor")?.remove();c.querySelector("#ao-full-editor-css")?.remove();c.querySelector("#ao-full-editor-js")?.remove();let q=c.querySelector("#aoPortfolioRoot");if(q){q.removeAttribute("id");q.removeAttribute("contenteditable")}c.body.classList.remove("ao-editing");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!doctype html>\n"+c.outerHTML],{type:"text/html"}));a.download="Arul_Oly_Portfolio_FULLY_EDITED.html";document.body.append(a);a.click();a.remove();S("✓ Permanent HTML exported")};
+let b=document.createElement("div");b.id="aoFullEditor";b.innerHTML=`<span class="title">&lt;A/&gt; FULL PORTFOLIO EDITOR</span><button id="aoToggle">Enable Editing</button><button id="b">Bold</button><button id="i">Italic</button><button id="u">Underline</button><select id="f"><option value="">Font</option><option>Arial</option><option>Verdana</option><option>Georgia</option><option>Courier New</option></select><input id="c" type="color" title="Text colour"><button id="link">Link</button><button id="save">Save Entire Portfolio</button><button id="export">Export Permanent HTML</button><button id="reset">Reset</button><span class="status" id="aoStatus">Ready</span>`;document.body.prepend(b);
+aoToggle.onclick=toggle;b.querySelector("#b").onclick=()=>cmd("bold");b.querySelector("#i").onclick=()=>cmd("italic");b.querySelector("#u").onclick=()=>cmd("underline");b.querySelector("#f").onchange=e=>{cmd("fontName",e.target.value);e.target.value=""};b.querySelector("#c").oninput=e=>cmd("foreColor",e.target.value);b.querySelector("#link").onclick=()=>{let x=prompt("Enter link URL");if(x)cmd("createLink",x)};b.querySelector("#save").onclick=save;b.querySelector("#export").onclick=exp;b.querySelector("#reset").onclick=()=>{if(confirm("Remove all saved edits?")){localStorage.removeItem(K);location.reload()}};
+r.addEventListener("input",()=>{if(edit)queue()});window.addEventListener("beforeunload",save);load();toggle();toggle();
+})();</script>
 </body>
 </html>

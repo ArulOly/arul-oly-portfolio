@@ -225,6 +225,27 @@ body.ao-editing #aoPortfolioRoot *:hover{outline:1px dashed #6eaef0;outline-offs
 @media(max-width:700px){#aoCompleteEditor .status{display:none}body{padding-top:108px!important}}
 </style>
 
+
+<style id="ao-recommendation-author-override">
+body.ao-editing .recommendation-author,
+body.ao-editing .testimonial-author,
+body.ao-editing [class*="author"],
+body.ao-editing [class*="Author"],
+body.ao-editing [class*="name"],
+body.ao-editing [class*="Name"]{
+  pointer-events:auto !important;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+  cursor:text !important;
+}
+body.ao-editing [data-ao-force-edit="true"]{
+  pointer-events:auto !important;
+  user-select:text !important;
+  cursor:text !important;
+  outline:1px dashed rgba(76,156,255,.55);
+}
+</style>
+
 </head>
 <body>
 
@@ -2519,6 +2540,28 @@ root.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,a,li,label,small,d
   } else if(!on && el.getAttribute("data-direct-edit")==="1"){
     el.contentEditable="false"; el.removeAttribute("data-direct-edit");
   }
+});
+
+/* Explicitly unlock every likely recommendation/testimonial author field,
+   including nested elements that were blocked by the card structure. */
+root.querySelectorAll('[class*="author" i],[class*="name" i],[class*="recommend" i],[class*="testimonial" i]').forEach(el=>{
+  const text = el.textContent.trim();
+  if(!text) return;
+  if(on){
+    el.contentEditable="true";
+    el.setAttribute("data-ao-force-edit","true");
+    el.style.pointerEvents="auto";
+    el.style.userSelect="text";
+    el.style.webkitUserSelect="text";
+    el.style.cursor="text";
+  } else {
+    el.contentEditable="false";
+    el.removeAttribute("data-ao-force-edit");
+    el.style.removeProperty("pointer-events");
+    el.style.removeProperty("user-select");
+    el.style.removeProperty("-webkit-user-select");
+    el.style.removeProperty("cursor");
+  }
 });document.body.classList.toggle("ao-editing",on);document.getElementById("aoEditToggle").textContent=on?"✓ Editing Enabled":"Enable Editing";status(on?"Every text field—including recommendation authors—is directly editable.":"Editing off")}
 load();setEditing(false);
 document.getElementById("aoEditToggle").onclick=()=>setEditing(!editing);
@@ -2537,5 +2580,13 @@ window.addEventListener("beforeunload",save);
 })();
 </script>
 
+
+<style id="ao-author-input-fix">
+#testimonials footer{position:relative!important;pointer-events:auto!important;cursor:text!important;user-select:text!important;-webkit-user-select:text!important}
+body.ao-editing #testimonials footer{outline:1px dashed rgba(76,156,255,.6)!important}
+</style>
+<script id="ao-author-input-fix-js">
+(()=>{const KEY='ARUL_COMPLETE_PORTFOLIO_V4';const save=()=>{const r=document.querySelector('#aoPortfolioRoot')||document.querySelector('main');if(r)localStorage.setItem(KEY,JSON.stringify({html:r.innerHTML,style:r.getAttribute('style')||''}))};const unlock=()=>document.querySelectorAll('#testimonials .testimonial-card footer').forEach(f=>{f.contentEditable='true';f.spellcheck=true;f.style.pointerEvents='auto';f.addEventListener('input',save);f.addEventListener('blur',save)});document.addEventListener('DOMContentLoaded',unlock);unlock();document.addEventListener('dblclick',e=>{const f=e.target.closest('#testimonials .testimonial-card footer');if(!f)return;e.preventDefault();const v=prompt('Edit recommendation author:',f.textContent.replace(/^—\s*/,''));if(v!==null){f.textContent='— '+v;save()}},true);})();
+</script>
 </body>
 </html>

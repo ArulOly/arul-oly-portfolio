@@ -173,7 +173,9 @@ body.arul-direct-edit main [contenteditable="true"]{outline:1px dashed rgba(109,
 body.arul-direct-edit main [contenteditable="true"]:hover{background:rgba(40,120,180,.08)}
 </style>
 
-
+<style>
+#cli-lab{margin-top:28px}.arul-terminal{background:#05090d;border:1px solid #20384a;border-radius:12px;overflow:hidden;font-family:Consolas,monospace;color:#e7eef5}.arul-tabs{display:flex;border-bottom:1px solid #20384a;background:#08111a}.arul-tabs button{padding:11px 16px;background:transparent;border:0;border-right:1px solid #20384a;color:#9bb0c1;cursor:pointer}.arul-tabs button.active{background:#11202d;color:#fff}.arul-panel{display:none}.arul-panel.active{display:block}.arul-output{height:410px;overflow:auto;padding:14px;white-space:pre-wrap;line-height:1.55;font-size:13px}.arul-input{display:flex;gap:8px;border-top:1px solid #20384a;padding:11px 14px}.arul-prompt{color:#70f0a0}.arul-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.ok{color:#b8ffd0}.info{color:#8dc8ff}.err{color:#ff8f8f}.cmd{color:#70f0a0}
+</style>
 
 
 
@@ -257,6 +259,7 @@ body.ao-editing [data-ao-force-edit="true"]{
   <a href="#certifications">Certifications</a>
   <a href="#projects">Projects</a>
   <a href="#gallery">Learning Gallery</a>
+  <a href="#interactive-cli-lab">Interactive CLI</a>
   <a href="#testimonials">Testimonials</a>
   <a href="#contact">Contact</a>
 </nav>
@@ -981,7 +984,56 @@ body.ao-editing [data-ao-force-edit="true"]{
 
 
 
+<script id="arul-cli-script">
+(function(){
+  const win = {
+    whoami:"ArulOly\\student",
+    ipconfig:"Windows IP Configuration\n\nEthernet adapter: Portfolio:\n   IPv4 Address . . . . . : 192.168.1.20\n   Subnet Mask . . . . . : 255.255.255.0",
+    hostname:"ARUL-PORTFOLIO",
+    ver:"Microsoft Windows [Version 11]",
+    dir:" Volume in drive C is Portfolio\n\n Directory of C:\\Arul\n\n<DIR>          Projects\n<DIR>          Learning\n<DIR>          Certifications"
+  };
+  const linux = {
+    whoami:"arul",
+    "ip addr":"2: eth0: <UP,BROADCAST,RUNNING>\n    inet 192.168.1.21/24",
+    hostname:"arul-portfolio",
+    pwd:"/home/arul",
+    ls:"projects  learning-notes  certifications  networking  scripts"
+  };
 
+  function run(type, command){
+    const map = type==="win" ? win : linux;
+    const output = map[command];
+    const commandEl = document.getElementById(type==="win"?"winCommand":"linuxCommand");
+    const outputEl = document.getElementById(type==="win"?"winOutput":"linuxOutput");
+    commandEl.textContent = command;
+    outputEl.textContent = output || "Command not available in this portfolio demo.";
+  }
+
+  document.querySelectorAll(".cli-lab__cmd").forEach(btn=>{
+    btn.addEventListener("click",()=>run(btn.dataset.cli,btn.dataset.command));
+  });
+
+  document.querySelectorAll("[data-run]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const type=btn.dataset.run;
+      const input=document.getElementById(type==="win"?"winInput":"linuxInput");
+      const command=input.value.trim().toLowerCase();
+      if(command) run(type,command);
+    });
+  });
+
+  ["win","linux"].forEach(type=>{
+    const input=document.getElementById(type==="win"?"winInput":"linuxInput");
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){
+        const command=input.value.trim().toLowerCase();
+        if(command) run(type,command);
+      }
+    });
+  });
+})();
+</script>
 
 <section id="interactive-cli-section" class="cli-section">
 <div class="cli-kicker">$ ./interactive-cli --reference</div><h2>Interactive <span>CLI Reference</span></h2>
@@ -992,7 +1044,9 @@ Type help, list, clear, or a command name.</pre><div class="input"><span id="pro
 <style id="interactive-cli-style">
 .cli-section{padding:70px 20px;max-width:1180px;margin:auto;color:#dbe7f5}.cli-kicker{font:700 12px Consolas;color:#7ee6a6;letter-spacing:1.3px}.cli-section h2{font-size:52px;margin:8px 0}.cli-section h2 span{color:#3f8cff}.cli-section p{color:#9fb5cc}.cli-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.ct,#cs{background:#0f1d2b;color:#dbe7f5;border:1px solid #294b68;border-radius:8px;padding:10px 14px}.ct.active{border-color:#4a9cff}#cs{flex:1;min-width:220px}.cli-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.term,.ref{background:#08111b;border:1px solid #294b68;border-radius:12px;overflow:hidden}.termhead{padding:12px;border-bottom:1px solid #294b68;font:12px Consolas;color:#9fb5cc}#out{min-height:300px;max-height:420px;overflow:auto;margin:0;padding:16px;white-space:pre-wrap;color:#c9d7e7;font:13px/1.6 Consolas}.input{display:flex;gap:8px;border-top:1px solid #294b68;padding:12px;color:#82e5a8;font:12px Consolas}#cin{flex:1;background:transparent;border:0;outline:0;color:white;font:13px Consolas}.ref{padding:14px}#count{font:11px Consolas;color:#8eacd0;margin-bottom:10px}#list{display:flex;gap:7px;flex-wrap:wrap;max-height:430px;overflow:auto}.cc{font:12px Consolas;color:#a9c8e6;background:#102334;border:1px solid #294b68;border-radius:6px;padding:7px 9px;cursor:pointer}@media(max-width:800px){.cli-grid{grid-template-columns:1fr}.cli-section h2{font-size:38px}}
 </style>
-</main>
+<script id="interactive-cli-script">
+(()=>{const d={linux:["help", "man", "whatis", "apropos", "ls", "dir", "tree", "cd", "pwd", "mkdir", "rmdir", "touch", "cp", "mv", "rm", "ln", "find", "locate", "cat", "tac", "less", "more", "head", "tail", "wc", "sort", "uniq", "cut", "paste", "tr", "tee", "grep", "sed", "awk", "diff", "cmp", "comm", "join", "file", "stat", "basename", "dirname", "realpath", "readlink", "chmod", "chown", "chgrp", "umask", "whoami", "id", "who", "w", "groups", "users", "passwd", "history", "alias", "unalias", "clear", "echo", "printf", "env", "printenv", "which", "whereis", "type", "exit", "ps", "pstree", "pgrep", "pkill", "kill", "killall", "top", "nice", "renice", "jobs", "bg", "fg", "nohup", "uptime", "date", "cal", "hostname", "uname", "arch", "free", "df", "du", "mount", "umount", "lsblk", "lscpu", "lsusb", "lspci", "dmesg", "journalctl", "crontab", "ip", "ss", "ping", "traceroute", "dig", "nslookup", "host", "curl", "wget", "ssh", "scp", "sftp", "rsync", "tar", "gzip", "gunzip", "zip", "unzip", "md5sum", "sha256sum", "sudo", "systemctl", "service", "reboot", "shutdown", "apt", "dpkg", "nano", "vim"],windows:["help", "cls", "dir", "tree", "cd", "chdir", "mkdir", "md", "rmdir", "rd", "copy", "move", "del", "erase", "ren", "rename", "type", "more", "find", "findstr", "fc", "sort", "comp", "attrib", "icacls", "takeown", "where", "path", "set", "setx", "echo", "prompt", "title", "color", "date", "time", "ver", "vol", "label", "systeminfo", "hostname", "whoami", "tasklist", "taskkill", "start", "timeout", "choice", "exit", "shutdown", "powercfg", "chkdsk", "sfc", "dism", "driverquery", "wmic", "ipconfig", "ping", "tracert", "pathping", "nslookup", "netstat", "arp", "route", "getmac", "net", "netsh", "curl", "ftp", "ssh", "robocopy", "xcopy", "mklink", "fsutil", "diskpart", "format", "mountvol", "manage-bde", "cipher", "compact", "wevtutil", "eventcreate", "schtasks", "sc", "reg", "gpupdate", "gpresult", "cleanmgr", "control", "msinfo32", "dxdiag", "notepad", "calc", "cmd", "powershell", "winget", "assoc", "ftype", "doskey", "for", "if", "call", "goto", "pause", "pushd", "popd", "subst", "print", "recover", "replace", "verify", "clip"]};let os='linux';const $=x=>document.getElementById(x),L=()=>d[os];function render(q=''){let a=L().filter(x=>x.includes(q.toLowerCase()));$('list').innerHTML=a.map(x=>`<button class="cc">${x}</button>`).join('');$('count').textContent=`${a.length} of ${L().length} commands`;document.querySelectorAll('.cc').forEach(b=>b.onclick=()=>run(b.textContent))}function run(x){x=x.trim().toLowerCase();if(!x)return;if(x==='clear'){$('out').textContent='';$('cin').value='';return}let m=x==='help'?`Available: help, list, clear, or any command shown in the reference.`:x==='list'?L().join(', '):L().includes(x)?`${x} — common ${os==='linux'?'Linux':'Windows CMD'} command reference. Safe simulator only; it does not execute commands on your device.`:`${x} is not in the current reference.`;$('out').textContent+=`\n${$('prompt').textContent} ${x}\n${m}\n`;$('out').scrollTop=$('out').scrollHeight;$('cin').value=''}document.querySelectorAll('.ct').forEach(b=>b.onclick=()=>{os=b.dataset.os;document.querySelectorAll('.ct').forEach(z=>z.classList.toggle('active',z===b));$('ctitle').textContent=os==='linux'?'Linux CLI':'Windows CMD';$('prompt').textContent=os==='linux'?'arul@portfolio:~$':'C:\\Users\\Arul>';render($('cs').value)});$('cs').oninput=()=>render($('cs').value);$('cin').onkeydown=e=>{if(e.key==='Enter')run($('cin').value)};render()})();
+</script></main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
@@ -1661,7 +1715,7 @@ window.closePortfolioEditor=closeEditor;
 <div class="pce-card"><h3>My Logo Library</h3><div id="alsLibrary" class="als-library"></div><div id="alsLibraryEmpty" class="pce-empty">No custom logos yet.</div></div>
 <div class="pce-card"><h3>Common Logo Targets</h3><div class="als-grid"><div class="als-card"><h4>Navbar / Brand</h4><button class="pce-btn" data-als-preset="navbar">Create Slot</button></div><div class="als-card"><h4>Hero / Profile</h4><button class="pce-btn" data-als-preset="hero">Create Slot</button></div><div class="als-card"><h4>Social / Website</h4><button class="pce-btn" data-als-preset="social">Create Slot</button></div><div class="als-card"><h4>Favicon</h4><button class="pce-btn" data-als-preset="favicon">Create Slot</button></div></div></div>
 </div></section>
-<section class="pce-pane" data-pce-view="data" id="portfolio-backup-data">
+<section class="pce-pane" data-pce-view="data" id="interactive-cli-lab">
         <div class="pce-card">
           <h3>Backup &amp; Restore</h3>
           <p class="pce-note">Export your portfolio as HTML for a complete standalone backup. You can also download a JSON backup of editor settings and restore it later.</p>
@@ -2210,8 +2264,146 @@ setTimeout(editorPane,400);
 })();
 </script>
 
+<style>.arul-cli{background:#050b10;border:1px solid #1d3547;border-radius:10px;overflow:hidden;margin:18px 0;font-family:Consolas,monospace;color:#e8f0f6}.arul-cli-head{padding:9px 12px;border-bottom:1px solid #1d3547;display:flex;justify-content:space-between;font-size:12px}.arul-cli-body{padding:14px;min-height:240px;max-height:400px;overflow:auto;white-space:pre-wrap}.arul-cli-input{display:flex;gap:8px;padding:12px;border-top:1px solid #1d3547}.arul-cli-input span{color:#62e68b}.arul-cli-input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}.cli-p{color:#62e68b}.cli-e{color:#ff7777}.cli-i{color:#75b8ff}</style>
+<script id="arul-enhanced-interactive-cli">
+(function(){
+  const s=document.createElement("section");
+  s.className="section"; s.id="interactive-cli-lab";
+  s.innerHTML=`
+    <h2>Interactive CLI Lab</h2>
+    <p>Practice Windows and Linux commands in safe, browser-based simulated terminals.</p>
+    <div class="arul-cli" id="linuxCli">
+      <div class="arul-cli-head"><b>Linux CLI</b><span>interactive simulation</span></div>
+      <div class="arul-cli-body"></div>
+      <div class="arul-cli-input"><span>arul@linux:~$</span><input placeholder="Type help and press Enter"></div>
+    </div>
+    <div class="arul-cli" id="windowsCli">
+      <div class="arul-cli-head"><b>Windows CLI</b><span>interactive simulation</span></div>
+      <div class="arul-cli-body"></div>
+      <div class="arul-cli-input"><span>C:\Users\Arul&gt;</span><input placeholder="Type help and press Enter"></div>
+    </div>`;
 
+  const main=document.querySelector("main");
+  if(main && !document.querySelector("#interactive-cli-lab")) main.appendChild(s);
 
+  function makeFS(win){
+    return win
+      ? {dirs:{"C:\\Users\\Arul":["Documents","Projects","Desktop","notes.txt"],"C:\\Users\\Arul\\Documents":["study.txt"],"C:\\Users\\Arul\\Projects":["portfolio.txt"],"C:\\Users\\Arul\\Desktop":[]},
+         files:{"C:\\Users\\Arul\\notes.txt":"Windows CLI notes","C:\\Users\\Arul\\Documents\\study.txt":"Study workspace","C:\\Users\\Arul\\Projects\\portfolio.txt":"Arul Oly Portfolio Project"}}
+      : {dirs:{"/home/arul":["projects","notes","certifications","readme.txt"],"/home/arul/projects":["portfolio.txt"],"/home/arul/notes":["learning.txt"],"/home/arul/certifications":[]},
+         files:{"/home/arul/readme.txt":"Welcome to Arul's Linux CLI lab.","/home/arul/projects/portfolio.txt":"Arul Oly Portfolio Project","/home/arul/notes/learning.txt":"Networking | Cybersecurity | Python | AI"}};
+  }
+
+  function terminal(root,win){
+    const o=root.querySelector(".arul-cli-body"), i=root.querySelector("input"), ps=root.querySelector(".arul-cli-input span");
+    let cwd=win?"C:\\Users\\Arul":"/home/arul", fs=makeFS(win), hist=[], hi=0;
+
+    const write=(x,c="")=>{const d=document.createElement("div");d.className=c;d.textContent=x;o.appendChild(d);o.scrollTop=o.scrollHeight};
+    const prompt=()=>{ps.textContent=win?cwd+">":"arul@linux:"+cwd.replace("/home/arul","~")+"$"};
+    const sep=win?"\\":"/";
+
+    function norm(p){
+      if(!p) return cwd;
+      if(win && /^[a-z]:\\/i.test(p)) return p.replace(/\\+$/,"");
+      if(!win && p.startsWith("/")) return p.replace(/\/+$/,"")||"/";
+      let parts=(cwd+sep+p).replace(/[\\/]+/g,sep).split(sep), out=[];
+      for(let x of parts){ if(!x||x===".") continue; if(x==="..") out.pop(); else out.push(x) }
+      return win ? (out[0]?.endsWith(":") ? out[0]+"\\"+out.slice(1).join("\\") : "C:\\"+out.join("\\")) : "/"+out.join("/");
+    }
+    const nameOf=p=>p.split(/[\\/]/).filter(Boolean).pop();
+    const parent=p=>{let a=p.split(/[\\/]/).filter(Boolean);a.pop();return win?(a[0]?.endsWith(":")?a[0]+"\\"+a.slice(1).join("\\"):"C:\\"):("/"+a.join("/"))};
+    const existsDir=p=>Array.isArray(fs.dirs[p]);
+    const existsFile=p=>Object.prototype.hasOwnProperty.call(fs.files,p);
+
+    function list(p,long=false){
+      const items=fs.dirs[p]||[];
+      if(long && !win) return items.map(x=>fs.dirs[norm(p+sep+x)]?"drwxr-xr-x "+x:"-rw-r--r-- "+x).join("\n");
+      return items.join(win?"\n":"  ");
+    }
+    function addItem(dir,name){ if(!fs.dirs[dir].includes(name)) fs.dirs[dir].push(name) }
+    function removeItem(dir,name){ fs.dirs[dir]=(fs.dirs[dir]||[]).filter(x=>x!==name) }
+
+    function help(){
+      write(win?
+`Windows commands:
+dir, cd, mkdir, rmdir, del, copy, move, type, tree
+tasklist, taskkill, cls, ipconfig, ping
+whoami, hostname, systeminfo, ver, date, time, echo, history, reset`
+:
+`Linux commands:
+ls, cd, pwd, mkdir, rmdir, rm, cp, mv, cat, touch, tree
+ps, kill, clear, ip, ifconfig, ping
+whoami, hostname, uname, date, time, echo, history, reset`,"cli-i");
+    }
+
+    function run(raw){
+      const original=raw.trim(); if(!original)return;
+      write(ps.textContent+" "+original,"cli-p");
+      hist.push(original); hi=hist.length;
+
+      let redirect=original.match(/^(.*?)\s*(>>|>)\s*(.+)$/), line=redirect?redirect[1].trim():original;
+      let [cmd,...rest]=line.match(/(?:[^\s"]+|"[^"]*")+/g)||[];
+      cmd=(cmd||"").toLowerCase(); let args=rest.map(x=>x.replace(/^"|"$/g,"")), arg=args.join(" ");
+
+      const redirectText=text=>{
+        if(!redirect)return false;
+        const target=norm(redirect[3].trim()), par=parent(target), n=nameOf(target);
+        if(!existsDir(par)){write("Path not found","cli-e");return true}
+        fs.files[target]=(redirect[2]===">>"&&existsFile(target)?fs.files[target]+"\n":"")+text;
+        addItem(par,n); return true;
+      };
+
+      if(cmd==="help"||cmd==="?"){help();return}
+      if(cmd==="clear"||cmd==="cls"){o.innerHTML="";return}
+      if(cmd==="pwd"){write(cwd);return}
+      if(cmd==="cd"){if(!arg){cwd=win?"C:\\Users\\Arul":"/home/arul";prompt();return}const d=norm(arg);if(existsDir(d)){cwd=d;prompt()}else write("Directory not found","cli-e");return}
+      if(cmd==="ls"||cmd==="dir"){const d=arg?norm(arg):cwd;if(existsDir(d))write(list(d,args.includes("-l")));else write("Path not found","cli-e");return}
+      if(cmd==="mkdir"){const d=norm(arg);if(!arg||existsDir(d)||existsFile(d)){write("Cannot create directory","cli-e");return}const p=parent(d);if(!existsDir(p)){write("Parent path not found","cli-e");return}fs.dirs[d]=[];addItem(p,nameOf(d));write("Directory created: "+nameOf(d),"cli-i");return}
+      if(cmd==="rmdir"){const d=norm(arg);if(!existsDir(d)||fs.dirs[d].length){write("Directory not empty or not found","cli-e");return}removeItem(parent(d),nameOf(d));delete fs.dirs[d];return}
+      if(cmd==="touch"){const f=norm(arg),p=parent(f);if(!arg||!existsDir(p)){write("Path not found","cli-e");return}if(!existsFile(f)){fs.files[f]="";addItem(p,nameOf(f))}write("File ready: "+nameOf(f),"cli-i");return}
+      if(cmd==="rm"||cmd==="del"){const f=norm(arg);if(existsFile(f)){delete fs.files[f];removeItem(parent(f),nameOf(f));write("Deleted: "+nameOf(f),"cli-i")}else if(existsDir(f)){write("Use rmdir for an empty directory","cli-e")}else write("File not found","cli-e");return}
+      if(cmd==="cat"||cmd==="type"){const f=norm(arg);if(existsFile(f))write(fs.files[f]);else write("File not found","cli-e");return}
+      if(cmd==="echo"){if(redirectText(arg))return;write(arg);return}
+      if(cmd==="copy"||cmd==="cp"||cmd==="move"||cmd==="mv"){
+        if(args.length<2){write("Usage: "+cmd+" source destination","cli-e");return}
+        const from=norm(args[0]),to=norm(args[1]);
+        if(!existsFile(from)){write("Source file not found","cli-e");return}
+        const dest=existsDir(to)?norm(to+sep+nameOf(from)):to, p=parent(dest);
+        if(!existsDir(p)){write("Destination path not found","cli-e");return}
+        fs.files[dest]=fs.files[from];addItem(p,nameOf(dest));
+        if(cmd==="move"||cmd==="mv"){delete fs.files[from];removeItem(parent(from),nameOf(from))}
+        write((cmd==="move"||cmd==="mv"?"Moved: ":"Copied: ")+nameOf(from),"cli-i");return
+      }
+      if(cmd==="tree"){
+        const start=arg?norm(arg):cwd;if(!existsDir(start)){write("Path not found","cli-e");return}
+        const lines=[];function walk(d,prefix,label){lines.push(prefix+label);(fs.dirs[d]||[]).forEach((x,idx)=>{const q=norm(d+sep+x),last=idx===fs.dirs[d].length-1;lines.push(prefix+(last?"└── ":"├── ")+x);if(existsDir(q))walk(q,prefix+(last?"    ":"│   "),"")})} walk(start,"",nameOf(start)||start);write(lines.filter(x=>x!=="").join("\n"));return
+      }
+      if(cmd==="tasklist"||cmd==="ps"){write(win?"Image Name                 PID\nPortfolioBrowser.exe       1042\nTerminalSimulation.exe     2108":"PID TTY          TIME CMD\n1042 pts/0    00:00:01 portfolio\n2108 pts/0    00:00:00 terminal");return}
+      if(cmd==="taskkill"||cmd==="kill"){if(!arg){write("Specify a process or PID","cli-e")}else write("Simulated process stop request accepted: "+arg,"cli-i");return}
+      if(cmd==="ipconfig"||cmd==="ip"||cmd==="ifconfig"){write(win?"Windows IP Configuration\n\nIPv4 Address . . . : 192.168.1.25\nDefault Gateway . . : 192.168.1.1":"eth0: inet 192.168.1.25/24\nlo: inet 127.0.0.1/8");return}
+      if(cmd==="ping"){write(arg?`Pinging ${arg} [simulation]\nReply: time=12ms\nReply: time=10ms\nReply: time=11ms`:"Usage: ping host","cli-i");return}
+      if(cmd==="whoami"){write(win?"DESKTOP\\Arul":"arul");return}
+      if(cmd==="hostname"){write("arul-portfolio");return}
+      if(cmd==="uname"){write("Linux arul-lab 6.x x86_64");return}
+      if(cmd==="systeminfo"){write("OS Name: Microsoft Windows\nSystem Type: x64-based PC\nEnvironment: Portfolio CLI Simulation");return}
+      if(cmd==="ver"){write("Microsoft Windows [Version 11.0 Portfolio Lab]");return}
+      if(cmd==="date"){write(new Date().toDateString());return}
+      if(cmd==="time"){write(new Date().toLocaleTimeString());return}
+      if(cmd==="history"){write(hist.map((x,n)=>`${n+1}  ${x}`).join("\n"));return}
+      if(cmd==="reset"){fs=makeFS(win);cwd=win?"C:\\Users\\Arul":"/home/arul";prompt();write("CLI simulation reset.","cli-i");return}
+      write(win?`'${cmd}' is not recognized as a command.`:`command not found: ${cmd}`,"cli-e");
+    }
+
+    i.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){run(i.value);i.value=""}
+      else if(e.key==="ArrowUp"){e.preventDefault();if(hi>0)i.value=hist[--hi]||""}
+      else if(e.key==="ArrowDown"){e.preventDefault();if(hi<hist.length-1)i.value=hist[++hi]||"";else{hi=hist.length;i.value=""}}
+    });
+    prompt();write((win?"Windows":"Linux")+" CLI ready. Type help.","cli-i");
+  }
+  terminal(document.querySelector("#linuxCli"),false);
+  terminal(document.querySelector("#windowsCli"),true);
+})();</script>
 <script id="direct-edit-topbar-js">
 (function(){
  const KEY='arulDirectEditTextTopV1';
@@ -2396,38 +2588,74 @@ body.ao-editing #testimonials footer{outline:1px dashed rgba(76,156,255,.6)!impo
 <script id="ao-author-input-fix-js">
 (()=>{const KEY='ARUL_COMPLETE_PORTFOLIO_V4';const save=()=>{const r=document.querySelector('#aoPortfolioRoot')||document.querySelector('main');if(r)localStorage.setItem(KEY,JSON.stringify({html:r.innerHTML,style:r.getAttribute('style')||''}))};const unlock=()=>document.querySelectorAll('#testimonials .testimonial-card footer').forEach(f=>{f.contentEditable='true';f.spellcheck=true;f.style.pointerEvents='auto';f.addEventListener('input',save);f.addEventListener('blur',save)});document.addEventListener('DOMContentLoaded',unlock);unlock();document.addEventListener('dblclick',e=>{const f=e.target.closest('#testimonials .testimonial-card footer');if(!f)return;e.preventDefault();const v=prompt('Edit recommendation author:',f.textContent.replace(/^—\s*/,''));if(v!==null){f.textContent='— '+v;save()}},true);})();
 </script>
-\n<style id="ao-cli-repair-css">\n/* Keep CLI controls interactive even when portfolio editing is enabled */\nbody.ao-editing #interactive-cli-section button,\nbody.ao-editing #interactive-cli-section input{contenteditable:false!important;pointer-events:auto!important;user-select:auto!important}\n</style>\n\n
-
-
-<style id="arul-custom-sections-style">
-#arulCustomManager{position:fixed;inset:0;z-index:100001;display:none;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif}
-#arulCustomManager.open{display:flex}#arulCustomBox{width:min(760px,96vw);max-height:88vh;overflow:auto;background:#07131f;color:#edf7ff;border:1px solid #2d6286;border-radius:16px;padding:20px;box-shadow:0 25px 80px #000}
-#arulCustomBox h2{margin:0 0 6px}#arulCustomBox .acs-note{color:#9eb5c9;font-size:13px;margin-bottom:15px}.acs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acs-grid label{display:flex;flex-direction:column;gap:5px;color:#aac0d2;font-size:12px}.acs-grid input,.acs-grid textarea,.acs-grid select{background:#0b1d2d;color:#fff;border:1px solid #315d79;border-radius:8px;padding:10px;font:inherit}.acs-grid textarea{min-height:130px;resize:vertical}.acs-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acs-actions button{background:#12304a;color:#fff;border:1px solid #376d91;border-radius:8px;padding:10px 14px;cursor:pointer}.acs-list{margin-top:18px;display:grid;gap:8px}.acs-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0b1c2a;border:1px solid #254860;border-radius:9px;padding:10px}.acs-item small{color:#9eb5c9}.acs-danger{border-color:#804b56!important}.arul-custom-section{scroll-margin-top:80px}.arul-custom-section .acs-inner{max-width:1100px;margin:auto;padding:70px 22px}.arul-custom-section .acs-inner h2{margin:0 0 14px}.arul-custom-section .acs-body{white-space:pre-wrap;line-height:1.7}
-@media(max-width:650px){.acs-grid{grid-template-columns:1fr}}
-</style>
-<div id="arulCustomManager"><div id="arulCustomBox"><h2>Custom Sections</h2><div class="acs-note">Create, edit, reorder, and delete your own portfolio sections. Everything is saved locally and included when you export the portfolio.</div><div class="acs-grid"><label>Section Title<input id="acsTitle" placeholder="My Achievements"></label><label>Section ID<input id="acsId" placeholder="my-achievements"></label><label>Section Subtitle<input id="acsSubtitle" placeholder="A short description"></label><label>Placement<select id="acsPlacement"><option value="end">End of portfolio</option><option value="before-contact">Before Contact</option><option value="after-about">After About</option></select></label><label style="grid-column:1/-1">Content<textarea id="acsContent" placeholder="Write anything you want here..."></textarea></label></div><div class="acs-actions"><button id="acsAdd">+ Add Section</button><button id="acsSave">Save Changes</button><button id="acsClose">Close</button></div><div id="acsList" class="acs-list"></div></div></div>
-<script id="arul-custom-sections-script">
-(()=>{
- const KEY='arulOlyCustomSectionsV1'; let sections=[]; let editing=-1;
- const $=id=>document.getElementById(id); const load=()=>{try{sections=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){sections=[]}};
- const save=()=>{localStorage.setItem(KEY,JSON.stringify(sections));render();apply();};
- const slug=x=>(x||'section').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('section-'+Date.now());
- function render(){const box=$('acsList');if(!box)return;box.innerHTML=sections.length?'':'<div class="acs-note">No custom sections yet.</div>';sections.forEach((x,i)=>{const d=document.createElement('div');d.className='acs-item';d.innerHTML=`<div><strong>${esc(x.title)}</strong><br><small>${esc(x.subtitle||'Custom section')}</small></div><div><button data-e="${i}">Edit</button> <button class="acs-danger" data-d="${i}">Delete</button></div>`;box.appendChild(d)});box.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(+b.dataset.e));box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Delete this custom section?')){sections.splice(+b.dataset.d,1);save()}})}
- function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function fill(x){$('acsTitle').value=x?.title||'';$('acsId').value=x?.id||'';$('acsSubtitle').value=x?.subtitle||'';$('acsContent').value=x?.content||'';$('acsPlacement').value=x?.placement||'end'}
- function edit(i){editing=i;fill(sections[i]);$('arulCustomManager').classList.add('open')}
- function apply(){sections.forEach(x=>{let el=document.getElementById(x.id);if(!el){el=document.createElement('section');el.className='arul-custom-section';el.id=x.id;place(el,x.placement)}el.innerHTML=`<div class="acs-inner"><h2>${esc(x.title)}</h2>${x.subtitle?`<p>${esc(x.subtitle)}</p>`:''}<div class="acs-body">${esc(x.content)}</div></div>`})}
- function place(el,p){const main=document.querySelector('main');if(!main)return;if(p==='before-contact'){const c=document.querySelector('#contact');if(c){c.before(el);return}}if(p==='after-about'){const a=document.querySelector('#about');if(a){a.after(el);return}}main.appendChild(el)}
- function open(){editing=-1;fill();$('arulCustomManager').classList.add('open')}
- $('acsAdd').onclick=()=>{const x={title:$('acsTitle').value.trim()||'Custom Section',id:slug($('acsId').value||$('acsTitle').value),subtitle:$('acsSubtitle').value,content:$('acsContent').value,placement:$('acsPlacement').value};if(editing>=0)sections[editing]=x;else sections.push(x);save();editing=-1;fill()};
- $('acsSave').onclick=save;$('acsClose').onclick=()=>$('arulCustomManager').classList.remove('open');
- load();apply();render();
- // Add manager button to existing full editor UI
- function addButton(){if(document.getElementById('acsOpenBtn'))return;const host=document.querySelector('#completeEditor .ce-sidebar')||document.querySelector('#editorDrawer .editor-tabs')?.parentElement;if(!host)return;const b=document.createElement('button');b.id='acsOpenBtn';b.className='ce-btn primary';b.textContent='+ Custom Sections';b.style.marginTop='10px';b.onclick=open;host.appendChild(b)}
- setTimeout(addButton,500);setTimeout(addButton,1800);
- // Also expose a persistent top button if the full editor is closed
- const top=document.createElement('button');top.textContent='+ Section';top.id='acsTopBtn';top.style.cssText='position:fixed;right:18px;bottom:18px;z-index:99998;background:#0c2940;color:white;border:1px solid #3d80a7;border-radius:9px;padding:10px 14px;cursor:pointer';top.onclick=open;document.body.appendChild(top);
+\n<style id="ao-cli-repair-css">\n/* Keep CLI controls interactive even when portfolio editing is enabled */\nbody.ao-editing #interactive-cli-section button,\nbody.ao-editing #interactive-cli-section input{contenteditable:false!important;pointer-events:auto!important;user-select:auto!important}\n</style>\n<script id="ao-cli-repair-js">\n(function(){\n  const linux=["help","man","ls","dir","tree","cd","pwd","mkdir","rmdir","touch","cp","mv","rm","ln","find","locate","cat","less","more","head","tail","wc","sort","uniq","cut","paste","tr","tee","grep","sed","awk","diff","file","stat","chmod","chown","whoami","id","history","alias","clear","echo","env","which","whereis","ps","pstree","pgrep","pkill","kill","killall","top","jobs","bg","fg","uptime","date","cal","hostname","uname","free","df","du","mount","umount","lsblk","lscpu","dmesg","journalctl","crontab","ip","ss","ping","traceroute","dig","nslookup","host","curl","wget","ssh","scp","sftp","rsync","tar","gzip","gunzip","zip","unzip","md5sum","sha256sum","sudo","systemctl","service","reboot","shutdown","apt","dpkg","nano","vim"];\n  const windows=["help","cls","dir","tree","cd","chdir","mkdir","md","rmdir","rd","copy","move","del","erase","ren","rename","type","more","find","findstr","fc","sort","attrib","icacls","takeown","where","path","set","setx","echo","prompt","title","color","date","time","ver","vol","label","systeminfo","hostname","whoami","tasklist","taskkill","start","timeout","choice","exit","shutdown","powercfg","chkdsk","sfc","dism","driverquery","wmic","ipconfig","ping","tracert","pathping","nslookup","netstat","arp","route","getmac","net","netsh","curl","ftp","ssh","robocopy","xcopy","mklink","fsutil","diskpart","format","mountvol","cipher","compact","wevtutil","eventcreate","schtasks","sc","reg","gpupdate","gpresult","cleanmgr","control","msinfo32","dxdiag","notepad","calc","cmd","powershell","winget","assoc","ftype","doskey","for","if","call","goto","pause","pushd","popd","subst","print","recover","replace","verify","clip"];\n  let os='linux';\n  const $=id=>document.getElementById(id);\n  const data=()=>os==='linux'?linux:windows;\n  function render(q=''){const list=$('list'),count=$('count');if(!list||!count)return;const a=data().filter(x=>x.includes((q||'').toLowerCase()));list.innerHTML=a.map(x=>'<button type="button" class="cc" data-cli-cmd="'+x+'">'+x+'</button>').join('');count.textContent=a.length+' of '+data().length+' commands';}\n  function run(raw){const out=$('out'),input=$('cin'),prompt=$('prompt');if(!out||!input||!prompt)return;const c=(raw||'').trim().toLowerCase();if(!c)return;if(c==='clear'){out.textContent='';input.value='';return}let msg=c==='help'?'Available: help, list, clear, or click/type any command shown in the reference.':c==='list'?data().join(', '):data().includes(c)?c+' — common '+(os==='linux'?'Linux':'Windows CMD')+' command reference. Safe simulator only; no command is executed on your device.':'Command "'+c+'" is not in the current '+(os==='linux'?'Linux':'Windows')+' reference.';out.textContent+='\\n'+prompt.textContent+' '+raw+'\\n'+msg+'\\n';out.scrollTop=out.scrollHeight;input.value='';}\n  function setOS(next){os=next;document.querySelectorAll('#interactive-cli-section .ct').forEach(b=>b.classList.toggle('active',b.dataset.os===os));const title=$('ctitle'),prompt=$('prompt'),search=$('cs');if(title)title.textContent=os==='linux'?'Linux CLI':'Windows CMD';if(prompt)prompt.textContent=os==='linux'?'arul@portfolio:~$':'C:\\\\Users\\\\Arul>';render(search?search.value:'');}\n  document.addEventListener('click',e=>{const tab=e.target.closest('#interactive-cli-section .ct');if(tab){e.preventDefault();setOS(tab.dataset.os);return}const cmd=e.target.closest('#interactive-cli-section [data-cli-cmd]');if(cmd){e.preventDefault();run(cmd.dataset.cliCmd)}});\n  document.addEventListener('input',e=>{if(e.target&&e.target.id==='cs')render(e.target.value)});\n  document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='cin'&&e.key==='Enter'){e.preventDefault();run(e.target.value)}});\n  function boot(){if($('interactive-cli-section')){setOS(os);}}\n  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();\n  setTimeout(boot,400);setTimeout(boot,1200);\n})();\n</script>\n
+<script id="arul-cli-full-engine-v2">
+(function(){
+  const state={linux:{cwd:'/home/arul',files:{'projects/':'','learning-notes/':'','certifications/':'','networking/':'','scripts/':''},history:[]},win:{cwd:'C:\\Users\\Arul',files:{'Projects/':'','Learning/':'','Certifications/':'','Networking/':''},history:[]}};
+  const linuxCommands=new Set('help man whatis apropos ls dir tree cd pwd mkdir rmdir touch cp mv rm ln find locate cat tac less more head tail wc sort uniq cut paste tr tee grep sed awk diff cmp comm join file stat basename dirname realpath readlink chmod chown chgrp umask whoami id who w groups users passwd history alias unalias clear echo printf env printenv which whereis type exit ps pstree pgrep pkill kill killall top nice renice jobs bg fg nohup uptime date cal hostname uname arch free df du mount umount lsblk lscpu lsusb lspci dmesg journalctl crontab ip ss ping traceroute dig nslookup host curl wget ssh scp sftp rsync tar gzip gunzip zip unzip md5sum sha256sum sudo systemctl service reboot shutdown apt dpkg nano vim'.split(/\s+/));
+  const winCommands=new Set('help cls dir tree cd chdir mkdir md rmdir rd copy move del erase ren rename type more find findstr fc sort comp attrib icacls takeown where path set setx echo prompt title color date time ver vol label systeminfo hostname whoami tasklist taskkill start timeout choice exit shutdown powercfg chkdsk sfc dism driverquery wmic ipconfig ping tracert pathping nslookup netstat arp route getmac net netsh curl ftp ssh robocopy xcopy mklink fsutil diskpart format mountvol manage-bde cipher compact wevtutil eventcreate schtasks sc reg gpupdate gpresult cleanmgr control msinfo32 dxdiag notepad calc cmd powershell winget assoc ftype doskey for if call goto pause pushd popd subst print recover replace verify clip'.split(/\s+/));
+  const sets={linux:linuxCommands,win:winCommands};
+  function active(){return document.querySelector('.ct.active')?.dataset.os||'linux'}
+  function outEl(os){return document.getElementById(os==='linux'?'out':('linuxOutput' in window?'linuxOutput':'out'))}
+  function output(os,text){let e=document.getElementById('out'); if(e && os===active()){e.textContent=text;e.scrollTop=e.scrollHeight;return} let id=os==='win'?'winOutput':'linuxOutput'; e=document.getElementById(id);if(e)e.textContent=text;}
+  function prompt(os){return os==='linux'?'arul@portfolio:~$':'C:\\Users\\Arul>'}
+  function tokens(s){return (s.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)||[]).map(x=>x.replace(/^['"]|['"]$/g,''))}
+  function now(){return new Date().toString()}
+  function run(os,line){
+    line=(line||'').trim(); if(!line)return;
+    const st=state[os], cmd=tokens(line), b=(cmd[0]||'').toLowerCase(), args=cmd.slice(1);
+    st.history.push(line);
+    if(b==='clear'||b==='cls'){output(os,'');return}
+    if(b==='help'){output(os,`${os==='linux'?'Linux':'Windows CMD'} portfolio simulator\n\nCommands are simulated in a virtual environment. Nothing changes on your real computer.\nType a command followed by arguments.\n\nTry: ${os==='linux'?'ls, cd projects, mkdir demo, touch test.txt, echo hello > test.txt, cat test.txt, pwd, ip addr, ping 127.0.0.1':'dir, cd Projects, mkdir Demo, echo hello > test.txt, type test.txt, ipconfig, ping 127.0.0.1'}`);return}
+    if(b==='list'){output(os,Array.from(sets[os]).join('  '));return}
+    if(b==='history'){output(os,st.history.map((x,i)=>`${i+1}  ${x}`).join('\n'));return}
+    if(b==='pwd'||b==='chdir'&&args.length===0){output(os,st.cwd);return}
+    if(b==='cd'||b==='chdir'){
+      if(!args[0]){output(os,st.cwd);return}
+      let a=args[0].replaceAll('\\','/');
+      if(a==='..'){st.cwd=st.cwd.replace(/\/?[^/]+\/?$/,'')||'/'; if(os==='win'&&!st.cwd.match(/^[A-Z]:\\?$/i))st.cwd='C:\\Users';}
+      else if(a==='/'||a==='~')st.cwd=os==='linux'?'/home/arul':'C:\\Users\\Arul';
+      else st.cwd=os==='linux'?'/home/arul/'+a.replace(/^\.\//,''):'C:\\Users\\Arul\\'+a.replace(/^\.\//,'');
+      output(os,`Current directory: ${st.cwd}`);return;
+    }
+    if(['ls','dir'].includes(b)){output(os,os==='linux'?Object.keys(st.files).join('  '):' Directory of '+st.cwd+'\n\n'+Object.keys(st.files).map(x=>`<DIR>          ${x.replace('/','')}`).join('\n'));return}
+    if(b==='tree'){output(os,os==='linux'?'.\n├── projects\n├── learning-notes\n├── certifications\n├── networking\n└── scripts':st.cwd+'\n├── Projects\n├── Learning\n├── Certifications\n└── Networking');return}
+    if(['mkdir','md'].includes(b)){let n=args[0]||'NewFolder';st.files[n+(os==='linux'?'/':'')]='';output(os,`Directory created: ${n}`);return}
+    if(['rmdir','rd'].includes(b)){let n=args[0]||'';delete st.files[n+(os==='linux'?'/':'')];output(os,`Directory removed (simulated): ${n}`);return}
+    if(['touch'].includes(b)){let n=args[0]||'newfile.txt';st.files[n]='';output(os,`Created: ${n}`);return}
+    if(['echo'].includes(b)){let txt=line.replace(/^echo\s*/i,'');let m=txt.match(/^(.*?)\s*>\s*(.+)$/);if(m){st.files[m[2].trim()]=m[1].trim();output(os,'');}else output(os,txt);return}
+    if(['cat','type','more','less','head','tail','tac'].includes(b)){let n=args[0]||'';output(os,st.files[n]??`Cannot open '${n}': file not found in virtual filesystem.`);return}
+    if(['rm','del','erase'].includes(b)){let n=args.find(x=>!x.startsWith('-'))||'';delete st.files[n];output(os,`Deleted (simulated): ${n}`);return}
+    if(['cp','copy','mv','move'].includes(b)){let src=args[0]||'',dst=args[1]||'';if(st.files[src]!==undefined){st.files[dst]=st.files[src];if(['mv','move'].includes(b))delete st.files[src];output(os,`${b}: simulated successfully`)}else output(os,`Source not found: ${src}`);return}
+    if(b==='whoami'){output(os,os==='linux'?'arul':'ARULOLY\\student');return}
+    if(b==='hostname'){output(os,os==='linux'?'arul-portfolio':'ARUL-PORTFOLIO');return}
+    if(b==='date'||b==='time'){output(os,now());return}
+    if(b==='ver'){output(os,'Microsoft Windows [Version 11]');return}
+    if(b==='uname'){output(os,'Linux arul-portfolio 6.x x86_64 GNU/Linux');return}
+    if(b==='id'){output(os,'uid=1000(arul) gid=1000(arul) groups=1000(arul),27(sudo)');return}
+    if(b==='ps'||b==='tasklist'){output(os,os==='linux'?'PID   COMMAND\n1     systemd\n221   portfolio-cli\n340   bash':'Image Name                 PID\nSystem                    1\nportfolio-cli            221\ncmd                      340');return}
+    if(b==='ipconfig'){output(os,'Windows IP Configuration\n\nEthernet adapter Portfolio:\n   IPv4 Address . . . . . : 192.168.1.20\n   Subnet Mask . . . . . : 255.255.255.0');return}
+    if(b==='ip'&&args[0]==='addr'||b==='ifconfig'){output(os,'eth0: <UP,BROADCAST,RUNNING>\n    inet 192.168.1.21/24\n    inet6 ::1');return}
+    if(['ping','tracert','traceroute','pathping'].includes(b)){output(os,`Simulated network test for ${args[0]||'localhost'}\nReply from simulated host: bytes=32 time<1ms\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)`);return}
+    if(['netstat','ss','arp','route','getmac','nslookup','dig','host'].includes(b)){output(os,`${b}: simulated network information\nInterface: Portfolio\nStatus: available`);return}
+    if(['df','du','free','lsblk','lscpu','lsusb','lspci','systeminfo','driverquery'].includes(b)){output(os,`${b}: simulated system information\nNo changes were made to your actual device.`);return}
+    if(['find','findstr','grep','locate','where','which','whereis'].includes(b)){output(os,`Simulated search for: ${args.join(' ')||'*'}\nprojects\nlearning-notes\ncertifications`);return}
+    if(['curl','wget','ssh','scp','sftp','ftp','rsync'].includes(b)){output(os,`${b}: simulated connection/transfer completed successfully.\nThis portfolio does not make real network connections.`);return}
+    if(['chmod','chown','chgrp','icacls','attrib','takeown'].includes(b)){output(os,`${b}: simulated permission change completed.`);return}
+    if(['kill','pkill','killall','taskkill','start','jobs','bg','fg','nohup','nice','renice'].includes(b)){output(os,`${b}: simulated process operation completed.`);return}
+    if(['apt','dpkg','winget','choco','systemctl','service','sc','reg','gpupdate','gpresult'].includes(b)){output(os,`${b}: simulated administrative operation completed. No system changes were made.`);return}
+    if(['tar','gzip','gunzip','zip','unzip','md5sum','sha256sum','cipher','compact'].includes(b)){output(os,`${b}: simulated file/archive operation completed.`);return}
+    if(sets[os].has(b)){output(os,`${b}: simulated successfully. Arguments: ${args.join(' ')||'(none)'}\nNo real system changes were made.`);return}
+    output(os,`'${b}' is not recognized in the ${os==='linux'?'Linux':'Windows CMD'} reference. Type help or list.`);
+  }
+  function handleButton(e){const btn=e.target.closest('.cc,.cli-command,.cli-lab__cmd');if(!btn)return;const os=btn.classList.contains('cli-lab__cmd')?(btn.dataset.cli==='win'?'win':'linux'):active();run(os,btn.dataset.command||btn.textContent.trim())}
+  function active(){return document.querySelector('.ct.active')?.dataset.os||'linux'}
+  document.addEventListener('click',handleButton,true);
+  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target;if(el.id==='cin'||el.id==='winInput'||el.id==='linuxInput'){e.preventDefault();e.stopImmediatePropagation();const os=el.id==='winInput'?'win':el.id==='linuxInput'?'linux':active();run(os,el.value);el.value=''}},true);
+  // Prevent the portfolio editor from making terminal controls contenteditable.
+  const lock=()=>document.querySelectorAll('#interactive-cli-section input,#interactive-cli-section button,#interactive-cli-section pre').forEach(x=>x.contentEditable='false');
+  lock();new MutationObserver(lock).observe(document.getElementById('interactive-cli-section')||document.body,{childList:true,subtree:true});
 })();
 </script>
-</body>
+<style id="ao-extreme-editor">#aoX{position:fixed;right:16px;top:16px;z-index:999999;font:13px Arial;color:#fff}#aoX .panel{display:none;width:380px;max-height:80vh;overflow:auto;background:#07131f;border:1px solid #2878b8;border-radius:12px;padding:14px;box-shadow:0 20px 60px #0009}#aoX.open .panel{display:block}#aoX button,#aoX input,#aoX select{background:#0d2233;color:#fff;border:1px solid #2c5d7d;border-radius:7px;padding:8px}#aoX button{cursor:pointer}#aoX .row{display:flex;gap:7px;margin:7px 0}#aoX .row>*{flex:1}#aoX .note{font-size:11px;color:#9bb4c8;margin:7px 0}body.aoXedit main [contenteditable="true"]{outline:1px dashed #4da3ff55;outline-offset:2px}.aoXsel{outline:2px solid #4da3ff!important}</style><div id="aoX"><button id="aoXt">⚙ Full Portfolio Editor</button><div class="panel"><b>Full Portfolio Editor</b><div class="note">Click Enable Editing, then click any text. Use the controls to style it. Changes auto-save.</div><div class="row"><button id="aoXe">Enable Editing</button><button id="aoXs">Save All</button></div><div class="row"><select id="aoXf"><option value="">Font</option><option>Arial</option><option>Verdana</option><option>Georgia</option><option>Trebuchet MS</option><option>Times New Roman</option><option>Courier New</option><option>Consolas</option></select><input id="aoXsize" type="number" min="8" max="100" value="16"></div><div class="row"><label>Text <input id="aoXtc" type="color" value="#ffffff"></label><label>BG <input id="aoXbc" type="color" value="#07131f"></label></div><div class="row"><button data-xcmd="bold"><b>B</b></button><button data-xcmd="italic"><i>I</i></button><button data-xcmd="underline"><u>U</u></button><button id="aoXclear">Clear style</button></div><div class="row"><button data-xalign="left">Left</button><button data-xalign="center">Center</button><button data-xalign="right">Right</button></div><div class="row"><button id="aoXlink">Edit Link</button><button id="aoXimg">Edit Image</button></div><div class="row"><button id="aoXadd">+ Custom Section</button><button id="aoXdup">Duplicate</button></div><div class="row"><button id="aoXdel">Delete Selected</button><button id="aoXexport">Export HTML</button></div><div class="note" id="aoXstatus">Ready.</div></div></div><script id="ao-extreme-editor-js">(()=>{let on=false,sel=null,t;const q=x=>document.getElementById(x),root=()=>document.querySelector('main');const st=x=>q('aoXstatus')&&(q('aoXstatus').textContent=x);function make(){root().querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,a,li,small,blockquote,figcaption,footer').forEach(e=>{e.contentEditable=on?'true':'false'})}function save(){try{localStorage.setItem('AO_PORTFOLIO_FULL_EDITOR',root().innerHTML);st('✓ Saved all changes')}catch(e){st('Save failed')}}function qsave(){clearTimeout(t);t=setTimeout(save,250)}q('aoXt').onclick=()=>q('aoX').classList.toggle('open');q('aoXe').onclick=()=>{on=!on;document.body.classList.toggle('aoXedit',on);make();q('aoXe').textContent=on?'Disable Editing':'Enable Editing'};q('aoXs').onclick=save;root().addEventListener('input',e=>{if(on)qsave()});root().addEventListener('click',e=>{if(!on)return;let x=e.target.closest('h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,a,li,small,blockquote,figcaption,footer,img');if(x){if(sel)sel.classList.remove('aoXsel');sel=x;sel.classList.add('aoXsel')}},true);q('aoXf').onchange=e=>{if(sel){sel.style.fontFamily=e.target.value;qsave()}};q('aoXsize').oninput=e=>{if(sel){sel.style.fontSize=e.target.value+'px';qsave()}};q('aoXtc').oninput=e=>{if(sel){sel.style.color=e.target.value;qsave()}};q('aoXbc').oninput=e=>{if(sel){sel.style.backgroundColor=e.target.value;qsave()}};document.querySelectorAll('[data-xcmd]').forEach(b=>b.onclick=()=>{if(sel){sel.style[b.dataset.xcmd==='bold'?'fontWeight':b.dataset.xcmd==='italic'?'fontStyle':'textDecoration']=b.dataset.xcmd==='bold'?'700':b.dataset.xcmd==='italic'?'italic':'underline';qsave()}});document.querySelectorAll('[data-xalign]').forEach(b=>b.onclick=()=>{if(sel){sel.style.textAlign=b.dataset.xalign;qsave()}});q('aoXclear').onclick=()=>{if(sel){sel.removeAttribute('style');qsave()}};q('aoXlink').onclick=()=>{if(!sel)return alert('Select a link/text element first.');let u=prompt('Enter full URL:',sel.closest('a')?.href||'https://');if(!u)return;let a=sel.closest('a');if(a)a.href=u;else{let n=document.createElement('a');n.href=u;n.target='_blank';n.rel='noopener';sel.parentNode.insertBefore(n,sel);n.appendChild(sel)}qsave()};q('aoXimg').onclick=()=>{let i=sel?.tagName==='IMG'?sel:sel?.querySelector?.('img');if(!i)return alert('Select an image first.');let u=prompt('Image URL:',i.src);if(u)i.src=u;qsave()};q('aoXadd').onclick=()=>{let s=document.createElement('section');s.className='section';s.innerHTML='<h2>Custom Section</h2><p>Click here to add your own content, links, images and notes.</p>';root().appendChild(s);make();save()};q('aoXdup').onclick=()=>{if(sel){sel.after(sel.cloneNode(true));make();save()}};q('aoXdel').onclick=()=>{if(sel&&confirm('Delete selected element?')){sel.remove();sel=null;save()}};q('aoXexport').onclick=()=>{save();let blob=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_EDITED.html';a.click()};try{let x=localStorage.getItem('AO_PORTFOLIO_FULL_EDITOR');if(x)root().innerHTML=x}catch(e){}})();</script><script id="ao-cli-use-enhancer">(()=>{const U={"help": "Displays available commands and help information.", "man": "Opens the manual/documentation for a command.", "whatis": "Shows a short description of a command.", "apropos": "Searches command descriptions by keyword.", "ls": "Lists files and directories.", "dir": "Lists files and directories.", "tree": "Displays files and folders as a tree.", "cd": "Changes the current working directory.", "pwd": "Prints the current working directory.", "mkdir": "Creates a new directory.", "md": "Creates a directory in Windows CMD.", "rmdir": "Removes an empty directory.", "rd": "Removes a directory in Windows CMD.", "touch": "Creates a file or updates its timestamp.", "cp": "Copies files or directories.", "copy": "Copies files in Windows CMD.", "mv": "Moves or renames files/directories.", "move": "Moves files in Windows CMD.", "rm": "Removes files or directories.", "del": "Deletes files in Windows CMD.", "erase": "Deletes files in Windows CMD.", "ln": "Creates filesystem links.", "find": "Searches for files or text.", "locate": "Quickly searches an indexed file database.", "cat": "Displays file contents.", "tac": "Displays file contents in reverse line order.", "less": "Views text one screen at a time.", "more": "Views text one screen at a time.", "head": "Displays the beginning of a file.", "tail": "Displays the end of a file.", "wc": "Counts lines, words and bytes.", "sort": "Sorts lines of text.", "uniq": "Removes or reports adjacent duplicate lines.", "cut": "Extracts selected fields or characters.", "paste": "Combines lines from files.", "tr": "Translates or deletes characters.", "tee": "Sends output to the screen and a file.", "grep": "Searches text for matching patterns.", "sed": "Edits or transforms text streams.", "awk": "Processes and reports structured text.", "diff": "Compares files line by line.", "cmp": "Compares files byte by byte.", "comm": "Compares two sorted files.", "join": "Joins lines from two files using a common field.", "file": "Identifies a file type.", "stat": "Displays detailed file metadata.", "basename": "Removes directory components from a path.", "dirname": "Returns the directory component of a path.", "realpath": "Displays an absolute resolved path.", "readlink": "Displays or resolves a symbolic link.", "chmod": "Changes file permissions.", "chown": "Changes file ownership.", "chgrp": "Changes group ownership.", "umask": "Shows or sets default permission masks.", "whoami": "Displays the current user identity.", "id": "Displays user and group IDs.", "who": "Shows logged-in users.", "w": "Shows logged-in users and activity.", "groups": "Shows groups for a user.", "users": "Lists currently logged-in usernames.", "passwd": "Changes a user password.", "history": "Shows previously entered shell commands.", "alias": "Creates or displays command aliases.", "unalias": "Removes an alias.", "clear": "Clears the terminal display.", "cls": "Clears the Windows CMD screen.", "echo": "Displays text or controls command echoing.", "printf": "Prints formatted text.", "env": "Runs or displays environment variables.", "printenv": "Displays environment variables.", "which": "Finds the executable used for a command.", "whereis": "Locates a command binary, source and manual.", "type": "Displays file contents in CMD or identifies a shell command.", "exit": "Closes the current shell/session.", "ps": "Lists running processes.", "pstree": "Shows processes in a tree.", "pgrep": "Finds process IDs by name/pattern.", "pkill": "Sends a signal to matching processes.", "kill": "Sends a signal to a process.", "killall": "Signals processes by name.", "tasklist": "Lists running Windows processes.", "taskkill": "Terminates a Windows process.", "top": "Displays live process/resource usage.", "nice": "Runs a process with a chosen scheduling priority.", "renice": "Changes a running process priority.", "jobs": "Lists shell background jobs.", "bg": "Resumes a stopped job in the background.", "fg": "Brings a background job to the foreground.", "nohup": "Runs a command immune to hangups.", "uptime": "Shows system uptime and load.", "date": "Displays or sets the system date/time.", "cal": "Displays a calendar.", "time": "Displays or measures command execution time.", "hostname": "Displays the computer/host name.", "uname": "Displays system/kernel information.", "ver": "Displays the Windows version.", "arch": "Displays the machine architecture.", "free": "Displays memory usage.", "df": "Displays filesystem disk space.", "du": "Displays directory/file disk usage.", "mount": "Mounts a filesystem.", "umount": "Unmounts a filesystem.", "lsblk": "Lists block storage devices.", "lscpu": "Displays CPU architecture information.", "lsusb": "Lists USB devices.", "lspci": "Lists PCI devices.", "dmesg": "Displays kernel ring-buffer messages.", "journalctl": "Reads systemd journal logs.", "crontab": "Creates/views scheduled cron jobs.", "ip": "Shows/configures Linux network interfaces and routes.", "ipconfig": "Displays Windows IP configuration.", "ss": "Displays sockets and network connections.", "netstat": "Displays network connections, ports and statistics.", "ping": "Tests reachability using network echo requests.", "traceroute": "Shows the network path to a destination.", "tracert": "Shows the Windows network path to a destination.", "pathping": "Combines ping and route/path analysis in Windows.", "dig": "Performs detailed DNS queries.", "nslookup": "Queries DNS information.", "host": "Performs a simple DNS lookup.", "curl": "Transfers data to/from URLs.", "wget": "Downloads files/content from URLs.", "ssh": "Connects securely to a remote host.", "scp": "Securely copies files over SSH.", "sftp": "Transfers files using SSH securely.", "rsync": "Synchronizes files/directories efficiently.", "tar": "Creates or extracts archive files.", "gzip": "Compresses files using gzip.", "gunzip": "Decompresses gzip files.", "zip": "Creates ZIP archives.", "unzip": "Extracts ZIP archives.", "md5sum": "Calculates MD5 checksums.", "sha256sum": "Calculates SHA-256 checksums.", "sudo": "Runs a command with elevated privileges.", "systemctl": "Controls and inspects systemd services.", "service": "Controls services using the service interface.", "reboot": "Restarts a Linux system.", "shutdown": "Shuts down or schedules system shutdown.", "apt": "Manages packages on Debian/Ubuntu Linux.", "dpkg": "Installs and manages Debian packages.", "nano": "Opens the Nano text editor.", "vim": "Opens the Vim text editor.", "chdir": "Changes the current Windows directory.", "findstr": "Searches files/text for patterns in Windows.", "fc": "Compares text files in Windows.", "comp": "Compares files byte/character wise in Windows.", "attrib": "Displays or changes Windows file attributes.", "icacls": "Displays or modifies Windows file permissions/ACLs.", "takeown": "Takes ownership of Windows files.", "where": "Locates executable files in Windows PATH.", "path": "Displays or sets executable search paths.", "set": "Displays or sets Windows environment variables.", "setx": "Permanently sets Windows environment variables.", "prompt": "Changes the Windows command prompt text.", "title": "Sets the CMD window title.", "color": "Sets CMD console foreground/background colours.", "vol": "Displays a disk volume label and serial number.", "label": "Creates or changes a disk volume label.", "systeminfo": "Displays detailed Windows system information.", "start": "Starts a program, command or window.", "timeout": "Pauses execution for a specified time.", "choice": "Prompts the user to choose from options.", "powercfg": "Configures and reports Windows power settings.", "chkdsk": "Checks a Windows disk and filesystem.", "sfc": "Scans and repairs protected Windows system files.", "dism": "Services and repairs Windows images.", "driverquery": "Lists installed device drivers.", "wmic": "Legacy Windows Management Instrumentation command interface.", "arp": "Displays or modifies the ARP cache.", "route": "Displays or modifies the IP routing table.", "getmac": "Displays network adapter MAC addresses.", "net": "Manages Windows network resources/services/users depending on subcommand.", "netsh": "Configures and displays Windows network settings.", "ftp": "Transfers files using FTP.", "robocopy": "Reliably copies/synchronizes files and directories.", "xcopy": "Copies files and directory trees.", "mklink": "Creates Windows symbolic or hard links.", "fsutil": "Performs advanced Windows filesystem tasks.", "diskpart": "Manages disks, partitions and volumes.", "format": "Formats a disk/volume.", "mountvol": "Manages volume mount points.", "manage-bde": "Manages BitLocker drive encryption.", "cipher": "Manages/display encrypted files and EFS information.", "compact": "Displays or changes NTFS compression.", "wevtutil": "Manages Windows event logs.", "eventcreate": "Creates a custom event in a Windows event log.", "schtasks": "Creates, deletes and manages scheduled tasks.", "sc": "Manages Windows services.", "reg": "Reads and modifies the Windows Registry.", "gpupdate": "Refreshes Group Policy settings.", "gpresult": "Displays resulting Group Policy settings.", "cleanmgr": "Runs Windows disk cleanup.", "control": "Opens Windows Control Panel items.", "msinfo32": "Opens Windows System Information.", "dxdiag": "Displays DirectX diagnostic information.", "notepad": "Opens the Windows Notepad editor.", "calc": "Opens the Windows Calculator.", "cmd": "Starts a Windows Command Prompt.", "powershell": "Starts Windows PowerShell.", "winget": "Searches, installs and manages packages/apps on Windows.", "assoc": "Displays or changes file extension associations.", "ftype": "Displays or changes file type commands.", "doskey": "Creates command macros and manages command history.", "for": "Runs a command repeatedly for items in a set.", "if": "Performs conditional command execution.", "call": "Calls another batch script/label.", "goto": "Jumps to a label in a batch script.", "pause": "Pauses a batch script and waits for input.", "pushd": "Saves the current directory and changes directory.", "popd": "Restores the directory saved by pushd.", "subst": "Associates a path with a drive letter.", "print": "Prints a text file.", "recover": "Attempts to recover readable information from a damaged disk.", "replace": "Replaces or adds files in a destination directory.", "verify": "Enables/disables verification of file writes.", "clip": "Copies command output to the Windows clipboard."};function show(c,raw,type){let use=U[c]||('Runs the '+c+' command in the '+(type==='win'?'Windows CMD':'Linux shell')+'; the portfolio provides a safe simulation.');let ex={ls:'ls -la',dir:'dir',grep:'grep error file.txt',findstr:'findstr /i error file.txt',ip:'ip addr',ipconfig:'ipconfig /all',ping:'ping example.com',tasklist:'tasklist',netstat:'netstat -ano',chmod:'chmod 644 file.txt',mkdir:'mkdir project',copy:'copy source.txt backup.txt',robocopy:'robocopy source destination /E',curl:'curl https://example.com'}[c]||c;return 'Command: '+c+'\nUse: '+use+'\nExample: '+ex+'\nResult: [SIMULATED] '+c+' completed successfully. No command is executed on your actual device.'}function out(type,c,raw){let e=document.getElementById(type==='win'?'winOutput':'linuxOutput');if(e)e.textContent=show(c,raw,type);let o=document.getElementById('out');if(o)o.textContent=show(c,raw,type)}setTimeout(()=>{document.querySelectorAll('.cli-lab__cmd').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>out(b.dataset.cli,b.dataset.command.toLowerCase(),b.dataset.command),0)));document.querySelectorAll('[data-run]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{let type=b.dataset.run,i=document.getElementById(type==='win'?'winInput':'linuxInput'),c=i.value.trim().toLowerCase().split(/\s+/)[0];if(c)out(type,c,i.value)},0)));document.querySelectorAll('.ct').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{let c=(document.getElementById('cin')?.value||'').trim().toLowerCase().split(/\s+/)[0];if(c)out(b.dataset.os==='windows'?'win':'linux',c,c)},0))},50)})();</script></body>
 </html>

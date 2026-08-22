@@ -242,7 +242,24 @@ body.ao-editing [data-ao-force-edit="true"]{
 #arulStudioToggle{position:fixed;right:18px;bottom:18px;z-index:2147483644;background:linear-gradient(135deg,#1b6dff,#12b981);color:#fff;border:1px solid #65baff;border-radius:14px;padding:12px 16px;font-weight:800;box-shadow:0 14px 35px #0008;cursor:pointer}
 #arulStudio{position:fixed;right:18px;bottom:72px;z-index:2147483644;width:min(430px,calc(100vw - 30px));max-height:78vh;overflow:auto;background:#071522f7;color:#edf6ff;border:1px solid #315a78;border-radius:16px;padding:15px;box-shadow:0 25px 80px #000c;font:13px Arial,sans-serif;display:none}#arulStudio.open{display:block}
 #arulStudio h3{margin:0 0 5px;color:#7ee6a6}#arulStudio .muted{color:#9bb2c5;font-size:11px}.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.studio-grid input,.studio-grid select,#arulStudio button{width:100%;background:#0b1b2b;color:#fff;border:1px solid #315a78;border-radius:8px;padding:9px}#arulStudio button{cursor:pointer;font-weight:700}#arulStudio button:hover{border-color:#55a7ff}.studio-wide{grid-column:1/-1}.arulStudioSelected{outline:2px solid #7ee6a6!important;outline-offset:4px!important}.purposeLine{display:block;font-size:10px;line-height:1.25;color:#9fd2ff;margin-top:3px;font-weight:400}.cc{min-height:48px;text-align:left}
-</style>\n</head>
+</style>\n<style id="ao-ppt-project-css">
+/* Project PowerPoint attachment areas — added without changing the existing portfolio layout. */
+.project-ppt-area{margin-top:14px;padding:11px;border:1px dashed #245a86;border-radius:10px;background:rgba(5,20,33,.72)}
+.project-ppt-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#74b8ff;letter-spacing:.03em}
+.project-ppt-drop{margin-top:8px;padding:12px;text-align:center;border:1px dashed #315b72;border-radius:8px;color:#91a6ba;font-size:11px;cursor:pointer;transition:.2s}
+.project-ppt-drop:hover,.project-ppt-drop.dragover{border-color:#1677ff;background:#1677ff12;color:#dcecff}
+.project-ppt-drop input{display:none}
+.project-ppt-list{display:grid;gap:6px;margin-top:8px}
+.project-ppt-file{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid #173149;border-radius:7px;background:#030a11;min-width:0}
+.project-ppt-file-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eaf4ff;font-size:11px}
+.project-ppt-file-meta{color:#718aa0;font-size:10px}
+.project-ppt-action{border:1px solid #244866;background:#0b1b2b;color:#dcecff;border-radius:5px;padding:5px 7px;font-size:10px;cursor:pointer}
+.project-ppt-action:hover{border-color:#1677ff}
+.project-ppt-empty{color:#617b91;font-size:10px}
+.ppt-global-tool{position:fixed;right:18px;top:78px;z-index:9998;background:#071522;color:#fff;border:1px solid #1677ff;border-radius:7px;padding:8px 11px;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer;box-shadow:0 10px 30px #0008}
+.ppt-global-tool:hover{background:#0d2940}
+</style>
+</head>
 <body>
 <nav aria-label="Portfolio sections" id="arul-section-navigator">
 <span class="label">$ portfolio --sections</span>
@@ -1091,7 +1108,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </style><div id="portfolioCMS"><button class="cms-open" type="button">✎ Edit Mode</button><div class="cms-panel"><div class="cms-head"><h3>Arul Oly — Private Portfolio Editor</h3><button class="cms-x" type="button">×</button></div><p class="cms-help">This editor is built into your HTML file. Edit the page directly, manage sections, save changes in this browser, or export a new standalone HTML file.</p><div class="cms-tabs"><button class="cms-tab active" data-page="profile">Profile</button><button class="cms-tab" data-page="education">Education</button><button class="cms-tab" data-page="projects">Projects</button><button class="cms-tab" data-page="notes">Learning Notes</button><button class="cms-tab" data-page="recommendations">Recommendations</button><button class="cms-tab" data-page="links">Links</button><button class="cms-tab" data-page="page">Direct Edit</button></div>
 <div class="cms-page active" id="cms-profile"><div class="cms-field"><label>Name</label><input id="cmsName" value="Arul Oly"/></div><div class="cms-field"><label>Professional headline</label><input id="cmsHeadline" placeholder="IT Student | Networking | Cybersecurity | AI"/></div><div class="cms-field"><label>About Me</label><textarea id="cmsAbout"></textarea></div><div class="cms-field"><label>Skills / Focus (comma separated)</label><input id="cmsSkills" placeholder="Networking, Cybersecurity, Python, AI"/></div><div class="cms-actions"><button class="cms-btn cms-primary" id="cmsApplyProfile">Apply</button></div></div>
 <div class="cms-page" id="cms-education"><div class="cms-row"><div class="cms-field"><label>Institution</label><input id="eduTitle" value="Anderson Secondary School"/></div><div class="cms-field"><label>Period</label><input id="eduPeriod" value="2022 — 2025"/></div></div><div class="cms-field"><label>Description</label><textarea id="eduDesc" placeholder="Add your education details..."></textarea></div><div class="cms-actions"><button class="cms-btn cms-primary" id="eduAdd">Add / Update Education</button></div><div class="cms-list" id="eduList"></div></div>
-<div class="cms-page" id="cms-projects"><div class="cms-field"><label>Project title</label><input id="prTitle" placeholder="Project name"/></div><div class="cms-field"><label>Description</label><textarea id="prDesc" placeholder="What did you build or accomplish?"></textarea></div><div class="cms-field"><label>Technologies</label><input id="prTech" placeholder="Python, HTML, JavaScript"/></div><div class="cms-field"><label>Project link</label><input id="prLink" placeholder="https://..."/></div><div class="cms-actions"><button class="cms-btn cms-primary" id="prAdd">Add Project</button></div><div class="cms-list" id="prList"></div></div>
+<div class="cms-page" id="cms-projects"><div id="project-ppt-editor-hint" class="cms-help" style="border:1px solid #173149;padding:9px;border-radius:7px;margin-bottom:10px">📊 <b>PowerPoint attachments:</b> After adding a project, use the <b>POWERPOINT SLIDES</b> area on its project card to upload .PPT, .PPTX or .PPTM files directly from your device. Files are stored in browser IndexedDB and can be included when you use <b>Export Portfolio + Slides</b>.</div><div class="cms-field"><label>Project title</label><input id="prTitle" placeholder="Project name"/></div><div class="cms-field"><label>Description</label><textarea id="prDesc" placeholder="What did you build or accomplish?"></textarea></div><div class="cms-field"><label>Technologies</label><input id="prTech" placeholder="Python, HTML, JavaScript"/></div><div class="cms-field"><label>Project link</label><input id="prLink" placeholder="https://..."/></div><div class="cms-actions"><button class="cms-btn cms-primary" id="prAdd">Add Project</button></div><div class="cms-list" id="prList"></div></div>
 <div class="cms-page" id="cms-notes"><div class="cms-field"><label>Note title</label><input id="noTitle" placeholder="Networking Lab Reflection"/></div><div class="cms-field"><label>Note / article</label><textarea id="noDesc" placeholder="Write your learning note here..."></textarea></div><div class="cms-field"><label>Link (optional)</label><input id="noLink" placeholder="https://..."/></div><div class="cms-actions"><button class="cms-btn cms-primary" id="noAdd">Add Learning Note</button></div><div class="cms-list" id="noList"></div></div>
 <div class="cms-page" id="cms-recommendations"><div class="cms-field"><label>Person / role</label><input id="reName" placeholder="Name — Role"/></div><div class="cms-field"><label>Recommendation</label><textarea id="reText" placeholder="Paste a recommendation here..."></textarea></div><div class="cms-actions"><button class="cms-btn cms-primary" id="reAdd">Add Recommendation</button></div><div class="cms-list" id="reList"></div><p class="cms-help">Paste recommendations from your LinkedIn profile here when you have the text. The editor does not invent or fetch private LinkedIn content.</p></div>
 <div class="cms-page" id="cms-links"><div class="cms-field"><label>LinkedIn</label><input id="lnLinkedIn" value="https://www.linkedin.com/in/arul-oly-460a77394/"/></div><div class="cms-field"><label>Credly</label><input id="lnCredly" value="https://www.credly.com/users/arul-oly"/></div><div class="cms-field"><label>GitHub</label><input id="lnGitHub" value="https://github.com/ArulOly"/></div><div class="cms-field"><label>Google Drive</label><input id="lnDrive" value="https://drive.google.com/drive/folders/1nfbIYM8dAlEj3Kvex8w_Itxb-JWLlIzx"/></div><div class="cms-field"><label>Hack The Box</label><input id="lnHTB" value="https://profile.hackthebox.com/profile/019d5120-55b6-7368-9bd0-abf071ed2b31"/></div><div class="cms-field"><label>TryHackMe</label><input id="lnTHM" value="https://tryhackme.com/p/iamaruloly"/></div><div class="cms-actions"><button class="cms-btn cms-primary" id="lnApply">Save Links</button></div></div>
@@ -2550,7 +2567,110 @@ restore().then(github);
  function decorate(){document.querySelectorAll('#interactive-cli-section .cc[data-af-cli]').forEach(b=>{let c=b.dataset.afCli;if(b.dataset.purposeReady==='1')return;b.dataset.purposeReady='1';let name=b.textContent.trim();b.innerHTML='<strong>'+name+'</strong><span class="purposeLine">Purpose: '+generic(c)+'</span>';b.title='Purpose: '+generic(c);});}
  const cli=document.querySelector('#interactive-cli-section');if(cli){decorate();new MutationObserver(decorate).observe(cli,{childList:true,subtree:true})}
 })();
-</script>\n</body>
+</script>\n<script id="ao-ppt-project-script">
+(()=>{
+  'use strict';
+  const DB='ArulOlyProjectSlidesDB_V1', STORE='projectPowerPoints';
+  let dbPromise=null;
+  const q=(s,r=document)=>r.querySelector(s);
+  const qa=(s,r=document)=>[...r.querySelectorAll(s)];
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=n=>{n=Number(n||0);if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1024/1024).toFixed(1)+' MB'};
+  const uid=()=> (crypto.randomUUID?crypto.randomUUID():('ppt-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
+  function openDB(){
+    if(dbPromise)return dbPromise;
+    dbPromise=new Promise((resolve,reject)=>{
+      const r=indexedDB.open(DB,1);
+      r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains(STORE)){const st=db.createObjectStore(STORE,{keyPath:'id'});st.createIndex('projectId','projectId',{unique:false});}};
+      r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+    });
+    return dbPromise;
+  }
+  async function all(projectId){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readonly');const st=tx.objectStore(STORE);const req=projectId?st.index('projectId').getAll(projectId):st.getAll();req.onsuccess=()=>res(req.result||[]);req.onerror=()=>rej(req.error)});}
+  async function put(rec){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});}
+  async function del(id){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});}
+  async function readFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsArrayBuffer(file)})}
+  function projectId(card,i){return card.dataset.pptProjectId || (card.dataset.pptProjectId='project-'+(i+1));}
+  function addUI(){
+    const cards=qa('#projects .project-card');
+    cards.forEach((card,i)=>{
+      const id=projectId(card,i);
+      if(card.querySelector('.project-ppt-area'))return;
+      const area=document.createElement('div');area.className='project-ppt-area';area.dataset.pptProject=id;
+      area.innerHTML=`<div class="project-ppt-title"><span>▣ POWERPOINT SLIDES</span><span class="project-ppt-count"></span></div>
+        <label class="project-ppt-drop"><input type="file" class="ppt-file-input" accept=".ppt,.pptx,.pptm,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"><span>＋ Add PowerPoint from device<br><small>Click or drag & drop .PPT / .PPTX here</small></span></label>
+        <div class="project-ppt-list"><div class="project-ppt-empty">No PowerPoint attached yet.</div></div>`;
+      card.appendChild(area);
+      const drop=q('.project-ppt-drop',area), input=q('.ppt-file-input',area);
+      drop.addEventListener('click',()=>input.click());
+      ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('dragover')}));
+      ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('dragover')}));
+      drop.addEventListener('drop',e=>handleFiles(id,[...e.dataTransfer.files],area));
+      input.addEventListener('change',e=>handleFiles(id,[...e.target.files],area));
+      render(id,area);
+    });
+  }
+  async function handleFiles(id,files,area){
+    for(const f of files){
+      if(!/\.(ppt|pptx|pptm)$/i.test(f.name)){alert('Please select a PowerPoint file (.ppt, .pptx or .pptm).');continue}
+      if(f.size>50*1024*1024){alert(f.name+' is larger than 50 MB. Please use a smaller PowerPoint file.');continue}
+      try{await put({id:uid(),projectId:id,name:f.name,type:f.type||'application/vnd.openxmlformats-officedocument.presentationml.presentation',size:f.size,blob:f,updated:Date.now()});}
+      catch(e){alert('Could not save '+f.name+' to the browser. Please check that site storage is available.');}
+    }
+    await render(id,area);setSaveStatus('✓ PowerPoint saved');
+  }
+  async function render(id,area){
+    const files=await all(id);const list=q('.project-ppt-list',area),count=q('.project-ppt-count',area);
+    if(count)count.textContent=files.length?(files.length+' file'+(files.length===1?'':'s')):'';
+    if(!files.length){list.innerHTML='<div class="project-ppt-empty">No PowerPoint attached yet.</div>';return}
+    list.innerHTML='';files.sort((a,b)=>b.updated-a.updated).forEach(f=>{
+      const row=document.createElement('div');row.className='project-ppt-file';
+      row.innerHTML=`<span>📊</span><span class="project-ppt-file-name" title="${esc(f.name)}">${esc(f.name)}</span><span class="project-ppt-file-meta">${fmt(f.size)}</span><button class="project-ppt-action ppt-open">Open</button><button class="project-ppt-action ppt-download">Save</button><button class="project-ppt-action ppt-remove">Remove</button>`;
+      q('.ppt-open',row).onclick=()=>{const u=URL.createObjectURL(f.blob);window.open(u,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(u),60000)};
+      q('.ppt-download',row).onclick=()=>{const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+      q('.ppt-remove',row).onclick=async()=>{if(confirm('Remove '+f.name+' from this project?')){await del(f.id);render(id,area);setSaveStatus('✓ PowerPoint removed')}};
+      list.appendChild(row);
+    });
+  }
+  function setSaveStatus(msg){
+    const candidates=['#status','#afStatus','#aoStatus','#photoSaveNote'];
+    for(const s of candidates){const x=q(s);if(x){x.textContent=msg;setTimeout(()=>{if(x.textContent===msg)x.textContent=''},2500);break}}
+  }
+  async function backupSlides(){
+    const records=await all();const out=[];
+    for(const r of records){
+      if(!r.blob)continue;
+      const buf=await r.blob.arrayBuffer();
+      let binary='';const bytes=new Uint8Array(buf);const chunk=0x8000;
+      for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+      out.push({id:r.id,projectId:r.projectId,name:r.name,type:r.type,size:r.size,data:'data:'+(r.type||'application/octet-stream')+';base64,'+btoa(binary)});
+    }
+    return out;
+  }
+  async function exportWithSlides(){
+    try{
+      const slides=await backupSlides();
+      const clone=document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+      const backup=document.createElement('script');backup.type='application/json';backup.id='arulProjectPowerPointBackup';backup.textContent=JSON.stringify(slides);
+      clone.querySelector('body').appendChild(backup);
+      const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Arul_Oly_Portfolio_V4_PROJECT_SLIDES_EDITABLE.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      setSaveStatus('✓ Portfolio + PowerPoints exported');
+    }catch(e){alert('Export could not include the PowerPoint files. The portfolio itself can still be exported normally.');}
+  }
+  async function restoreEmbedded(){
+    const tag=q('#arulProjectPowerPointBackup');if(!tag)return;
+    try{const arr=JSON.parse(tag.textContent||'[]');for(const x of arr){const exists=(await all(x.projectId)).some(r=>r.name===x.name&&r.size===x.size);if(exists)continue;const b=await (await fetch(x.data)).blob();await put({id:x.id||uid(),projectId:x.projectId,name:x.name,type:x.type,size:x.size,blob:b,updated:Date.now()});}}catch(e){}
+  }
+  function addGlobalButton(){
+    if(q('#pptExportTool'))return;const b=document.createElement('button');b.id='pptExportTool';b.className='ppt-global-tool';b.textContent='▣ Export Portfolio + Slides';b.title='Export your editable portfolio together with saved PowerPoint attachments';b.onclick=exportWithSlides;document.body.appendChild(b);
+  }
+  async function init(){await restoreEmbedded();addUI();addGlobalButton();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  window.AOProjectPowerPoints={exportWithSlides,refresh:()=>qa('#projects .project-ppt-area').forEach(a=>render(a.dataset.pptProject,a))};
+})();
+</script>
+</body>
 </html>
 <style id="arul-final-editor-css">
 #arulFinalBar{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#071522;color:#edf6ff;border-bottom:1px solid #244866;padding:7px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:12px Arial,sans-serif;box-shadow:0 3px 18px #0009}#arulFinalBar button,#arulFinalBar input,#arulFinalBar select{background:#0b1b2b;color:#fff;border:1px solid #315a78;border-radius:6px;padding:7px 9px}#arulFinalBar button{cursor:pointer;font-weight:700}.arulFinalTitle{color:#7ee6a6;font:700 12px Consolas,monospace}.arulFinalStatus{margin-left:auto;color:#91a6ba;font:11px Consolas,monospace}body.arulFinalEditing{padding-top:55px!important}body.arulFinalEditing [data-arul-final-edit="1"]:hover{outline:1px dashed #55a7ff;outline-offset:2px;cursor:text}#arulFinalLink{display:none;position:fixed;right:14px;bottom:14px;z-index:2147483646;width:min(390px,calc(100vw - 28px));background:#071522;color:#edf6ff;border:1px solid #315a78;border-radius:10px;padding:14px;box-shadow:0 20px 60px #000b;font:12px Arial,sans-serif}#arulFinalLink.show{display:block}#arulFinalLink input,#arulFinalLink select{width:100%;box-sizing:border-box;margin:5px 0 9px;background:#030a11;color:#fff;border:1px solid #244866;border-radius:6px;padding:8px}.af-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.af-actions{display:flex;gap:7px}.af-actions button{flex:1;padding:8px;background:#0b1b2b;color:#fff;border:1px solid #315a78;border-radius:6px}.af-actions .primary{background:#1677ff;border-color:#1677ff}

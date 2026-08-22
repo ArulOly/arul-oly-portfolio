@@ -226,13 +226,7 @@ body.ao-editing [data-ao-force-edit="true"]{
 .hero__socials .text-social-link{padding:0 4px;margin:0 14px 0 0;border:0;border-radius:0;background:transparent;font-family:var(--mono,monospace);font-size:13px}
 .profile-text-placeholder{min-height:320px;border:1px solid var(--line);border-radius:inherit;background:linear-gradient(145deg,#0d2030,#07131e);display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;white-space:pre-line;color:var(--accent);font-family:Consolas,monospace}
 .ghstats__text-card{min-height:180px;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);grid-column:1/-1}
-</style>
-<style id="arul-about-upload-css">
-.about__grid{align-items:stretch}.about__photo-upload{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.photo-upload-frame{width:min(100%,330px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:linear-gradient(145deg,#0a2c50,#0b62c7);border:2px solid #1677ff;border-radius:18px;box-shadow:0 18px 50px rgba(0,72,160,.28)}.photo-empty{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;cursor:pointer}.photo-plus{font-size:56px;line-height:1;color:#fff;font-weight:300}.photo-empty strong{font-size:17px}.photo-empty span{font-size:12px;color:#cfe6ff}.about-profile-image{width:100%;height:100%;object-fit:cover;display:block}.about-upload-btn{margin-top:12px;background:#0d55a8;color:#fff;border:1px solid #56aaff;border-radius:8px;padding:10px 14px;cursor:pointer}.about-upload-btn:hover{background:#1677ff}.photo-upload-frame.dragover{outline:3px solid #55a7ff;outline-offset:3px}
-#github-activity .gh-activity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.gh-activity-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.gh-activity-card h3{margin:0 0 6px}.gh-activity-meta{color:var(--muted);font-size:13px}.gh-activity-link{color:var(--accent2);font-family:"JetBrains Mono",monospace;font-size:13px}.gh-loading{color:var(--muted)}
-</style>
-
-</head>
+</style></head>
 <body>
 <nav aria-label="Portfolio sections" id="arul-section-navigator">
 <span class="label">$ portfolio --sections</span>
@@ -336,17 +330,9 @@ body.ao-editing [data-ao-force-edit="true"]{
 <p class="eyebrow">$ cat about.md</p>
 <h2 class="section__title">About <span class="text-accent">Me</span></h2>
 <div class="about__grid">
-<div class="about__photo about__photo-upload" data-aos="">
-  <div class="photo-frame photo-upload-frame" id="aboutPhotoFrame">
-    <div class="photo-empty" id="aboutPhotoEmpty">
-      <div class="photo-plus">＋</div>
-      <strong>Upload Your Picture</strong>
-      <span>Click to choose an image</span>
-    </div>
-    <img id="aboutPhoto" class="about-profile-image" alt="Arul Oly profile photo" hidden/>
-    <input id="aboutPhotoInput" type="file" accept="image/*" hidden/>
-  </div>
-  <button class="about-upload-btn" id="aboutPhotoButton" type="button">Upload / Change Picture</button>
+<div class="about__photo" data-aos="">
+<div class="photo-frame"><div class="profile-text-placeholder" data-editable="true">arul@portfolio:~$ whoami
+Arul Oly — IT &amp; Cybersecurity Student</div></div>
 </div>
 <div class="about__copy" data-aos="">
 <p>I’m a motivated IT student with a strong interest in information technology, networking, cybersecurity, AI, and digital innovation. I enjoy learning how systems work, solving technical problems, and turning ideas into practical digital solutions.</p>
@@ -599,15 +585,6 @@ body.ao-editing [data-ao-force-edit="true"]{
 <div class="ghstats__grid">
 <div class="ghstats__text-card">GitHub statistics are available from the GitHub profile link above. No external images are displayed.</div></div>
 <p class="ghstats__note">Stats refresh automatically — they're generated live by github-readme-stats, not hard-coded.</p>
-</div>
-</section>
-<!-- ============ GITHUB ACTIVITY ============ -->
-<section class="section section--alt" id="github-activity">
-<div class="container">
-<p class="eyebrow">$ curl github.com/ArulOly/activity</p>
-<h2 class="section__title">GitHub <span class="text-accent">Activity</span></h2>
-<p class="section__lede">Recent public activity and repositories from <a class="text-accent-soft" href="https://github.com/ArulOly" target="_blank" rel="noopener">github.com/ArulOly</a>.</p>
-<div class="gh-activity-grid" id="ghActivityGrid"><div class="gh-activity-card gh-loading">Loading GitHub activity…</div></div>
 </div>
 </section>
 <!-- ============ PROJECTS ============ -->
@@ -2475,33 +2452,7 @@ body.ao-editing #testimonials footer{outline:1px dashed rgba(76,156,255,.6)!impo
   }
   window.addEventListener('load',sanitize);
 })();
-</script>
-<script id="arul-final-v2-upgrades">
-(function(){
-const root=()=>document.querySelector('main')||document.body;
-function decodeEmbedded(){try{if(window.__ARUL_EMBEDDED_STATE__){return decodeURIComponent(escape(atob(window.__ARUL_EMBEDDED_STATE__)))}}catch(e){}return null}
-const embedded=decodeEmbedded();
-if(embedded){root().innerHTML=embedded}
-
-// About photo uploader: stored inside the portfolio HTML so it survives export.
-const frame=document.getElementById('aboutPhotoFrame'), empty=document.getElementById('aboutPhotoEmpty'), img=document.getElementById('aboutPhoto'), input=document.getElementById('aboutPhotoInput'), btn=document.getElementById('aboutPhotoButton');
-function photoSave(){try{const r=indexedDB.open('ArulOlyPortfolioDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('snapshots'))r.result.createObjectStore('snapshots')};r.onsuccess=()=>{const db=r.result,tx=db.transaction('snapshots','readwrite');tx.objectStore('snapshots').put({html:root().innerHTML,updated:new Date().toISOString()},'latest');};}catch(e){try{localStorage.setItem('ARUL_FINAL_PORTFOLIO_SNAPSHOT',JSON.stringify({html:root().innerHTML}))}catch(x){}}}
-function setPhoto(data){if(!img)return;img.src=data;img.hidden=false;if(empty)empty.hidden=true;photoSave()}
-function openPicker(){input&&input.click()}
-frame?.addEventListener('click',openPicker);btn?.addEventListener('click',openPicker);
-input?.addEventListener('change',()=>{const f=input.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f)});
-frame?.addEventListener('dragover',e=>{e.preventDefault();frame.classList.add('dragover')});frame?.addEventListener('dragleave',()=>frame.classList.remove('dragover'));frame?.addEventListener('drop',e=>{e.preventDefault();frame.classList.remove('dragover');const f=e.dataTransfer.files?.[0];if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f)});
-
-// Live public GitHub activity. No GitHub logo/image is inserted.
-async function githubActivity(){const box=document.getElementById('ghActivityGrid');if(!box)return;try{const [eventsRes,reposRes]=await Promise.all([fetch('https://api.github.com/users/ArulOly/events/public',{headers:{Accept:'application/vnd.github+json'}}),fetch('https://api.github.com/users/ArulOly/repos?sort=updated&per_page=6',{headers:{Accept:'application/vnd.github+json'}})]);if(!eventsRes.ok||!reposRes.ok)throw new Error('GitHub API unavailable');const events=await eventsRes.json(),repos=await reposRes.json();let html='';repos.slice(0,6).forEach(r=>{html+=`<article class="gh-activity-card"><h3>${String(r.name).replace(/</g,'&lt;')}</h3><p class="gh-activity-meta">${String(r.description||'Public GitHub repository.').replace(/</g,'&lt;')}</p><p class="gh-activity-meta">★ ${r.stargazers_count||0} · Forks ${r.forks_count||0}</p><a class="gh-activity-link" href="${r.html_url}" target="_blank" rel="noopener">Open repository ↗</a></article>`});events.slice(0,6).forEach(e=>{const repo=e.repo?.name||'GitHub';const type=e.type||'Activity';html+=`<article class="gh-activity-card"><h3>${type.replace(/([A-Z])/g,' $1').trim()}</h3><p class="gh-activity-meta">${repo}</p><p class="gh-activity-meta">Recent public activity on GitHub.</p><a class="gh-activity-link" href="https://github.com/${repo}" target="_blank" rel="noopener">View on GitHub ↗</a></article>`});box.innerHTML=html||'<div class="gh-activity-card">No recent public activity was returned.</div>'}catch(e){box.innerHTML='<div class="gh-activity-card"><h3>GitHub Activity</h3><p class="gh-activity-meta">Live activity could not be loaded right now.</p><a class="gh-activity-link" href="https://github.com/ArulOly" target="_blank" rel="noopener">Open GitHub profile ↗</a></div>'}}
-githubActivity();
-
-// Keep the reliable save system aware of photo/editor changes.
-root().addEventListener('input',()=>{try{const r=indexedDB.open('ArulOlyPortfolioDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('snapshots'))r.result.createObjectStore('snapshots')};r.onsuccess=()=>{const db=r.result,tx=db.transaction('snapshots','readwrite');tx.objectStore('snapshots').put({html:root().innerHTML,updated:new Date().toISOString()},'latest')}}catch(e){}},true);
-})();
-</script>
-
-</body>
+</script></body>
 </html>
 <style id="arul-final-editor-css">
 #arulFinalBar{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#071522;color:#edf6ff;border-bottom:1px solid #244866;padding:7px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:12px Arial,sans-serif;box-shadow:0 3px 18px #0009}#arulFinalBar button,#arulFinalBar input,#arulFinalBar select{background:#0b1b2b;color:#fff;border:1px solid #315a78;border-radius:6px;padding:7px 9px}#arulFinalBar button{cursor:pointer;font-weight:700}.arulFinalTitle{color:#7ee6a6;font:700 12px Consolas,monospace}.arulFinalStatus{margin-left:auto;color:#91a6ba;font:11px Consolas,monospace}body.arulFinalEditing{padding-top:55px!important}body.arulFinalEditing [data-arul-final-edit="1"]:hover{outline:1px dashed #55a7ff;outline-offset:2px;cursor:text}#arulFinalLink{display:none;position:fixed;right:14px;bottom:14px;z-index:2147483646;width:min(390px,calc(100vw - 28px));background:#071522;color:#edf6ff;border:1px solid #315a78;border-radius:10px;padding:14px;box-shadow:0 20px 60px #000b;font:12px Arial,sans-serif}#arulFinalLink.show{display:block}#arulFinalLink input,#arulFinalLink select{width:100%;box-sizing:border-box;margin:5px 0 9px;background:#030a11;color:#fff;border:1px solid #244866;border-radius:6px;padding:8px}.af-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.af-actions{display:flex;gap:7px}.af-actions button{flex:1;padding:8px;background:#0b1b2b;color:#fff;border:1px solid #315a78;border-radius:6px}.af-actions .primary{background:#1677ff;border-color:#1677ff}
@@ -2513,12 +2464,12 @@ root().addEventListener('input',()=>{try{const r=indexedDB.open('ArulOlyPortfoli
 const root=()=>document.querySelector('main')||document.body;const KEY='ARUL_FINAL_PORTFOLIO_SNAPSHOT';let edit=false,sel=null,timer;
 const $=id=>document.getElementById(id), stat=x=>$('afStatus').textContent=x;
 function mark(){root().querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,strong,b,em,i,a,li,label,small,figcaption,blockquote,footer,div').forEach(e=>{if(e.closest('#arulFinalBar,#arulFinalLink,#portfolioCMS'))return;if(e.textContent.trim())e.dataset.arulFinalEdit='1'})}
-async function save(){const html=root().innerHTML;let ok=false;try{localStorage.setItem(KEY,JSON.stringify({html:html,updated:new Date().toISOString()}));ok=true}catch(e){}try{const r=indexedDB.open('ArulOlyPortfolioDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('snapshots'))r.result.createObjectStore('snapshots')};r.onsuccess=()=>{const db=r.result,tx=db.transaction('snapshots','readwrite');tx.objectStore('snapshots').put({html:html,updated:new Date().toISOString()},'latest');tx.oncomplete=()=>{stat('✓ Everything saved securely');};tx.onerror=()=>{stat(ok?'✓ Saved in browser storage':'✓ Saved in browser session');};};r.onerror=()=>{stat(ok?'✓ Everything saved':'✓ Saved in browser session')};}catch(e){stat(ok?'✓ Everything saved':'✓ Saved in browser session')}}
-async function restore(){try{let d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.html){root().innerHTML=d.html;return}}catch(e){}try{const r=indexedDB.open('ArulOlyPortfolioDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('snapshots'))r.result.createObjectStore('snapshots')};r.onsuccess=()=>{const db=r.result,tx=db.transaction('snapshots','readonly'),req=tx.objectStore('snapshots').get('latest');req.onsuccess=()=>{if(req.result&&req.result.html){root().innerHTML=req.result.html;mark();if(edit)root().querySelectorAll('[data-arul-final-edit="1"]').forEach(e=>e.contentEditable='true')}}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({html:root().innerHTML}));stat('✓ Everything saved')}catch(e){stat('Save failed')}}
+function restore(){try{let d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){root().innerHTML=d.html}}catch(e){}}
 function toggle(){mark();edit=!edit;root().querySelectorAll('[data-arul-final-edit="1"]').forEach(e=>e.contentEditable=edit?'true':'false');document.body.classList.toggle('arulFinalEditing',edit);$('afEdit').textContent=edit?'✓ Editing Enabled':'Enable Full Editing';stat(edit?'Click any text, card, author or section and type':'Editing off')}
 function queue(){clearTimeout(timer);timer=setTimeout(save,250);stat('Saving...')}
 $('afEdit').onclick=toggle;$('afSave').onclick=save;$('afReset').onclick=()=>{if(confirm('Reset saved edits?')){localStorage.removeItem(KEY);location.reload()}};
-$('afExport').onclick=async()=>{await save();let c=document.documentElement.cloneNode(true);let state=c.querySelector('main')?.innerHTML||'';c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));c.querySelectorAll('[data-arul-final-edit]').forEach(e=>e.removeAttribute('data-arul-final-edit'));let enc=btoa(unescape(encodeURIComponent(state)));let boot=c.ownerDocument.createElement('script');boot.textContent="window.__ARUL_EMBEDDED_STATE__='"+enc+"';";c.querySelector('head').appendChild(boot);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+c.outerHTML],{type:'text/html'}));a.download='Arul_Oly_Portfolio_FINAL_EDITABLE.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);stat('✓ Editable HTML exported — changes embedded')};
+$('afExport').onclick=()=>{save();let c=document.documentElement.cloneNode(true);c.querySelectorAll('[data-arul-final-edit]').forEach(e=>e.removeAttribute('data-arul-final-edit'));c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+c.outerHTML],{type:'text/html'}));a.download='Arul_Oly_Portfolio_FULLY_WORKING.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);stat('✓ HTML exported with editor + CLI')};
 root().addEventListener('click',e=>{if(edit){let x=e.target.closest('[data-arul-final-edit="1"]');if(x)sel=x}},true);root().addEventListener('input',()=>{if(edit)queue()},true);window.addEventListener('beforeunload',save);
 $('afLink').onclick=()=>{$('arulFinalLink').classList.toggle('show');if(sel){let a=sel.closest('a');if(a)$('afUrl').value=a.getAttribute('href')||''}};$('afClose').onclick=()=>$('arulFinalLink').classList.remove('show');
 $('afApply').onclick=()=>{if(!sel)return;let a=sel.closest('a');if(!a){a=document.createElement('a');a.textContent=sel.textContent;sel.innerHTML='';sel.appendChild(a)}a.href=$('afUrl').value.trim();a.target=$('afTarget').value;a.rel='noopener';queue()};$('afAdd').onclick=()=>{let url=$('afUrl').value.trim(),txt=$('afText').value.trim()||url;if(!url)return;let a=document.createElement('a');a.href=url;a.target=$('afTarget').value;a.rel='noopener';a.textContent=txt;(sel||root()).appendChild(a);queue()};

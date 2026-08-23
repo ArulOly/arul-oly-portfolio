@@ -259,23 +259,71 @@ body.ao-editing [data-ao-force-edit="true"]{
 .ppt-global-tool{position:fixed;right:18px;top:78px;z-index:9998;background:#071522;color:#fff;border:1px solid #1677ff;border-radius:7px;padding:8px 11px;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer;box-shadow:0 10px 30px #0008}
 .ppt-global-tool:hover{background:#0d2940}
 </style>
-\n<style id="v4-plus-ppt-editor-css">
-/* V4+ additions: PowerPoint presentation area + editor enhancements only. */
-.project-ppt-area{margin-top:16px!important;padding:14px!important;border:1px solid #214c70!important;border-radius:10px!important;background:linear-gradient(180deg,rgba(7,24,38,.96),rgba(3,12,20,.96))!important}
-.project-ppt-title{font-size:12px!important;letter-spacing:.06em!important}
-.project-ppt-drop{min-height:72px!important;display:grid!important;place-items:center!important;border:1px dashed #3674a5!important;background:#061522!important;border-radius:9px!important}
-.project-ppt-drop strong{color:#dcecff}.project-ppt-drop small{color:#7895ad}
-.project-ppt-file{box-shadow:0 4px 16px rgba(0,0,0,.14)}
-.ppt-share-note{margin-top:8px;font-size:10px;color:#7694ad;line-height:1.5}
-.ppt-global-tool{right:20px!important;bottom:72px!important}
-#v4PlusEditorToggle{position:fixed;right:20px;bottom:20px;z-index:100001;border:1px solid #2f80ed;background:#0a2944;color:#fff;border-radius:8px;padding:10px 13px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-#v4PlusEditor{position:fixed;right:20px;top:86px;z-index:100000;width:360px;max-height:calc(100vh - 120px);overflow:auto;display:none;background:#06121d;color:#e7f0f8;border:1px solid #285272;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);font:12px Inter,system-ui,sans-serif}
-#v4PlusEditor.open{display:block}#v4PlusEditor *{box-sizing:border-box}
-.v4pe-head{padding:14px;border-bottom:1px solid #1b3950;position:sticky;top:0;background:#06121d;z-index:2}.v4pe-head b{font-size:15px}.v4pe-body{padding:12px}.v4pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.v4pe-label{display:grid;gap:4px;color:#91a9bd;font-size:10px}.v4pe-input,.v4pe-select,.v4pe-textarea{width:100%;background:#030b12;color:#edf6ff;border:1px solid #234760;border-radius:6px;padding:7px}.v4pe-textarea{min-height:95px;resize:vertical;font-family:Consolas,monospace;font-size:10px}.v4pe-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.v4pe-btn{border:1px solid #285272;background:#0a2032;color:#dcecff;border-radius:6px;padding:7px 9px;cursor:pointer}.v4pe-btn:hover{border-color:#2f80ed;background:#0b2942}.v4pe-btn.danger{border-color:#713b45}.v4pe-status{margin:8px 0;color:#71d6aa;min-height:16px}.v4pe-divider{border-top:1px solid #1b3950;margin:12px 0}.v4pe-help{color:#7895ad;line-height:1.5}.v4pe-selected{outline:2px dashed #2f80ed!important;outline-offset:3px!important}
-.v4pe-list{display:grid;gap:5px;margin-top:8px}.v4pe-list button{text-align:left}
-/* Remove visible brand logos while retaining ordinary portfolio photos/media. */
-.hero__socials img.brand-logo,.social-pill img.brand-logo{display:none!important}.hero__socials .social-icon:has(img.brand-logo),.social-pill:has(img.brand-logo){display:none!important}
+
+<style id="v4-project-editor-upgrade">
+/* V4-preserving upgrades: collapsible sections/cards + neater PowerPoint manager */
+.ao-collapse-control{
+  position:absolute;right:10px;top:10px;z-index:5;
+  border:1px solid #315a78;background:#071522;color:#b9dcff;
+  border-radius:6px;padding:5px 8px;font:700 11px Consolas,monospace;cursor:pointer;
+}
+.section.ao-collapsible{position:relative}
+.section.ao-collapsed .container>*:not(.eyebrow):not(.section__title):not(.ao-section-tools){display:none!important}
+.section.ao-collapsed .container{min-height:62px}
+.project-card.ao-collapsible{position:relative}
+.project-card.ao-collapsed>*:not(.project-card__top):not(.ao-card-tools){display:none!important}
+.project-card.ao-collapsed{min-height:82px}
+.ao-section-tools{position:absolute;right:12px;top:10px;z-index:5;display:flex;gap:5px}
+.ao-card-tools{position:absolute;right:10px;top:10px;z-index:6;display:flex;gap:5px}
+.ao-collapse-control:hover{border-color:#1677ff;color:#fff}
+.project-ppt-area{
+  margin-top:16px!important;padding:13px!important;
+  border:1px solid #234d6d!important;border-radius:10px!important;
+  background:linear-gradient(180deg,rgba(7,22,34,.92),rgba(3,11,18,.92))!important;
+}
+.project-ppt-title{font-size:11px!important}
+.project-ppt-drop{
+  min-height:58px;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;border-style:dashed!important;
+}
+.project-ppt-drop span{line-height:1.55}
+.project-ppt-list{max-height:240px;overflow:auto;padding-right:2px}
+.project-ppt-file{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center!important}
+.project-ppt-action{cursor:pointer!important}
+.ppt-share-note{
+  margin-top:8px;padding:7px 9px;border-left:2px solid #1677ff;
+  color:#91a6ba;font-size:10px;line-height:1.45
+}
+#pptExportTool{
+  position:fixed;right:18px;bottom:72px;z-index:10003;
+  background:#0b1b2b!important;color:#dcecff!important;border:1px solid #315a78!important;
+  border-radius:8px!important;padding:9px 12px!important;font:700 11px Consolas,monospace!important;
+}
+#aoPowerPointManager{
+  margin:10px 0;padding:12px;border:1px solid #244866;border-radius:10px;background:#071522;
+}
+#aoPowerPointManager h4{margin:0 0 5px;color:#7dbfff}
+#aoPowerPointManager p{margin:0;color:#91a6ba;font-size:11px;line-height:1.5}
+#aoPowerPointManager button{
+  margin-top:8px;background:#0b1b2b;color:#fff;border:1px solid #315a78;
+  border-radius:6px;padding:7px 10px;cursor:pointer
+}
+/* Extra editor controls */
+#aoExtremePanel{position:fixed;left:18px;top:62px;width:min(420px,calc(100vw - 36px));max-height:82vh;overflow:auto;
+ z-index:10004;background:#071522;color:#edf6ff;border:1px solid #244866;border-radius:12px;
+ box-shadow:0 20px 70px #000b;padding:14px;display:none}
+#aoExtremePanel.open{display:block}
+#aoExtremePanel .xgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#aoExtremePanel input,#aoExtremePanel select,#aoExtremePanel textarea{
+ width:100%;box-sizing:border-box;background:#030a11;color:#fff;border:1px solid #315a78;border-radius:6px;padding:7px}
+#aoExtremePanel label{font-size:10px;color:#91a6ba;display:grid;gap:4px}
+#aoExtremePanel button{background:#0b1b2b;color:#fff;border:1px solid #315a78;border-radius:6px;padding:7px;cursor:pointer}
+#aoExtremePanel button.primary{background:#1677ff;border-color:#1677ff}
+#aoExtremePanel .wide{grid-column:1/-1}
+.ao-extreme-selected{outline:2px dashed #55a7ff!important;outline-offset:3px!important}
 </style>
+
+<style id="no-logo-visuals">[data-logo="true"],img.logo,img[class*="logo" i]{display:none!important}</style>
 </head>
 <body>
 <nav aria-label="Portfolio sections" id="arul-section-navigator">
@@ -1188,7 +1236,7 @@ function load(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.fields)
 function renderLinks(){const box=$('#linkList');box.innerHTML='';state.links.forEach((x,i)=>{const d=document.createElement('div');d.className='editor-item';d.innerHTML='<strong>'+esc(x.label||'Profile')+'</strong><small>'+esc(x.url||'')+'</small><button data-i="'+i+'" class="linkEdit">Edit</button><button data-i="'+i+'" class="delete linkDelete">Delete</button>';box.appendChild(d)});$$('.linkEdit').forEach(b=>b.onclick=()=>editLink(+b.dataset.i));$$('.linkDelete').forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.i,1);renderLinks()})}
 function editLink(i){const x=state.links[i]||{label:'New Profile',url:'https://',icon:'★'};const label=prompt('Profile / logo name:',x.label);if(label===null)return;const url=prompt('Profile URL:',x.url);if(url===null)return;const icon=prompt('Logo text / initials / emoji:',x.icon||'★');if(icon===null)return;state.links[i]={label,url,icon};renderLinks();syncLinks()}
 function brandIcon(url,label){const u=(url||'').toLowerCase();if(u.includes('linkedin.com'))return 'https://cdn.simpleicons.org/linkedin/FFFFFF';if(u.includes('github.com'))return 'https://cdn.simpleicons.org/github/FFFFFF';if(u.includes('credly.com'))return 'https://cdn.simpleicons.org/credly/FFFFFF';if(u.includes('drive.google.com'))return 'https://cdn.simpleicons.org/googledrive/FFFFFF';if(u.includes('hackthebox.com'))return 'https://cdn.simpleicons.org/hackthebox/FFFFFF';if(u.includes('tryhackme.com'))return 'https://cdn.simpleicons.org/tryhackme/FFFFFF';return '';}
-function syncLinks(){const existing=$$('#social .editable-link');state.links.forEach((x,i)=>{let a=existing[i];const icon=brandIcon(x.url,x.label);if(a){a.href=x.url;const label=a.querySelector('span:last-child');if(label)label.textContent=x.label;let img=a.querySelector('.brand-logo');if(icon){if(!img){img=document.createElement('img');img.className='brand-logo';img.alt='';a.insertBefore(img,label||null)}img.src=icon}else if(img)img.remove()}else{const g=$('#social .social-category__grid');if(g){a=document.createElement('a');a.className='social-pill editable-link';a.target='_blank';a.innerHTML=(icon?'':'<span class="editable-icon"></span>')+'<span></span>';a.href=x.url;const label=a.querySelector('span:last-child');label.textContent=x.label;if(icon)a.querySelector('.brand-logo').src=icon;else a.querySelector('.editable-icon').textContent=x.icon;g.appendChild(a)}}});}
+function syncLinks(){const existing=$$('#social .editable-link');state.links.forEach((x,i)=>{let a=existing[i];const icon=brandIcon(x.url,x.label);if(a){a.href=x.url;const label=a.querySelector('span:last-child');if(label)label.textContent=x.label;let img=a.querySelector('.brand-logo');if(icon){if(!img){img=document.createElement('img');img.className='brand-logo';img.alt='';a.insertBefore(img,label||null)}img.src=icon}else if(img)img.remove()}else{const g=$('#social .social-category__grid');if(g){a=document.createElement('a');a.className='social-pill editable-link';a.target='_blank';a.innerHTML=(icon?'<img class="brand-logo" alt="">':'<span class="editable-icon"></span>')+'<span></span>';a.href=x.url;const label=a.querySelector('span:last-child');label.textContent=x.label;if(icon)a.querySelector('.brand-logo').src=icon;else a.querySelector('.editable-icon').textContent=x.icon;g.appendChild(a)}}});}
 function renderCollection(type){const box=$('#'+(type==='projects'?'projectList':type==='notes'?'noteList':'recommendationList'));box.innerHTML='';const arr=state[type]||[];arr.forEach((x,i)=>{const d=document.createElement('div');d.className='editor-item';d.innerHTML='<strong>'+esc(x.title||x.author||'Item')+'</strong><small>'+esc(x.description||x.text||'')+'</small><button data-i="'+i+'" class="colEdit">Edit</button><button data-i="'+i+'" class="delete colDelete">Delete</button>';box.appendChild(d)});box.querySelectorAll('.colEdit').forEach(b=>b.onclick=()=>editCollection(type,+b.dataset.i));box.querySelectorAll('.colDelete').forEach(b=>b.onclick=()=>{state[type].splice(+b.dataset.i,1);renderCollection(type);syncCollections()})}
 function editCollection(type,i){const x=state[type][i]||{};let title=prompt(type==='recommendations'?'Author / Name:':'Title:',x.title||x.author||'');if(title===null)return;let desc=prompt(type==='recommendations'?'Recommendation:':'Description:',x.description||x.text||'');if(desc===null)return;state[type][i]=type==='recommendations'?{author:title,text:desc}:{title,description:desc};renderCollection(type);syncCollections()}
 function syncCollections(){
@@ -2615,7 +2663,7 @@ restore().then(github);
       if(card.querySelector('.project-ppt-area'))return;
       const area=document.createElement('div');area.className='project-ppt-area';area.dataset.pptProject=id;
       area.innerHTML=`<div class="project-ppt-title"><span>▣ POWERPOINT SLIDES</span><span class="project-ppt-count"></span></div>
-        <label class="project-ppt-drop"><input type="file" class="ppt-file-input" accept=".ppt,.pptx,.pptm,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"><span>＋ Add PowerPoint from device<br><small>Click or drag & drop .PPT / .PPTX here</small></span></label>
+        <label class="project-ppt-drop"><input type="file" class="ppt-file-input" accept=".ppt,.pptx,.pptm,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"><span>＋ Upload PowerPoint from this device<br><small>Click or drag & drop .PPT / .PPTX / .PPTM here</small></span></label>
         <div class="project-ppt-list"><div class="project-ppt-empty">No PowerPoint attached yet.</div></div>`;
       card.appendChild(area);
       const drop=q('.project-ppt-drop',area), input=q('.ppt-file-input',area);
@@ -2687,81 +2735,131 @@ restore().then(github);
   window.AOProjectPowerPoints={exportWithSlides,refresh:()=>qa('#projects .project-ppt-area').forEach(a=>render(a.dataset.pptProject,a))};
 })();
 </script>
-\n<button id="v4PlusEditorToggle" type="button">✦ Portfolio Editor Pro</button>
-<aside id="v4PlusEditor" aria-label="Portfolio Editor Pro">
-  <div class="v4pe-head"><b>Portfolio Editor Pro</b><div class="v4pe-help">Select something on the portfolio, then edit it here. Changes can be saved and exported with your PowerPoint attachments.</div></div>
-  <div class="v4pe-body">
-    <div class="v4pe-status" id="v4peStatus">Ready — select an element.</div>
-    <div class="v4pe-row">
-      <button class="v4pe-btn" id="v4peEdit">Edit Text</button><button class="v4pe-btn" id="v4peLink">Edit Link</button>
-      <button class="v4pe-btn" id="v4peDuplicate">Duplicate</button><button class="v4pe-btn danger" id="v4peDelete">Remove</button>
-    </div>
-    <div class="v4pe-row"><button class="v4pe-btn" id="v4peUp">Move Up</button><button class="v4pe-btn" id="v4peDown">Move Down</button><button class="v4pe-btn" id="v4peHide">Hide/Show</button></div>
-    <div class="v4pe-divider"></div>
-    <div class="v4pe-grid">
-      <label class="v4pe-label">Font<select id="v4peFont" class="v4pe-select"><option value="">Default</option><option>Inter</option><option>Arial</option><option>Verdana</option><option>Georgia</option><option>Courier New</option><option>Times New Roman</option></select></label>
-      <label class="v4pe-label">Size (px)<input id="v4peSize" class="v4pe-input" type="number" min="8" max="120"></label>
-      <label class="v4pe-label">Text colour<input id="v4peColor" class="v4pe-input" type="color" value="#ffffff"></label>
-      <label class="v4pe-label">Background<input id="v4peBg" class="v4pe-input" type="color" value="#06121d"></label>
-      <label class="v4pe-label">Padding<input id="v4pePad" class="v4pe-input" placeholder="12px"></label>
-      <label class="v4pe-label">Radius<input id="v4peRadius" class="v4pe-input" placeholder="8px"></label>
-      <label class="v4pe-label">Width<input id="v4peWidth" class="v4pe-input" placeholder="auto / 50% / 400px"></label>
-      <label class="v4pe-label">Opacity<input id="v4peOpacity" class="v4pe-input" type="number" min="0" max="1" step="0.05" placeholder="1"></label>
-    </div>
-    <div class="v4pe-row"><button class="v4pe-btn" id="v4peBold">Bold</button><button class="v4pe-btn" id="v4peItalic">Italic</button><button class="v4pe-btn" id="v4peCenter">Center</button><button class="v4pe-btn" id="v4peLeft">Left</button></div>
-    <div class="v4pe-divider"></div>
-    <div class="v4pe-row"><button class="v4pe-btn" id="v4peAddSection">＋ Add Section</button><button class="v4pe-btn" id="v4peAddCard">＋ Add Card</button></div>
-    <div class="v4pe-row"><button class="v4pe-btn" id="v4peSave">💾 Save Everything</button><button class="v4pe-btn" id="v4peExport">▣ Shareable Export</button></div>
-    <div class="v4pe-divider"></div>
-    <label class="v4pe-label">Selected element HTML (advanced)<textarea id="v4peHTML" class="v4pe-textarea" placeholder="Select an element to inspect/edit its HTML"></textarea></label>
-    <div class="v4pe-row"><button class="v4pe-btn" id="v4peApplyHTML">Apply HTML</button><button class="v4pe-btn" id="v4peReset">Clear Selection</button></div>
-    <div class="v4pe-divider"></div>
-    <div class="v4pe-help"><b>PowerPoint sharing:</b> upload presentations inside a project card. Use <b>Shareable Export</b> to create a new HTML file containing the uploaded PowerPoints, so someone opening the exported HTML can download/open those presentations without needing your browser's local database.</div>
-  </div>
-</aside>
-\n<script id="v4-plus-editor-js">
+
+<script id="ao-ppt-neat-share-upgrade">
 (()=>{
-'use strict';
-const $=id=>document.getElementById(id), root=()=>document.querySelector('#home');
-let selected=null, hidden=false;
-const STORE='ArulOlyPortfolioV4PlusState';
-const status=m=>{const x=$('v4peStatus');if(x){x.textContent=m;setTimeout(()=>{if(x.textContent===m)x.textContent='Ready — select an element.'},2400)}};
-function valid(el){return el&&root()&&root().contains(el)&&!el.closest('#v4PlusEditor')&&!el.closest('.project-ppt-area')}
-function select(el){if(!valid(el))return;document.querySelectorAll('.v4pe-selected').forEach(x=>x.classList.remove('v4pe-selected'));selected=el;selected.classList.add('v4pe-selected');$('v4peHTML').value=selected.outerHTML;status('Selected: <'+selected.tagName.toLowerCase()+'>');}
-function snapshot(){try{sessionStorage.setItem('v4peUndo',root().innerHTML)}catch(e){}}
-function save(){try{localStorage.setItem(STORE,root().innerHTML);localStorage.setItem(STORE+'Time',new Date().toISOString());status('✓ Portfolio content saved');}catch(e){status('Save failed — use Shareable Export as a backup.')}}
-async function restore(){try{const h=localStorage.getItem(STORE);if(h&&root()){root().innerHTML=h;status('✓ Saved portfolio restored')}}catch(e){}}
-function apply(prop,val){if(!valid(selected))return; snapshot(); selected.style[prop]=val; $('v4peHTML').value=selected.outerHTML; save();}
-root().addEventListener('click',e=>{if($('v4PlusEditor').contains(e.target)||e.target.id==='v4PlusEditorToggle')return;if(e.target.closest('.project-ppt-area'))return;select(e.target)},true);
-$('v4PlusEditorToggle').onclick=()=>{$('v4PlusEditor').classList.toggle('open');$('v4PlusEditorToggle').textContent=$('v4PlusEditor').classList.contains('open')?'× Close Editor':'✦ Portfolio Editor Pro'};
-$('v4peEdit').onclick=()=>{if(!valid(selected))return status('Select text first.');selected.contentEditable='true';selected.focus();status('Direct editing enabled — type directly into the selected element.');};
-$('v4peLink').onclick=()=>{if(!valid(selected))return status('Select a link or text element first.');let a=selected.tagName==='A'?selected:selected.querySelector('a');if(!a){selected.innerHTML='<a href="https://example.com" target="_blank">'+selected.textContent+'</a>';a=selected.querySelector('a')}const u=prompt('Link URL:',a.href);if(u){a.href=u;save();$('v4peHTML').value=selected.outerHTML;}};
-$('v4peDuplicate').onclick=()=>{if(!valid(selected))return status('Select an element first.');snapshot();const c=selected.cloneNode(true);selected.after(c);select(c);save()};
-$('v4peDelete').onclick=()=>{if(!valid(selected))return;if(!confirm('Remove this selected element?'))return;snapshot();selected.remove();selected=null;save();status('✓ Element removed')};
-$('v4peUp').onclick=()=>{if(!valid(selected)||!selected.previousElementSibling)return; snapshot();selected.parentNode.insertBefore(selected,selected.previousElementSibling);save()};
-$('v4peDown').onclick=()=>{if(!valid(selected)||!selected.nextElementSibling)return;snapshot();selected.parentNode.insertBefore(selected.nextElementSibling,selected);save()};
-$('v4peHide').onclick=()=>{if(!valid(selected))return;snapshot();selected.hidden=!selected.hidden;save()};
-$('v4peFont').onchange=e=>apply('fontFamily',e.target.value);
-$('v4peSize').onchange=e=>apply('fontSize',e.target.value?e.target.value+'px':'');
-$('v4peColor').oninput=e=>apply('color',e.target.value);
-$('v4peBg').oninput=e=>apply('backgroundColor',e.target.value);
-$('v4pePad').onchange=e=>apply('padding',e.target.value);
-$('v4peRadius').onchange=e=>apply('borderRadius',e.target.value);
-$('v4peWidth').onchange=e=>apply('width',e.target.value);
-$('v4peOpacity').onchange=e=>apply('opacity',e.target.value);
-$('v4peBold').onclick=()=>apply('fontWeight',selected?.style.fontWeight==='700'?'':'700');
-$('v4peItalic').onclick=()=>apply('fontStyle',selected?.style.fontStyle==='italic'?'':'italic');
-$('v4peCenter').onclick=()=>apply('textAlign','center'); $('v4peLeft').onclick=()=>apply('textAlign','left');
-$('v4peAddSection').onclick=()=>{snapshot();const s=document.createElement('section');s.className='section';s.contentEditable='true';s.innerHTML='<div class="container"><div class="section__eyebrow">$ ./CUSTOM</div><h2 class="section__title">New Section</h2><p class="section__lede">Click here to edit this section.</p></div>';root().appendChild(s);select(s);save()};
-$('v4peAddCard').onclick=()=>{snapshot();let host=root().querySelector('#projects .projects__grid')||root();const c=document.createElement('article');c.className='project-card';c.contentEditable='true';c.innerHTML='<div class="project-card__top"><span class="project-card__icon">◆</span></div><h3>New Project</h3><p>Describe your project here.</p><div class="project-card__tags"><span>Project</span></div>';host.appendChild(c);select(c);save();if(window.AOProjectPowerPoints)window.AOProjectPowerPoints.refresh()};
-$('v4peApplyHTML').onclick=()=>{if(!valid(selected))return;try{const t=document.createElement('template');t.innerHTML=$('v4peHTML').value.trim();const n=t.content.firstElementChild;if(!n)throw 0;selected.replaceWith(n);select(n);save();}catch(e){status('Invalid HTML')}};
-$('v4peReset').onclick=()=>{document.querySelectorAll('.v4pe-selected').forEach(x=>x.classList.remove('v4pe-selected'));selected=null;$('v4peHTML').value='';status('Selection cleared')};
-$('v4peSave').onclick=save;
-$('v4peExport').onclick=()=>{if(window.AOProjectPowerPoints?.exportWithSlides){window.AOProjectPowerPoints.exportWithSlides()}else{status('Export tool is still loading — try again in a moment.')}};
-window.addEventListener('beforeunload',save);
-setTimeout(restore,650);
+ const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+ function decorate(){
+   qa('.project-ppt-area').forEach(area=>{
+     if(!q('.ppt-share-note',area)){
+       const n=document.createElement('div');n.className='ppt-share-note';
+       n.textContent='For sharing: use “Export Portfolio + Slides”. The exported HTML contains the attached PowerPoint files so the recipient can save/open the original presentations.';
+       area.appendChild(n);
+     }
+   });
+ }
+ function enhanceExportButton(){
+   const b=q('#pptExportTool'); if(b) b.title='Creates a portable HTML copy containing your portfolio and attached PowerPoint files.';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(decorate,500);setTimeout(enhanceExportButton,700)});
+ else {setTimeout(decorate,500);setTimeout(enhanceExportButton,700)}
+ window.addEventListener('load',decorate);
 })();
 </script>
+
+
+<script id="ao-collapse-and-extreme-editor">
+(()=>{
+'use strict';
+const root=()=>document.querySelector('main')||document.body;
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const SAVE='ARUL_FINAL_PORTFOLIO_SNAPSHOT';
+let selected=null, timer=null;
+
+function queueSave(){
+ clearTimeout(timer);
+ timer=setTimeout(()=>{
+   try{
+     const payload={html:root().innerHTML,updated:new Date().toISOString()};
+     localStorage.setItem(SAVE,JSON.stringify(payload));
+   }catch(e){}
+ },180);
+}
+
+function addCollapseControl(el,type){
+ if(el.querySelector(':scope > .ao-collapse-control')) return;
+ const b=document.createElement('button');
+ b.type='button';b.className='ao-collapse-control';b.textContent='↕';
+ b.title='Expand / collapse '+type;
+ b.onclick=(e)=>{
+   e.stopPropagation();
+   el.classList.toggle('ao-collapsed');
+   b.textContent=el.classList.contains('ao-collapsed')?'＋':'↕';
+   queueSave();
+ };
+ el.classList.add('ao-collapsible');
+ el.appendChild(b);
+}
+function decorate(){
+ qa('main .section').forEach(s=>addCollapseControl(s,'section'));
+ qa('main .project-card, main .cert-card, main .teaching-card, main .achieve-card, main .gallery-item, main .blog-card')
+   .forEach(c=>addCollapseControl(c,'card'));
+}
+decorate();
+new MutationObserver(decorate).observe(root(),{childList:true,subtree:true});
+
+/* Advanced editor — additive only. */
+function openPanel(){
+ let p=q('#aoExtremePanel');
+ if(p){p.classList.toggle('open');return}
+ p=document.createElement('div');p.id='aoExtremePanel';
+ p.innerHTML=`
+ <h3 style="margin:0 0 5px">✦ Extreme Portfolio Editor</h3>
+ <div style="color:#91a6ba;font-size:11px;margin-bottom:10px">Select an element while editing. Changes are saved automatically.</div>
+ <div class="xgrid">
+  <label>Font<select id="xFont"><option value="">Default</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Times New Roman</option></select></label>
+  <label>Size<input id="xSize" type="number" min="8" max="120" placeholder="px"></label>
+  <label>Text colour<input id="xColor" type="color" value="#ffffff"></label>
+  <label>Background<input id="xBg" type="color" value="#071522"></label>
+  <label>Padding<input id="xPad" type="number" min="0" max="200" placeholder="px"></label>
+  <label>Radius<input id="xRad" type="number" min="0" max="100" placeholder="px"></label>
+  <label>Width<input id="xWidth" placeholder="auto / 50% / 400px"></label>
+  <label>Height<input id="xHeight" placeholder="auto / 300px"></label>
+  <button id="xBold">Bold</button><button id="xItalic">Italic</button>
+  <button id="xUp">Move Up</button><button id="xDown">Move Down</button>
+  <button id="xDup">Duplicate</button><button id="xDel">Delete</button>
+  <button id="xCollapse">Collapse / Expand</button><button id="xSave" class="primary">Save Everything</button>
+  <button id="xAddSection" class="wide">＋ Add Custom Section</button>
+  <button id="xAddCard" class="wide">＋ Add Custom Card</button>
+ </div>
+ <div id="xStatus" style="margin-top:9px;color:#7ee6a6;font:10px Consolas,monospace">No element selected.</div>`;
+ document.body.appendChild(p);p.classList.add('open');
+
+ const set=(prop,val)=>{if(!selected)return;selected.style[prop]=val;queueSave();status('Changed '+prop)};
+ const status=t=>q('#xStatus',p).textContent=t;
+ const sel=(el)=>{if(!el||el.closest('#aoExtremePanel,#arulFinalBar,#arulFinalLink,#portfolioCMS,#arulStudio'))return;selected=el;qa('.ao-extreme-selected').forEach(x=>x.classList.remove('ao-extreme-selected'));el.classList.add('ao-extreme-selected');status('Selected '+el.tagName.toLowerCase()+(el.className?'.'+String(el.className).split(' ')[0]:''))};
+ document.addEventListener('click',e=>{if(document.body.classList.contains('arulFinalEditing'))sel(e.target)},true);
+ q('#xFont',p).onchange=e=>set('fontFamily',e.target.value);
+ q('#xSize',p).onchange=e=>set('fontSize',e.target.value+'px');
+ q('#xColor',p).oninput=e=>set('color',e.target.value);
+ q('#xBg',p).oninput=e=>set('backgroundColor',e.target.value);
+ q('#xPad',p).onchange=e=>set('padding',e.target.value+'px');
+ q('#xRad',p).onchange=e=>set('borderRadius',e.target.value+'px');
+ q('#xWidth',p).onchange=e=>set('width',e.target.value);
+ q('#xHeight',p).onchange=e=>set('height',e.target.value);
+ q('#xBold',p).onclick=()=>set('fontWeight',selected?.style.fontWeight==='700'?'400':'700');
+ q('#xItalic',p).onclick=()=>set('fontStyle',selected?.style.fontStyle==='italic'?'normal':'italic');
+ q('#xUp',p).onclick=()=>{if(selected?.previousElementSibling){selected.parentNode.insertBefore(selected,selected.previousElementSibling);queueSave();status('Moved up')}};
+ q('#xDown',p).onclick=()=>{if(selected?.nextElementSibling){selected.parentNode.insertBefore(selected.nextElementSibling,selected);queueSave();status('Moved down')}};
+ q('#xDup',p).onclick=()=>{if(selected){selected.after(selected.cloneNode(true));decorate();queueSave();status('Duplicated')}};
+ q('#xDel',p).onclick=()=>{if(selected&&confirm('Delete selected element?')){selected.remove();selected=null;queueSave();status('Deleted')}};
+ q('#xCollapse',p).onclick=()=>{if(selected){selected.classList.toggle('ao-collapsed');queueSave();status('Collapsed/expanded')}};
+ q('#xSave',p).onclick=()=>{queueSave();status('✓ Saved')};
+ q('#xAddSection',p).onclick=()=>{
+   const t=prompt('Section title:','New Section');if(!t)return;
+   const c=prompt('Section content:','Edit this content.');const s=document.createElement('section');s.className='section';s.innerHTML='<div class="container"><p class="eyebrow">$ custom</p><h2 class="section__title">'+t+'</h2><p>'+((c??''))+'</p></div>';root().appendChild(s);decorate();queueSave();status('Section added');
+ };
+ q('#xAddCard',p).onclick=()=>{
+   const t=prompt('Card title:','New Card');if(!t)return;
+   const c=prompt('Card content:','Edit this card.');const d=document.createElement('article');d.className='project-card';d.innerHTML='<div class="project-card__top"></div><h3>'+t+'</h3><p>'+((c??''))+'</p>';q('.projects__grid')?.appendChild(d);decorate();queueSave();status('Card added');
+ };
+}
+let launcher=document.createElement('button');launcher.id='aoExtremeLauncher';launcher.textContent='✦ Extreme Editor';launcher.title='Open advanced portfolio editor';
+Object.assign(launcher.style,{position:'fixed',left:'18px',bottom:'18px',zIndex:10005,background:'#1677ff',color:'#fff',border:'1px solid #55a7ff',borderRadius:'8px',padding:'10px 13px',fontWeight:'700',cursor:'pointer'});
+launcher.onclick=openPanel;document.body.appendChild(launcher);
+})();
+</script>
+
 </body>
 </html>
 <style id="arul-final-editor-css">

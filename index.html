@@ -324,6 +324,13 @@ body.ao-editing [data-ao-force-edit="true"]{
 </style>
 
 <style id="no-logo-visuals">[data-logo="true"],img.logo,img[class*="logo" i]{display:none!important}</style>
+
+<style id="ppt-hide-upload-after-attach">
+.project-ppt-area.has-ppt-files .project-ppt-drop{display:none!important}
+.project-ppt-area.has-ppt-files .ppt-share-note{margin-top:6px}
+.project-ppt-attached{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 9px;border:1px solid #173149;border-radius:7px;background:#06111b;color:#91a6ba;font-size:10px}
+.project-ppt-attached strong{color:#7ee6a6}
+</style>
 </head>
 <body>
 <nav aria-label="Portfolio sections" id="arul-section-navigator">
@@ -2687,15 +2694,21 @@ restore().then(github);
   async function render(id,area){
     const files=await all(id);const list=q('.project-ppt-list',area),count=q('.project-ppt-count',area);
     if(count)count.textContent=files.length?(files.length+' file'+(files.length===1?'':'s')):'';
+    area.classList.toggle('has-ppt-files', files.length>0);
     if(!files.length){list.innerHTML='<div class="project-ppt-empty">No PowerPoint attached yet.</div>';return}
     list.innerHTML='';files.sort((a,b)=>b.updated-a.updated).forEach(f=>{
       const row=document.createElement('div');row.className='project-ppt-file';
       row.innerHTML=`<span>📊</span><span class="project-ppt-file-name" title="${esc(f.name)}">${esc(f.name)}</span><span class="project-ppt-file-meta">${fmt(f.size)}</span><button class="project-ppt-action ppt-open">Open</button><button class="project-ppt-action ppt-download">Save</button><button class="project-ppt-action ppt-remove">Remove</button>`;
       q('.ppt-open',row).onclick=()=>{const u=URL.createObjectURL(f.blob);window.open(u,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(u),60000)};
       q('.ppt-download',row).onclick=()=>{const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-      q('.ppt-remove',row).onclick=async()=>{if(confirm('Remove '+f.name+' from this project?')){await del(f.id);render(id,area);setSaveStatus('✓ PowerPoint removed')}};
+      q('.ppt-remove',row).onclick=async()=>{if(confirm('Remove '+f.name+' from this project?')){await del(f.id);q('.project-ppt-attached',area)?.remove();render(id,area);setSaveStatus('✓ PowerPoint removed')}};
       list.appendChild(row);
     });
+    if(!q('.project-ppt-attached',area)){
+      const note=document.createElement('div'); note.className='project-ppt-attached';
+      note.innerHTML='<span><strong>✓ PowerPoint attached</strong> — upload panel hidden for this card.</span><span>Use Remove to replace it.</span>';
+      area.appendChild(note);
+    }
   }
   function setSaveStatus(msg){
     const candidates=['#status','#afStatus','#aoStatus','#photoSaveNote'];
@@ -2815,10 +2828,18 @@ function openPanel(){
   <label>Radius<input id="xRad" type="number" min="0" max="100" placeholder="px"></label>
   <label>Width<input id="xWidth" placeholder="auto / 50% / 400px"></label>
   <label>Height<input id="xHeight" placeholder="auto / 300px"></label>
+  <label>Margin<input id="xMargin" placeholder="0 / 12px / 10px 20px"></label>
+  <label>Opacity<input id="xOpacity" type="number" min="0" max="1" step="0.05" placeholder="1"></label>
+  <label>Letter spacing<input id="xLetter" placeholder="normal / 1px"></label>
+  <label>Border<input id="xBorder" placeholder="1px solid #315a78"></label>
+  <label>Text alignment<select id="xAlign"><option value="">Default</option><option>left</option><option>center</option><option>right</option><option>justify</option></select></label>
   <button id="xBold">Bold</button><button id="xItalic">Italic</button>
   <button id="xUp">Move Up</button><button id="xDown">Move Down</button>
   <button id="xDup">Duplicate</button><button id="xDel">Delete</button>
-  <button id="xCollapse">Collapse / Expand</button><button id="xSave" class="primary">Save Everything</button>
+  <button id="xCollapse">Collapse / Expand</button><button id="xHide">Hide / Show</button>
+  <button id="xResetStyle">Reset Style</button><button id="xSave" class="primary">Save Everything</button>
+  <label class="wide">Edit selected text/content<textarea id="xText" rows="4" placeholder="Select text, edit it here, then Apply Text."></textarea></label>
+  <button id="xApplyText" class="wide">Apply Text / Content</button>
   <button id="xAddSection" class="wide">＋ Add Custom Section</button>
   <button id="xAddCard" class="wide">＋ Add Custom Card</button>
  </div>
@@ -2837,6 +2858,11 @@ function openPanel(){
  q('#xRad',p).onchange=e=>set('borderRadius',e.target.value+'px');
  q('#xWidth',p).onchange=e=>set('width',e.target.value);
  q('#xHeight',p).onchange=e=>set('height',e.target.value);
+ q('#xMargin',p).onchange=e=>set('margin',e.target.value);
+ q('#xOpacity',p).onchange=e=>set('opacity',e.target.value);
+ q('#xLetter',p).onchange=e=>set('letterSpacing',e.target.value);
+ q('#xBorder',p).onchange=e=>set('border',e.target.value);
+ q('#xAlign',p).onchange=e=>set('textAlign',e.target.value);
  q('#xBold',p).onclick=()=>set('fontWeight',selected?.style.fontWeight==='700'?'400':'700');
  q('#xItalic',p).onclick=()=>set('fontStyle',selected?.style.fontStyle==='italic'?'normal':'italic');
  q('#xUp',p).onclick=()=>{if(selected?.previousElementSibling){selected.parentNode.insertBefore(selected,selected.previousElementSibling);queueSave();status('Moved up')}};
@@ -2844,6 +2870,10 @@ function openPanel(){
  q('#xDup',p).onclick=()=>{if(selected){selected.after(selected.cloneNode(true));decorate();queueSave();status('Duplicated')}};
  q('#xDel',p).onclick=()=>{if(selected&&confirm('Delete selected element?')){selected.remove();selected=null;queueSave();status('Deleted')}};
  q('#xCollapse',p).onclick=()=>{if(selected){selected.classList.toggle('ao-collapsed');queueSave();status('Collapsed/expanded')}};
+ q('#xHide',p).onclick=()=>{if(selected){selected.style.display=selected.style.display==='none'?'':'none';queueSave();status(selected.style.display==='none'?'Hidden':'Visible')}};
+ q('#xResetStyle',p).onclick=()=>{if(selected&&confirm('Reset inline styling on the selected element?')){selected.removeAttribute('style');queueSave();status('Inline style reset')}};
+ q('#xText',p).onfocus=()=>{if(selected)q('#xText',p).value=selected.innerHTML};
+ q('#xApplyText',p).onclick=()=>{if(!selected)return;selected.innerHTML=q('#xText',p).value;decorate();queueSave();status('Text/content applied')};
  q('#xSave',p).onclick=()=>{queueSave();status('✓ Saved')};
  q('#xAddSection',p).onclick=()=>{
    const t=prompt('Section title:','New Section');if(!t)return;

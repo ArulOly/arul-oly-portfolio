@@ -368,130 +368,23 @@ body.ao-editing [data-ao-force-edit="true"]{
 .v4-nav button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
-<style id="professional-theme-system">
-#themeChooser{position:fixed;inset:0;z-index:200000;background:rgba(2,8,14,.96);display:flex;align-items:center;justify-content:center;padding:24px}
-#themeChooser.hidden{display:none}
-.theme-panel{width:min(1050px,96vw);max-height:92vh;overflow:auto;background:#0a1824;border:1px solid #315b72;border-radius:22px;padding:28px;box-shadow:0 30px 100px #000b}
-.theme-panel h1{margin:0 0 8px;font-size:32px}
-.theme-panel p{color:#9db1c1;margin-top:0}
-.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
-.theme-option{background:#0d2232;border:1px solid #315b72;border-radius:15px;padding:16px;text-align:left;cursor:pointer;color:#eef8ff}
-.theme-option:hover{border-color:#57a9ff;transform:translateY(-2px)}
-.theme-preview{height:85px;border-radius:10px;margin-bottom:12px;border:1px solid #315b72;position:relative;overflow:hidden}
-.theme-preview span{display:block;height:100%;width:35%;background:var(--t-accent)}
-.theme-name{font-weight:700;font-size:16px}.theme-desc{color:#9db1c1;font-size:12px;margin-top:4px}
-#reopenThemes{position:fixed;right:18px;bottom:18px;z-index:99990;display:none}
+<style id="v7-private-editor-style">
+/* V7: editor is private by default. Visitors see only the portfolio. */
+#editModeBtn,.edit-mode-btn,#v4StudioToggle,#v5EditorToggle,#v6Tools{display:none!important}
+#v4Studio.v7-editor-open{display:block!important}
+.v7-editor-hint{position:fixed;bottom:10px;left:10px;opacity:0;pointer-events:none}
 </style>
 
-
-<style id="github-profile-link-upgrade">
-.github-profile-link{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--panel2),var(--panel));text-decoration:none!important}
-.github-profile-link .gh-title{font-weight:700;color:var(--text)}
-.github-profile-link .gh-url{font-family:Consolas,monospace;color:var(--blue);font-size:.9rem}
-.github-profile-link .gh-arrow{font-size:20px;color:var(--accent)}
-</style>
-
-
-<style id="v6-vision-css">
-#v6Tools{position:fixed;left:18px;bottom:18px;z-index:99980;display:flex;gap:7px;flex-wrap:wrap}
-#v6Tools button{background:#0b2437;color:#eaf7ff;border:1px solid #315b72;border-radius:9px;padding:8px 11px;cursor:pointer}
-#v6Tools button:hover{border-color:#57a9ff}
-.v6-panel{position:fixed;inset:0;z-index:200001;background:rgba(2,8,14,.94);display:none;align-items:center;justify-content:center;padding:20px}
-.v6-panel.open{display:flex}
-.v6-box{width:min(1050px,96vw);max-height:90vh;overflow:auto;background:#0a1824;border:1px solid #315b72;border-radius:20px;padding:24px;box-shadow:0 30px 100px #000b}
-.v6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.v6-card{background:#0d2232;border:1px solid #315b72;border-radius:14px;padding:15px}
-.v6-stat{font-size:28px;font-weight:800;color:#57a9ff}
-.v6-muted{color:#9db1c1;font-size:13px}
-.v6-story-overlay{position:fixed;inset:0;z-index:200002;background:rgba(2,8,14,.97);display:none;align-items:center;justify-content:center}
-.v6-story-overlay.open{display:flex}
-.v6-story{width:min(900px,92vw);padding:35px;border:1px solid #315b72;border-radius:20px;background:#0a1824;text-align:center}
-.v6-story-progress{height:6px;background:#173348;border-radius:99px;overflow:hidden;margin:20px 0}
-.v6-story-progress span{display:block;height:100%;width:0;background:#57a9ff;transition:.35s}
-.v6-heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.v6-heat div{padding:12px;border-radius:10px;border:1px solid #315b72;background:#0b2437}
-.v6-behind{border-left:3px solid #39e0a5;padding-left:14px}
-.v6-ppt-preview{margin-top:12px;border:1px solid #315b72;border-radius:12px;padding:12px;background:#06111a}
-.v6-slide{min-height:150px;padding:20px;border-radius:9px;background:#102638;margin-bottom:8px}
-.v6-slide h4{margin:0 0 8px;color:#57a9ff}
+<style id="v7-education-polish">
+#education .timeline--compact{position:relative}
+#education .timeline__item{transition:transform .2s ease,filter .2s ease}
+#education .timeline__item:hover{transform:translateX(3px)}
+#education .timeline__card{min-height:150px}
+#education .timeline__date{letter-spacing:.04em}
+#education .timeline__org{color:var(--accent,#39e0a5);font-weight:600}
 </style>
 </head>
 <body>
-<div id="v6Tools">
-  <button id="v6AnalyticsBtn">📊 Analytics</button>
-  <button id="v6ThemesBtn">🎨 Themes</button>
-  <button id="v6HeatBtn">🔥 Skill Heatmap</button>
-  <button id="v6BehindBtn">🔎 Behind the Scenes</button>
-  <button id="v6StoryBtn">▶ Story Mode</button>
-</div>
-
-<div id="v6Analytics" class="v6-panel"><div class="v6-box">
-  <h2>Portfolio Analytics</h2>
-  <p class="v6-muted">This standalone HTML records interaction statistics locally in the visitor's browser. It does not secretly send visitor data to a server.</p>
-  <div class="v6-grid">
-    <div class="v6-card"><div class="v6-stat" id="v6Views">0</div><div class="v6-muted">Portfolio opens</div></div>
-    <div class="v6-card"><div class="v6-stat" id="v6Clicks">0</div><div class="v6-muted">Tracked interactions</div></div>
-    <div class="v6-card"><div class="v6-stat" id="v6Downloads">0</div><div class="v6-muted">Downloads</div></div>
-    <div class="v6-card"><div class="v6-stat" id="v6Time">0s</div><div class="v6-muted">Current visit duration</div></div>
-  </div>
-  <h3>Public Impact Counter</h3>
-  <p class="v6-muted">For a true shared public counter, connect this display to a backend/analytics service. In this offline HTML it is intentionally local.</p>
-  <div class="v6-card"><div class="v6-stat" id="v6Impact">0</div><div class="v6-muted">Local impact interactions</div></div>
-  <button class="btn" id="v6CloseAnalytics">Close</button>
-</div></div>
-
-<div id="v6Heat" class="v6-panel"><div class="v6-box">
-  <h2>Skill Heatmap</h2><p class="v6-muted">Add skill tags to projects using <b>Skills:</b> Networking, Python, Linux, Cybersecurity, Windows, etc. The heatmap counts project usage.</p>
-  <div id="v6HeatGrid" class="v6-heat"></div>
-  <button class="btn" id="v6CloseHeat">Close</button>
-</div></div>
-
-<div id="v6Behind" class="v6-panel"><div class="v6-box">
-  <h2>Behind the Scenes</h2>
-  <div class="v6-behind">
-    <p><b>How to use it:</b> Add an element with the attribute <code>data-behind-title</code> and optionally <code>data-behind</code> text to reveal your process.</p>
-    <p>You can use this for drafts, challenges, rejected ideas, troubleshooting notes and lessons learned.</p>
-  </div>
-  <div id="v6BehindList" class="v6-grid" style="margin-top:15px"></div>
-  <button class="btn" id="v6CloseBehind">Close</button>
-</div></div>
-
-<div id="v6Story" class="v6-story-overlay"><div class="v6-story">
-  <h2 id="v6StoryTitle">Welcome to My Portfolio</h2>
-  <p id="v6StoryText"></p>
-  <div class="v6-story-progress"><span id="v6StoryBar"></span></div>
-  <button class="btn" id="v6Prev">← Previous</button>
-  <button class="btn" id="v6Next">Next →</button>
-  <button class="btn" id="v6CloseStory">Exit</button>
-</div></div>
-
-
-<div id="themeChooser">
-  <div class="theme-panel">
-    <h1>Choose Your Portfolio Design</h1>
-    <p>Select a professional starting design. Your existing content and CLI stay the same.</p>
-    <div class="theme-grid">
-      <button class="theme-option" data-theme="midnight">
-        <div class="theme-preview" style="background:#06111a;--t-accent:#39e0a5"><span></span></div>
-        <div class="theme-name">Midnight Cyber</div><div class="theme-desc">Dark technical portfolio with emerald accents.</div>
-      </button>
-      <button class="theme-option" data-theme="ocean">
-        <div class="theme-preview" style="background:#071827;--t-accent:#42a5ff"><span></span></div>
-        <div class="theme-name">Ocean Professional</div><div class="theme-desc">Clean navy interface with blue highlights.</div>
-      </button>
-      <button class="theme-option" data-theme="graphite">
-        <div class="theme-preview" style="background:#11151b;--t-accent:#7dd3fc"><span></span></div>
-        <div class="theme-name">Graphite Pro</div><div class="theme-desc">Minimal dark professional presentation.</div>
-      </button>
-      <button class="theme-option" data-theme="terminal">
-        <div class="theme-preview" style="background:#07120d;--t-accent:#4ade80"><span></span></div>
-        <div class="theme-name">Terminal Green</div><div class="theme-desc">Subtle developer/terminal-inspired look.</div>
-      </button>
-    </div>
-  </div>
-</div>
-<button id="reopenThemes" class="btn" type="button">🎨 Design</button>
-
 <nav aria-label="Portfolio sections" id="arul-section-navigator">
 <span class="label">$ portfolio --sections</span>
 <a href="#home">Home</a>
@@ -601,7 +494,7 @@ body.ao-editing [data-ao-force-edit="true"]{
       <strong>Upload Your Picture</strong>
       <span>Click, drag &amp; drop, or choose a picture</span>
     </div>
-    <img id="aboutPhoto" class="about-profile-image" alt="Arul Oly profile photo" hidden/>
+    
     <input id="aboutPhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden/>
   </div>
   <div class="about-photo-actions">
@@ -830,6 +723,15 @@ body.ao-editing [data-ao-force-edit="true"]{
 <div class="timeline timeline--compact">
 <div class="timeline__item" data-aos="">
 <div class="timeline__dot"></div>
+<div class="timeline__card editable-card" data-editable="true" data-education-level="primary">
+<span class="timeline__date">Primary School → 2021</span>
+<h3>Primary School</h3>
+<p class="timeline__org">Primary Education</p>
+<p>Foundation years before secondary education. Edit the school name, dates, achievements, activities, and description in Edit Mode.</p>
+</div>
+</div>
+<div class="timeline__item" data-aos="">
+<div class="timeline__dot"></div>
 <div class="timeline__card editable-card" data-editable="true">
 <span class="timeline__date">2022 — 2025</span>
 <h3>Anderson Secondary School</h3>
@@ -840,10 +742,10 @@ body.ao-editing [data-ao-force-edit="true"]{
 <div class="timeline__item" data-aos="">
 <div class="timeline__dot"></div>
 <div class="timeline__card editable-card" data-editable="true">
-<span class="timeline__date">Add your current period</span>
-<h3>Add Current Education / Programme</h3>
-<p class="timeline__org">Add Institution Name</p>
-<p>Use Edit Mode to enter your current course, institution, dates, and relevant achievements.</p>
+<span class="timeline__date">2025 — Present</span>
+<h3>ITE College Central</h3>
+<p class="timeline__org">Higher Nitec in Cyber &amp; Network Security</p>
+<p>Current two-year Higher Nitec programme focused on cybersecurity, networking, systems, programming, and practical IT skills.</p>
 </div>
 </div>
 </div>
@@ -905,7 +807,7 @@ body.ao-editing [data-ao-force-edit="true"]{
 <div class="project-card__top">
 <span class="project-card__icon">🔒</span>
 <div class="project-card__links">
-<a aria-label="Source code" href="https://github.com/ArulOlyPrivacy-Lock-App" rel="noopener" target="_blank">⌥</a>
+<a aria-label="Source code" href="https://github.com/ArulOly/Privacy-Lock-App" rel="noopener" target="_blank">⌥</a>
 </div>
 </div>
 <h3>Linux Mint University Project</h3>
@@ -1402,7 +1304,7 @@ function load(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.fields)
 function renderLinks(){const box=$('#linkList');box.innerHTML='';state.links.forEach((x,i)=>{const d=document.createElement('div');d.className='editor-item';d.innerHTML='<strong>'+esc(x.label||'Profile')+'</strong><small>'+esc(x.url||'')+'</small><button data-i="'+i+'" class="linkEdit">Edit</button><button data-i="'+i+'" class="delete linkDelete">Delete</button>';box.appendChild(d)});$$('.linkEdit').forEach(b=>b.onclick=()=>editLink(+b.dataset.i));$$('.linkDelete').forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.i,1);renderLinks()})}
 function editLink(i){const x=state.links[i]||{label:'New Profile',url:'https://',icon:'★'};const label=prompt('Profile / logo name:',x.label);if(label===null)return;const url=prompt('Profile URL:',x.url);if(url===null)return;const icon=prompt('Logo text / initials / emoji:',x.icon||'★');if(icon===null)return;state.links[i]={label,url,icon};renderLinks();syncLinks()}
 function brandIcon(url,label){const u=(url||'').toLowerCase();if(u.includes('linkedin.com'))return 'https://cdn.simpleicons.org/linkedin/FFFFFF';if(u.includes('github.com'))return 'https://cdn.simpleicons.org/github/FFFFFF';if(u.includes('credly.com'))return 'https://cdn.simpleicons.org/credly/FFFFFF';if(u.includes('drive.google.com'))return 'https://cdn.simpleicons.org/googledrive/FFFFFF';if(u.includes('hackthebox.com'))return 'https://cdn.simpleicons.org/hackthebox/FFFFFF';if(u.includes('tryhackme.com'))return 'https://cdn.simpleicons.org/tryhackme/FFFFFF';return '';}
-function syncLinks(){const existing=$$('#social .editable-link');state.links.forEach((x,i)=>{let a=existing[i];const icon=brandIcon(x.url,x.label);if(a){a.href=x.url;const label=a.querySelector('span:last-child');if(label)label.textContent=x.label;let img=a.querySelector('.brand-logo');if(icon){if(!img){img=document.createElement('img');img.className='brand-logo';img.alt='';a.insertBefore(img,label||null)}img.src=icon}else if(img)img.remove()}else{const g=$('#social .social-category__grid');if(g){a=document.createElement('a');a.className='social-pill editable-link';a.target='_blank';a.innerHTML=(icon?'<img class="brand-logo" alt="">':'<span class="editable-icon"></span>')+'<span></span>';a.href=x.url;const label=a.querySelector('span:last-child');label.textContent=x.label;if(icon)a.querySelector('.brand-logo').src=icon;else a.querySelector('.editable-icon').textContent=x.icon;g.appendChild(a)}}});}
+function syncLinks(){const existing=$$('#social .editable-link');state.links.forEach((x,i)=>{let a=existing[i];const icon=brandIcon(x.url,x.label);if(a){a.href=x.url;const label=a.querySelector('span:last-child');if(label)label.textContent=x.label;let img=a.querySelector('.brand-logo');if(icon){if(!img){img=document.createElement('img');img.className='brand-logo';img.alt='';a.insertBefore(img,label||null)}img.src=icon}else if(img)img.remove()}else{const g=$('#social .social-category__grid');if(g){a=document.createElement('a');a.className='social-pill editable-link';a.target='_blank';a.innerHTML=(icon?'':'<span class="editable-icon"></span>')+'<span></span>';a.href=x.url;const label=a.querySelector('span:last-child');label.textContent=x.label;if(icon)a.querySelector('.brand-logo').src=icon;else a.querySelector('.editable-icon').textContent=x.icon;g.appendChild(a)}}});}
 function renderCollection(type){const box=$('#'+(type==='projects'?'projectList':type==='notes'?'noteList':'recommendationList'));box.innerHTML='';const arr=state[type]||[];arr.forEach((x,i)=>{const d=document.createElement('div');d.className='editor-item';d.innerHTML='<strong>'+esc(x.title||x.author||'Item')+'</strong><small>'+esc(x.description||x.text||'')+'</small><button data-i="'+i+'" class="colEdit">Edit</button><button data-i="'+i+'" class="delete colDelete">Delete</button>';box.appendChild(d)});box.querySelectorAll('.colEdit').forEach(b=>b.onclick=()=>editCollection(type,+b.dataset.i));box.querySelectorAll('.colDelete').forEach(b=>b.onclick=()=>{state[type].splice(+b.dataset.i,1);renderCollection(type);syncCollections()})}
 function editCollection(type,i){const x=state[type][i]||{};let title=prompt(type==='recommendations'?'Author / Name:':'Title:',x.title||x.author||'');if(title===null)return;let desc=prompt(type==='recommendations'?'Recommendation:':'Description:',x.description||x.text||'');if(desc===null)return;state[type][i]=type==='recommendations'?{author:title,text:desc}:{title,description:desc};renderCollection(type);syncCollections()}
 function syncCollections(){
@@ -1673,7 +1575,7 @@ function renderLists(){
   const key='logo_'+i;
   const saved=data.logos[key];
   if(saved)img.src=saved.src;
-  el.innerHTML=`<img src="${esc(img.src)}" alt=""><div>
+  el.innerHTML=`<div>
   <div class="ce-item-title">${esc(img.alt||'Portfolio Image')} #${i+1}</div>
   <div class="ce-item-actions">
    <button data-upload>Upload</button><button data-url>Image URL</button><button data-alt>Alt Text</button><button data-reset>Restore</button>
@@ -2169,7 +2071,7 @@ window.closePortfolioEditor=closeEditor;
     if(!imgs.length){box.innerHTML='<div class="pce-empty">No images found.</div>';return}
     imgs.forEach((img,i)=>{
       const id=idFor(img), item=document.createElement('div');item.className='pce-item pce-media';
-      item.innerHTML=`<img src="${escapeAttr(img.src)}" alt=""><div>
+      item.innerHTML=`<div>
         <div class="pce-item-title">${escapeHtml(img.alt||'Portfolio Image')} #${i+1}</div>
         <div class="pce-item-actions">
           <button class="pce-mini primary" data-upload>Upload</button>
@@ -2290,14 +2192,14 @@ function read(f,cb){if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result
 const nav=document.querySelector('.pce-nav');if(nav&&!nav.querySelector('[data-pce-pane="logos"]')){let b=document.createElement('button');b.className='pce-tab';b.dataset.pcePane='logos';b.textContent='◇ Logo Studio';nav.appendChild(b)}
 const tab=nav?.querySelector('[data-pce-pane="logos"]');function openPane(){tab?.click();render()}
 if(tab)tab.onclick=()=>{document.querySelectorAll('.pce-tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pce-pane').forEach(x=>x.classList.remove('active'));tab.classList.add('active');pane.classList.add('active');document.getElementById('pceTitle').textContent='Logo Studio';render()};
-let pending='';const f=document.getElementById('alsFile'),drop=document.getElementById('alsDrop');drop.onclick=()=>f.click();drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');read(e.dataTransfer.files?.[0],setPending)};f.onchange=()=>read(f.files?.[0],setPending);function setPending(src){pending=src;document.getElementById('alsSelectedPreview').innerHTML=`<img src="${src}" alt="">`}
+let pending='';const f=document.getElementById('alsFile'),drop=document.getElementById('alsDrop');drop.onclick=()=>f.click();drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');read(e.dataTransfer.files?.[0],setPending)};f.onchange=()=>read(f.files?.[0],setPending);function setPending(src){pending=src;document.getElementById('alsSelectedPreview').innerHTML=``}
 document.getElementById('alsAddLibrary').onclick=()=>{if(!pending)return alert('Choose a logo first.');let n=document.getElementById('alsName').value.trim()||'Logo '+(Object.keys(D.library).length+1),id='logo_'+Date.now();D.library[id]={name:n,alt:document.getElementById('alsAlt').value.trim()||n,src:pending};save();pending='';f.value='';render()};
 document.getElementById('alsNew').onclick=()=>{let n=prompt('Logo slot name:','My Logo Slot');if(n===null)return;D.slots['slot_'+Date.now()]={name:n,selector:'',src:'',alt:'',size:'contain',pos:'center'};save();render()};
 document.getElementById('alsFavicon').onclick=()=>{let u=prompt('Paste favicon URL or Logo Library ID:','');if(!u)return;D.favicon=D.library[u]?.src||u;favicon(D.favicon);save()};
 document.getElementById('alsPick').onclick=()=>{E.style.display='none';document.body.style.cursor='crosshair';const pick=e=>{let el=e.target.closest('img,svg,[class*="logo" i],[class*="icon" i]');if(!el)return;e.preventDefault();e.stopPropagation();document.removeEventListener('click',pick,true);document.body.style.cursor='';E.style.display='';E.classList.add('open');let id='slot_'+Date.now();D.slots[id]={name:el.alt||el.textContent?.trim()||'Picked Logo',selector:path(el),src:el.tagName==='IMG'?el.src:'',alt:el.alt||'',size:'contain',pos:'center'};save();openPane()};document.addEventListener('click',pick,true);alert('Click the logo/image you want to control. The editor will return automatically.')};
 document.querySelectorAll('[data-als-preset]').forEach(b=>b.onclick=()=>{let t=b.dataset.alsPreset;if(t==='favicon'){document.getElementById('alsFavicon').click();return}let s=prompt('CSS selector (or use Pick Logo/Image):',t==='navbar'?'.nav__logo img':t==='hero'?'.hero img, .hero__media img':'.social-icon img, .socials img');if(s===null)return;D.slots['slot_'+Date.now()]={name:t[0].toUpperCase()+t.slice(1)+' Logo',selector:s,src:'',alt:'',size:'contain',pos:'center'};save();render()});
-function render(){let slots=document.getElementById('alsSlots'),lib=document.getElementById('alsLibrary'),empty=document.getElementById('alsLibraryEmpty');if(!slots)return;slots.innerHTML='';Object.entries(D.slots).forEach(([id,s])=>{let c=document.createElement('div');c.className='als-card';c.innerHTML=`<h4>${esc(s.name)}</h4><div class="als-small">Target selector</div><input class="als-input sel" value="${esc(s.selector)}"><div class="als-preview">${s.src?`<img src="${esc(s.src)}" alt="">`:'<div class="als-placeholder">No custom logo assigned</div>'}</div><div class="als-row"><button class="pce-btn primary choose">Choose Logo</button><button class="pce-btn pick">Pick Target</button></div><div class="pce-field"><label>Alt Text</label><input class="als-input alt" value="${esc(s.alt||'')}"></div><div class="als-row"><select class="als-input size"><option value="contain">contain</option><option value="cover">cover</option></select><select class="als-input pos"><option>center</option><option>top</option><option>bottom</option><option>left</option><option>right</option></select></div><div class="als-toolbar"><button class="pce-mini apply">Apply</button><button class="pce-mini danger del">Delete</button></div>`;c.querySelector('.size').value=s.size||'contain';c.querySelector('.pos').value=s.pos||'center';c.querySelector('.sel').oninput=e=>{s.selector=e.target.value;save()};c.querySelector('.alt').oninput=e=>{s.alt=e.target.value;save()};c.querySelector('.size').onchange=e=>{s.size=e.target.value;save()};c.querySelector('.pos').onchange=e=>{s.pos=e.target.value;save()};c.querySelector('.apply').onclick=()=>{apply(s);save()};c.querySelector('.del').onclick=()=>{if(confirm('Delete this logo slot?')){delete D.slots[id];save();render()}};c.querySelector('.choose').onclick=()=>{let list=Object.entries(D.library).map(([k,v])=>k+' — '+v.name).join('\n');let k=prompt('Enter Logo Library ID:\n\n'+list,'');if(k&&D.library[k]){s.src=D.library[k].src;s.alt=D.library[k].alt;apply(s);save();render()}};c.querySelector('.pick').onclick=()=>{E.style.display='none';document.body.style.cursor='crosshair';const pick=e=>{let el=e.target.closest('img,svg,[class*="logo" i],[class*="icon" i]');if(!el)return;e.preventDefault();e.stopPropagation();document.removeEventListener('click',pick,true);document.body.style.cursor='';E.style.display='';E.classList.add('open');s.selector=path(el);if(el.tagName==='IMG'){s.alt=s.alt||el.alt;s.src=s.src||el.src}save();openPane()};document.addEventListener('click',pick,true);alert('Click the target logo/image on the portfolio.')};slots.appendChild(c)});
-lib.innerHTML='';let entries=Object.entries(D.library);empty.style.display=entries.length?'none':'block';entries.forEach(([id,v])=>{let x=document.createElement('div');x.className='als-library-item';x.innerHTML=`<img src="${esc(v.src)}"><div><b>${esc(v.name)}</b><div class="als-small">${esc(id)} · ${esc(v.alt||'')}</div></div><div><button class="pce-mini use">Use</button> <button class="pce-mini danger del">Delete</button></div>`;x.querySelector('.use').onclick=()=>{let k=prompt('Slot ID to assign this logo:\n\n'+Object.entries(D.slots).map(([a,b])=>a+' — '+b.name).join('\n'),'');if(k&&D.slots[k]){D.slots[k].src=v.src;D.slots[k].alt=v.alt;apply(D.slots[k]);save();render()}};x.querySelector('.del').onclick=()=>{if(confirm('Delete this logo from the library?')){delete D.library[id];save();render()}};lib.appendChild(x)});
+function render(){let slots=document.getElementById('alsSlots'),lib=document.getElementById('alsLibrary'),empty=document.getElementById('alsLibraryEmpty');if(!slots)return;slots.innerHTML='';Object.entries(D.slots).forEach(([id,s])=>{let c=document.createElement('div');c.className='als-card';c.innerHTML=`<h4>${esc(s.name)}</h4><div class="als-small">Target selector</div><input class="als-input sel" value="${esc(s.selector)}"><div class="als-preview">${s.src?``:'<div class="als-placeholder">No custom logo assigned</div>'}</div><div class="als-row"><button class="pce-btn primary choose">Choose Logo</button><button class="pce-btn pick">Pick Target</button></div><div class="pce-field"><label>Alt Text</label><input class="als-input alt" value="${esc(s.alt||'')}"></div><div class="als-row"><select class="als-input size"><option value="contain">contain</option><option value="cover">cover</option></select><select class="als-input pos"><option>center</option><option>top</option><option>bottom</option><option>left</option><option>right</option></select></div><div class="als-toolbar"><button class="pce-mini apply">Apply</button><button class="pce-mini danger del">Delete</button></div>`;c.querySelector('.size').value=s.size||'contain';c.querySelector('.pos').value=s.pos||'center';c.querySelector('.sel').oninput=e=>{s.selector=e.target.value;save()};c.querySelector('.alt').oninput=e=>{s.alt=e.target.value;save()};c.querySelector('.size').onchange=e=>{s.size=e.target.value;save()};c.querySelector('.pos').onchange=e=>{s.pos=e.target.value;save()};c.querySelector('.apply').onclick=()=>{apply(s);save()};c.querySelector('.del').onclick=()=>{if(confirm('Delete this logo slot?')){delete D.slots[id];save();render()}};c.querySelector('.choose').onclick=()=>{let list=Object.entries(D.library).map(([k,v])=>k+' — '+v.name).join('\n');let k=prompt('Enter Logo Library ID:\n\n'+list,'');if(k&&D.library[k]){s.src=D.library[k].src;s.alt=D.library[k].alt;apply(s);save();render()}};c.querySelector('.pick').onclick=()=>{E.style.display='none';document.body.style.cursor='crosshair';const pick=e=>{let el=e.target.closest('img,svg,[class*="logo" i],[class*="icon" i]');if(!el)return;e.preventDefault();e.stopPropagation();document.removeEventListener('click',pick,true);document.body.style.cursor='';E.style.display='';E.classList.add('open');s.selector=path(el);if(el.tagName==='IMG'){s.alt=s.alt||el.alt;s.src=s.src||el.src}save();openPane()};document.addEventListener('click',pick,true);alert('Click the target logo/image on the portfolio.')};slots.appendChild(c)});
+lib.innerHTML='';let entries=Object.entries(D.library);empty.style.display=entries.length?'none':'block';entries.forEach(([id,v])=>{let x=document.createElement('div');x.className='als-library-item';x.innerHTML=`<div><b>${esc(v.name)}</b><div class="als-small">${esc(id)} · ${esc(v.alt||'')}</div></div><div><button class="pce-mini use">Use</button> <button class="pce-mini danger del">Delete</button></div>`;x.querySelector('.use').onclick=()=>{let k=prompt('Slot ID to assign this logo:\n\n'+Object.entries(D.slots).map(([a,b])=>a+' — '+b.name).join('\n'),'');if(k&&D.slots[k]){D.slots[k].src=v.src;D.slots[k].alt=v.alt;apply(D.slots[k]);save();render()}};x.querySelector('.del').onclick=()=>{if(confirm('Delete this logo from the library?')){delete D.library[id];save();render()}};lib.appendChild(x)});
 }
 Object.values(D.slots).forEach(apply);if(D.favicon)favicon(D.favicon);render();window.openArulLogoStudio=openPane;
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='l'){e.preventDefault();if(window.openArulPortfolioEditor)window.openArulPortfolioEditor();setTimeout(openPane,80)}});
@@ -3106,144 +3008,42 @@ window.V4EnhancedEditor={saveAll,open:()=>{build();q('#v4Studio').classList.add(
 })();
 </script>
 
-<script id="professional-theme-system-js">
-(()=>{
-const chooser=document.getElementById('themeChooser');
-const reopen=document.getElementById('reopenThemes');
-const styleId='selected-professional-theme';
-const themes={
- midnight:{bg:'#06111a',panel:'#0b1c29',panel2:'#102638',text:'#eef8ff',muted:'#9db1c1',accent:'#39e0a5',blue:'#57a9ff',line:'#21465f'},
- ocean:{bg:'#071827',panel:'#0b2031',panel2:'#10304a',text:'#f1f7ff',muted:'#9bb6c9',accent:'#42a5ff',blue:'#74c7ff',line:'#245477'},
- graphite:{bg:'#11151b',panel:'#191f27',panel2:'#202833',text:'#f2f5f8',muted:'#a8b0bb',accent:'#7dd3fc',blue:'#93c5fd',line:'#394452'},
- terminal:{bg:'#07120d',panel:'#0c1c13',panel2:'#10271a',text:'#e8fff0',muted:'#9bb9a5',accent:'#4ade80',blue:'#86efac',line:'#285237'}
-};
-function apply(name){
- const t=themes[name]||themes.midnight;
- let s=document.getElementById(styleId);
- if(!s){s=document.createElement('style');s.id=styleId;document.head.appendChild(s)}
- s.textContent=`:root{--bg:${t.bg};--panel:${t.panel};--panel2:${t.panel2};--text:${t.text};--muted:${t.muted};--accent:${t.accent};--blue:${t.blue};--line:${t.line}}`;
- try{localStorage.setItem('ARUL_PORTFOLIO_THEME',name)}catch(e){}
-}
-function close(){chooser.classList.add('hidden');reopen.style.display='block'}
-document.querySelectorAll('.theme-option').forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.theme);close()}));
-reopen.addEventListener('click',()=>{chooser.classList.remove('hidden');reopen.style.display='none'});
-try{
- const saved=localStorage.getItem('ARUL_PORTFOLIO_THEME');
- if(saved && themes[saved]){apply(saved);close()}
-}catch(e){}
+<script id="v7-private-editor-script">
+(()=> {
+  const openEditor=()=>{
+    const studio=document.getElementById('v4Studio');
+    if(!studio)return;
+    studio.style.display='block';
+    studio.classList.add('v7-editor-open');
+    const btn=document.getElementById('editModeBtn');
+    if(btn)btn.click();
+  };
+  const closeEditor=()=>{
+    const studio=document.getElementById('v4Studio');
+    if(studio)studio.style.display='none';
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){
+      e.preventDefault();
+      const studio=document.getElementById('v4Studio');
+      if(studio && studio.style.display!=='none') closeEditor(); else openEditor();
+    }
+  });
+  // Keep the public portfolio clean while preserving the full editor for the owner.
+  window.openPortfolioEditor=openEditor;
 })();
 </script>
 
-
-<script id="github-profile-link-upgrade-js">
-(()=>{
- const links=[...document.querySelectorAll('a[href="https://github.com/ArulOly"]')];
- links.forEach(a=>{
-   a.classList.add('github-profile-link');
-   a.target='_blank';
-   a.rel='noopener noreferrer';
-   if(!a.querySelector('.gh-title')){
-     const old=a.textContent.trim()||'GitHub Profile';
-     a.innerHTML=`<span><span class="gh-title">GitHub Profile</span><br><span class="gh-url">github.com/ArulOly</span></span><span class="gh-arrow">↗</span>`;
-     a.title=old;
-   }
- });
-})();
-</script>
-
-
-<script id="v6-vision-js">
-(()=>{
-const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
-const KEY='ARUL_PORTFOLIO_V6_ANALYTICS';
-let data={views:0,clicks:0,downloads:0,impact:0};
-try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
-data.views++; let start=Date.now();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-function count(type){data[type]=(data[type]||0)+1;data.impact++;save();renderStats()}
-function renderStats(){
- if(q('#v6Views'))q('#v6Views').textContent=data.views;
- if(q('#v6Clicks'))q('#v6Clicks').textContent=data.clicks;
- if(q('#v6Downloads'))q('#v6Downloads').textContent=data.downloads;
- if(q('#v6Impact'))q('#v6Impact').textContent=data.impact;
-}
-setInterval(()=>{if(q('#v6Time'))q('#v6Time').textContent=Math.floor((Date.now()-start)/1000)+'s'},1000);
-document.addEventListener('click',e=>{
- if(e.target.closest('#v6Tools,.v6-panel,.v6-story-overlay'))return;
- if(e.target.closest('a,button,.card,[data-edit],article'))count('clicks');
- if(e.target.closest('a[download]'))count('downloads');
-},true);
-renderStats();
-
-function open(id){q(id)?.classList.add('open')}function close(id){q(id)?.classList.remove('open')}
-q('#v6AnalyticsBtn').onclick=()=>{renderStats();open('#v6Analytics')};
-q('#v6ThemesBtn').onclick=()=>{q('#reopenThemes')?.click()};
-q('#v6HeatBtn').onclick=()=>{renderHeat();open('#v6Heat')};
-q('#v6BehindBtn').onclick=()=>{renderBehind();open('#v6Behind')};
-q('#v6CloseAnalytics').onclick=()=>close('#v6Analytics');
-q('#v6CloseHeat').onclick=()=>close('#v6Heat');
-q('#v6CloseBehind').onclick=()=>close('#v6Behind');
-
-function renderHeat(){
- const box=q('#v6HeatGrid');if(!box)return;box.innerHTML='';
- const counts={};
- qa('[data-skills],.project-card,.card').forEach(el=>{
-   const s=el.getAttribute('data-skills')||'';
-   if(s){s.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>counts[x]=(counts[x]||0)+1)}
- });
- const fallback=['Networking','Cybersecurity','Python','Linux','Windows','Systems Administration'];
- fallback.forEach(x=>{if(counts[x]==null)counts[x]=0});
- Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([name,n])=>{
-   const d=document.createElement('div');d.style.opacity=String(.55+Math.min(n,8)*.055);
-   d.innerHTML=`<b>${name}</b><br><span style="font-size:22px;color:var(--accent)">${n}</span> project${n===1?'':'s'}`;
-   box.append(d);
- });
-}
-function renderBehind(){
- const box=q('#v6BehindList');if(!box)return;box.innerHTML='';
- const els=qa('[data-behind],[data-behind-title]');
- if(!els.length){box.innerHTML='<div class="v6-card"><b>No behind-the-scenes notes yet.</b><p class="v6-muted">Use the Extreme Editor to add your own process notes later.</p></div>';return}
- els.forEach(el=>{const d=document.createElement('div');d.className='v6-card';d.innerHTML=`<h3>${el.getAttribute('data-behind-title')||'Behind the Scenes'}</h3><p>${el.getAttribute('data-behind')||el.textContent}</p>`;box.append(d)});
-}
-
-const story=[
- ['Welcome','Explore my portfolio and follow my learning journey.'],
- ['About Me','Discover my background, interests and technical focus.'],
- ['Projects','Explore practical projects, networking work and programming.'],
- ['Skills','See the technologies and skills I am developing.'],
- ['CLI','Try the interactive Windows and Linux command explorer.'],
- ['Profiles','Visit my professional learning and cybersecurity profiles.'],
- ['Finish','Thanks for exploring my portfolio.']
-];
-let si=0;
-function storyRender(){
- const [t,x]=story[si];q('#v6StoryTitle').textContent=t;q('#v6StoryText').textContent=x;q('#v6StoryBar').style.width=((si+1)/story.length*100)+'%';
-}
-q('#v6StoryBtn').onclick=()=>{si=0;storyRender();open('#v6Story')};
-q('#v6Next').onclick=()=>{if(si<story.length-1){si++;storyRender()}};
-q('#v6Prev').onclick=()=>{if(si>0){si--;storyRender()}};
-q('#v6CloseStory').onclick=()=>close('#v6Story');
-
-qa('a[download]').forEach(a=>a.addEventListener('click',()=>count('downloads')));
-
-/* PowerPoint recovery helper: automatically improves existing attachment controls.
-   It does not pretend to render .pptx natively. It provides download/open recovery.
-*/
-qa('input[type=file]').forEach(input=>{
- if(!input.accept)input.accept='.ppt,.pptx,.pptm,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation';
-});
-
-/* Optional inline slide text preview for exported PPTX metadata if the portfolio
-   already supplies data-slide-preview attributes. */
-qa('[data-slide-preview]').forEach(el=>{
- const raw=el.getAttribute('data-slide-preview'); if(!raw)return;
- try{
-   const slides=JSON.parse(raw); const wrap=document.createElement('div');wrap.className='v6-ppt-preview';
-   slides.forEach((s,i)=>{const d=document.createElement('div');d.className='v6-slide';d.innerHTML=`<h4>Slide ${i+1}</h4><div>${String(s).replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))}</div>`;wrap.append(d)});
-   el.append(wrap);
- }catch(e){}
-}
-);
+<script id="v7-editor-note">
+(()=> {
+ const studio=document.getElementById('v4Studio');
+ if(studio && !studio.querySelector('.v7-private-note')){
+   const n=document.createElement('div');
+   n.className='v7-private-note';
+   n.textContent='Private editor: Ctrl + Shift + E to show/hide. Visitors do not see editor controls.';
+   n.style.cssText='padding:8px;margin:8px 0;border:1px solid #315a78;border-radius:8px;color:#91a6ba;font:11px system-ui';
+   studio.prepend(n);
+ }
 })();
 </script>
 </body>
